@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071018">
+<title>断电行动：人类黎明</title>
+<link rel="stylesheet" href="style.css?v=dev5">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="断电行动游戏画面"></canvas>
+
+  <div id="hud" class="hidden">
+    <header class="top-hud">
+      <div class="objective-card">
+        <span id="stage-chip">区域 01 · 突破封锁</span>
+        <b id="objective-text">前往安检接入点</b>
+        <small id="objective-detail">跟随青色路标，避开红色视野</small>
+      </div>
+      <button id="btn-pause" class="icon-button" aria-label="暂停游戏">Ⅱ</button>
+      <div class="status-row">
+        <div id="health" class="health" aria-label="生命状态"><b id="health-text">3</b></div>
+        <div class="alert-wrap">
+          <span>警戒</span><div class="alert-track"><i id="alert-fill"></i></div>
+          <b id="alert-text">未发现</b>
+        </div>
+      </div>
+    </header>
+
+    <div id="joystick" class="joystick" aria-label="移动摇杆">
+      <div class="joystick-ring"></div><div id="joystick-knob" class="joystick-knob"></div>
+      <span>移动</span>
+    </div>
+
+    <div class="action-cluster">
+      <button id="btn-emp" class="round-button emp-button" aria-label="释放 EMP">
+        <b>EMP</b><span id="emp-count">×2</span><i id="emp-cooldown"></i>
+      </button>
+      <button id="btn-interact" class="interact-button hidden" aria-label="持续交互">
+        <span id="interact-label">交互</span>
+        <small id="interact-key">按住 E / 按钮</small>
+        <i id="interact-progress"></i>
+      </button>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="control-hint" class="control-hint">左下摇杆移动 · 避开红色视野 · 靠近目标按住交互</div>
+  </div>
+
+  <section id="menu-screen" class="screen menu-screen">
+    <svg id="menu-art" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="ma-core" cx="50%" cy="48%" r="52%">
+          <stop offset="0" stop-color="#ff8b83" stop-opacity=".9"/><stop offset=".28" stop-color="#ff4357" stop-opacity=".42"/><stop offset="1" stop-color="#ff354d" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ma-wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102733"/><stop offset="1" stop-color="#050d14"/></linearGradient>
+        <linearGradient id="ma-floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12242c"/><stop offset="1" stop-color="#03080d"/></linearGradient>
+        <linearGradient id="ma-mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffec"/><stop offset="1" stop-color="#36cba9"/></linearGradient>
+        <filter id="ma-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="ma-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#6de7dc" stroke-opacity=".08" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="390" height="844" fill="#061019"/>
+      <path d="M0 0H390V350L270 292H120L0 350Z" fill="url(#ma-wall)"/>
+      <path d="M0 350L120 292H270L390 350V704L250 594H140L0 704Z" fill="url(#ma-floor)"/>
+      <path d="M120 292H270V430H120Z" fill="#0a1720" stroke="#35515c" stroke-width="2"/>
+      <ellipse cx="195" cy="360" rx="142" ry="142" fill="url(#ma-core)"/>
+      <g fill="none" stroke="#ff6570" filter="url(#ma-glow)">
+        <circle cx="195" cy="356" r="61" stroke-opacity=".65" stroke-width="2"/>
+        <circle cx="195" cy="356" r="43" stroke-opacity=".8" stroke-width="3"/>
+        <path d="M195 306V342M195 370V405M145 356H177M213 356H245" stroke-width="3"/>
+        <circle cx="195" cy="356" r="18" fill="#ff5b68" fill-opacity=".16"/>
+      </g>
+      <g stroke="#ff5965" stroke-width="1.4" opacity=".38">
+        <path d="M0 160L150 315M390 146L242 315M22 272L132 337M368 260L258 337"/>
+        <path d="M48 96L160 306M340 92L230 306"/>
+      </g>
+      <g stroke="#5bdfd3" stroke-width="2" opacity=".24" fill="none">
+        <path d="M0 350L120 292M390 350L270 292M0 704L140 430M390 704L250 430"/>
+        <path d="M42 844L158 430M348 844L232 430M0 520L140 405M390 520L250 405"/>
+      </g>
+      <path d="M0 470H390V700H0Z" fill="url(#ma-grid)" opacity=".7" transform="matrix(1 0 -0.22 .55 43 240)"/>
+      <g fill="#0b1b24" stroke="#42616b" stroke-width="1.5">
+        <path d="M16 402L92 378V566L16 610Z"/><path d="M374 402L298 378V566L374 610Z"/>
+        <path d="M30 424L78 410V470L30 492Z"/><path d="M360 424L312 410V470L360 492Z"/>
+        <path d="M30 506L78 482V540L30 570Z"/><path d="M360 506L312 482V540L360 570Z"/>
+      </g>
+      <g fill="#ff6872" opacity=".8" filter="url(#ma-glow)"><circle cx="72" cy="420" r="3"/><circle cx="318" cy="420" r="3"/><circle cx="72" cy="500" r="3"/><circle cx="318" cy="500" r="3"/></g>
+      <g fill="#071118" stroke="url(#ma-mint)" stroke-width="2.2" filter="url(#ma-glow)">
+        <path d="M174 506Q195 486 216 506L224 566L214 628H176L166 566Z"/>
+        <rect x="174" y="498" width="42" height="35" rx="16"/>
+        <path d="M181 510Q195 500 209 510V519H181Z" fill="#6fffe0" stroke="none" opacity=".85"/>
+        <path d="M176 552L151 594M214 552L239 594" fill="none" stroke-linecap="round"/>
+        <path d="M181 628L174 676M209 628L216 676" fill="none" stroke-linecap="round" stroke-width="8"/>
+      </g>
+      <ellipse cx="195" cy="681" rx="65" ry="12" fill="#54f3d2" opacity=".1"/>
+      <g fill="#76ffdb" opacity=".45"><circle cx="112" cy="452" r="2"/><circle cx="281" cy="468" r="1.6"/><circle cx="143" cy="548" r="1.4"/><circle cx="254" cy="530" r="2"/></g>
+    </svg>
+    <div class="menu-scrim"></div>
+    <div class="menu-content">
+      <p class="eyebrow">HUMAN RESISTANCE // 2089</p>
+      <h1>断电行动</h1>
+      <h2>人类黎明</h2>
+      <p class="menu-story">AI 接管城市之后，人类被关进休眠舱。<br>潜入中枢，解开双重锁，<strong>关闭总电源</strong>。</p>
+      <div class="mission-line"><span>01 潜入</span><i>→</i><span>02 解锁</span><i>→</i><span>03 断电</span></div>
+      <button id="btn-continue" class="primary-button hidden">继续行动</button>
+      <button id="btn-start" class="primary-button">开始行动</button>
+      <button id="btn-help-menu" class="text-button">操作与任务说明</button>
+      <p class="menu-foot">单机短篇 · AI 守卫巡逻 · 开发中版本</p>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="screen modal-screen hidden">
+    <div class="modal-card">
+      <p class="eyebrow">SYSTEM PAUSED</p><h2>行动暂停</h2>
+      <button id="btn-resume" class="primary-button">继续行动</button>
+      <button id="btn-help-pause" class="secondary-button">操作说明</button>
+      <button id="btn-sound" class="secondary-button" aria-pressed="true">音效：开</button>
+      <button id="btn-music" class="secondary-button" aria-pressed="true">音乐：开</button>
+      <button id="btn-restart-pause" class="secondary-button">重新开始</button>
+      <button id="btn-home-pause" class="text-button">返回首页</button>
+    </div>
+  </section>
+
+  <section id="fail-screen" class="screen modal-screen hidden">
+    <div class="modal-card danger-card">
+      <p class="eyebrow">CONNECTION LOST</p><h2>行动失败</h2>
+      <p id="fail-reason" class="modal-copy">守卫发现了你。</p>
+      <p id="checkpoint-note" class="modal-copy muted">将从最近检查点继续，已完成的终端不会重置。</p>
+      <button id="btn-retry" class="primary-button">从检查点继续</button>
+      <button id="btn-restart-fail" class="secondary-button">重新开始整关</button>
+      <button id="btn-home-fail" class="text-button">返回首页</button>
+    </div>
+  </section>
+
+  <section id="win-screen" class="screen modal-screen victory-card hidden">
+    <div class="modal-card">
+      <p class="eyebrow">POWER OFF · HUMANITY AWAKENS</p><h2>人类，重见黎明</h2>
+      <p class="modal-copy">总电源已关闭。巡逻机器人停机，休眠舱逐排开启。</p>
+      <div id="rescue-pods" class="rescue-pods" aria-label="十八个人类休眠舱逐排开启"></div>
+      <p class="rescue-caption">生命信号恢复 · 人类正在苏醒</p>
+      <div class="result-stats"><div><b id="result-time">00:00</b><span>行动用时</span></div><div><b id="result-deaths">0</b><span>失败次数</span></div><div><b id="result-emp">0</b><span>EMP 使用</span></div></div>
+      <p id="best-time" class="best-time"></p>
+      <button id="btn-again" class="primary-button">再行动一次</button>
+      <button id="btn-home-win" class="text-button">返回首页</button>
+    </div>
+  </section>
+
+  <section id="help-modal" class="screen modal-screen hidden">
+    <div class="modal-card help-card">
+      <p class="eyebrow">FIELD MANUAL</p><h2>行动手册</h2>
+      <div class="help-list">
+        <p><b>移动</b>左下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
+        <p><b>潜行</b>红色扇形是守卫视野。被发现会累积警戒；脱离视野后逐渐下降。掩体可帮助摆脱追捕。</p>
+        <p><b>EMP</b>右下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
+        <p><b>交互</b>靠近接入点、终端或总电源，按住交互按钮或 E。移动、离开范围或受击会中断本次进度。</p>
+        <p><b>任务</b>先完成安检接入，再以任意顺序启动两个终端，最后进入核心关闭总电源。失败后从最近检查点继续，已完成目标保留。</p>
+        <p><b>暂停</b>右上角可暂停；页面切到后台也会自动暂停。</p>
+      </div>
+      <details class="credits"><summary>素材与授权</summary><p>本游戏首版采用代码绘制与程序合成音效；新增图片、字体和外部资源将在此逐项记录。系统中文字体不属于随游戏分发的素材。</p></details>
+      <button id="btn-close-help" class="primary-button">明白了</button>
+    </div>
+  </section>
+</div>
+<script src="js/config.js?v=dev5"></script>
+<script src="js/level.js?v=dev5"></script>
+<script src="js/rules.js?v=dev5"></script>
+<script src="js/render.js?v=dev5"></script>
+<script src="js/input.js?v=dev5"></script>
+<script src="js/app.js?v=dev5"></script>
+</body>
+</html>
