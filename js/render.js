@@ -150,7 +150,10 @@
       }
     }
     drawDoors(ctx,state){
-      for(const w of (state.level||L).walls){
+      const level=state.level||L;
+      const doorIds=[level.doors&&level.doors.a||'gate-a-door',level.doors&&level.doors.b||'gate-b-door'];
+      for(const w of level.walls){
+        if(doorIds.includes(w.id))continue;
         if(w.kind==='gate'){
           ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
           ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
@@ -161,12 +164,73 @@
           ctx.fillStyle='#75dace22';ctx.fillRect(w.x+10,w.y+8,w.w-20,4);
         }
       }
-      for(const [id,open] of [['a',state.access],['b',state.terminals.a&&state.terminals.b]]){
-        const d=(state.level||L).walls.find(w=>w.id===`door-${id}`);if(!d)continue;
-        ctx.save();if(open){ctx.globalAlpha=.18;}
-        ctx.fillStyle=open?'#246358':'#4a2530';ctx.strokeStyle=open?'#72f6d2':'#ff6570';ctx.lineWidth=3;rr(ctx,d.x,d.y,d.w,d.h,10);ctx.fill();ctx.stroke();
-        ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 17px sans-serif';ctx.fillStyle=open?'#a5ffdf':'#ffadb0';ctx.fillText(open?'已解锁':id==='a'?'接入锁定':'双重锁定',d.x+d.w/2,d.y+d.h/2);ctx.restore();
+      this.doorLayouts=[];
+      for(const [id,open] of [['a',state.access],['b',!!(state.terminals.a&&state.terminals.b)]]){
+        const d=level.walls.find(w=>w.id===doorIds[id==='a'?0:1]);if(!d)continue;
+        this.drawMainDoor(ctx,d,id,open);
       }
+    }
+    drawMainDoor(ctx,d,id,open){
+      const x=d.x,y=d.y,w=d.w,h=d.h,cx=x+w/2,cy=y+h/2;
+      const accent=open?'#63ffd0':'#ff9b55',rgb=open?'99,255,208':'255,139,78';
+      const code=id==='a'?'A-01':'B-02',label=id==='a'?'安检闸门':'双重解锁';
+      const status=open?'通 道 开 启':id==='a'?'安 检 锁 定':'终 端 锁 定';
+      ctx.save();
+      // 门外地面警示带与导向箭头，和普通灰蓝墙体拉开色相。
+      ctx.fillStyle=`rgba(${rgb},.075)`;ctx.fillRect(x-18,y-20,w+36,10);ctx.fillRect(x-18,y+h+10,w+36,10);
+      ctx.fillStyle=`rgba(${rgb},.55)`;
+      for(const side of [-1,1]){
+        const yy=side<0?y-15:y+h+15;
+        for(let offset=-66;offset<=66;offset+=44){
+          ctx.save();ctx.translate(cx+offset,yy);if(side>0)ctx.rotate(Math.PI);
+          ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(11,4);ctx.lineTo(5,4);ctx.lineTo(5,7);ctx.lineTo(-5,7);ctx.lineTo(-5,4);ctx.lineTo(-11,4);ctx.closePath();ctx.fill();ctx.restore();
+        }
+      }
+      // 厚重外门框：四角独立立柱和顶/底横梁。
+      ctx.shadowColor=`rgba(${rgb},.55)`;ctx.shadowBlur=open?12:16;
+      ctx.fillStyle='#0a151d';ctx.strokeStyle=accent;ctx.lineWidth=3;
+      rr(ctx,x-12,y-9,w+24,h+18,10);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+      ctx.strokeStyle=`rgba(${rgb},.42)`;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(x-6,y+9);ctx.lineTo(x-6,y+h-9);ctx.moveTo(x+w+6,y+9);ctx.lineTo(x+w+6,y+h-9);ctx.stroke();
+      // 门洞在开门后清晰可见，不再绘制整面半透明门板。
+      ctx.fillStyle=open?'rgba(43,151,125,.13)':'#081118';ctx.fillRect(x+3,y+3,w-6,h-6);
+      ctx.save();rr(ctx,x+3,y+3,w-6,h-6,5);ctx.clip();
+      const slide=open?Math.min(w*.47,82):0;
+      for(const side of [-1,1]){
+        const panelW=w/2-5,px=side<0?x+5-slide:cx+slide;
+        if(open&&((side<0&&px+panelW<x+2)||(side>0&&px>x+w-2)))continue;
+        const grad=ctx.createLinearGradient(px,y,px,y+h);
+        grad.addColorStop(0,open?'#17493f':'#3b2b2b');grad.addColorStop(.5,open?'#10372f':'#241d22');grad.addColorStop(1,open?'#0d2a27':'#17171d');
+        ctx.fillStyle=grad;ctx.fillRect(px,y+5,panelW,h-10);
+        ctx.strokeStyle=open?'#4cbf9e':'#b87350';ctx.lineWidth=2;ctx.strokeRect(px+1,y+6,panelW-2,h-12);
+        // 门板加强筋与斜向警示纹。
+        ctx.strokeStyle=open?'rgba(112,255,214,.18)':'rgba(255,173,105,.23)';ctx.lineWidth=4;
+        for(let yy=y+17;yy<y+h-8;yy+=18){ctx.beginPath();ctx.moveTo(px+9,yy);ctx.lineTo(px+panelW-9,yy);ctx.stroke();}
+        ctx.save();ctx.globalAlpha=open?0.16:0.28;ctx.strokeStyle=accent;ctx.lineWidth=7;
+        for(let offset=-h;offset<panelW+h;offset+=28){ctx.beginPath();ctx.moveTo(px+offset,y+h);ctx.lineTo(px+offset+h,y);ctx.stroke();}ctx.restore();
+      }
+      ctx.restore();
+      // 中央锁具与门缝：锁定时醒目，开启后转为绿色门禁灯。
+      ctx.fillStyle='#071017';ctx.strokeStyle=accent;ctx.lineWidth=2;
+      rr(ctx,cx-43,y-14,86,27,7);ctx.fill();ctx.stroke();
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='1000 14px monospace';ctx.fillStyle=accent;ctx.fillText(code,cx,y);
+      ctx.beginPath();ctx.arc(cx,y+20,open?8:9,0,TAU);ctx.fillStyle='#0b191f';ctx.fill();ctx.stroke();
+      if(open){
+        ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(cx-5,y+20);ctx.lineTo(cx-1,y+24);ctx.lineTo(cx+6,y+16);ctx.lineWidth=2.5;ctx.strokeStyle=accent;ctx.stroke();
+      }else{
+        ctx.fillStyle=accent;rr(ctx,cx-5,y+19,10,8,2);ctx.fill();
+        ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,y+19,4,Math.PI,0);ctx.stroke();
+      }
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='1000 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=open?'#baffe8':'#ffe0bd';ctx.fillText(label,cx,cy+1);
+      ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle=accent;ctx.fillText(status,cx,y+h+25);
+      // 两侧门禁灯柱，远处也能用颜色判断状态。
+      for(const sx of [x-15,x+w+15]){
+        ctx.fillStyle='#071016';rr(ctx,sx-5,cy-22,10,44,5);ctx.fill();
+        ctx.fillStyle=accent;ctx.shadowColor=accent;ctx.shadowBlur=10;rr(ctx,sx-2,cy-16,4,open?12:25,2);ctx.fill();ctx.shadowBlur=0;
+      }
+      ctx.restore();
+      this.doorLayouts.push({id:d.id,label,status,open,x,y,w,h,cx,cy});
     }
     drawTerminals(ctx,state){
       const list=(state.level||L).terminals;
