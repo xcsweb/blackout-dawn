@@ -63,8 +63,10 @@
     });
   }
 
-  function applyTargets(level,rng){
-    const access=pick(rng,ACCESS_SLOTS),a=pick(rng,TERMINAL_A_SLOTS),b=pick(rng,TERMINAL_B_SLOTS),power=pick(rng,POWER_SLOTS);
+  function applyTargets(level,rng,floor){
+    const access=pick(rng,ACCESS_SLOTS),a=pick(rng,TERMINAL_A_SLOTS),b=pick(rng,TERMINAL_B_SLOTS);
+    // 电源按楼层在中央/左侧/右侧轮换；同层不同种子保持一致，便于玩家学习核心区。
+    const power=POWER_SLOTS[(Math.max(1,floor)-1)%POWER_SLOTS.length];
     const positions={access,a,b,power};
     for(const t of level.terminals){
       const p=positions[t.id];if(p){t.x=p[0];t.y=p[1];}
@@ -177,6 +179,74 @@
     return errors;
   }
 
+  // 用真实碰撞、加减速、门锁和自动读条跑完整任务链；隔离守卫伤害，只验证地图可通关性。
+  function simulateMission(level){
+    const state=R.start({level});
+    state.guards.forEach(g=>{g.mode='offline';g.stun=9999;});
+    const legs=[];
+    const result={ok:false,errors:[],legs};
+    const objectives=[
+      {id:'access',done:()=>state.access},
+      {id:'a',done:()=>state.terminals.a},
+      {id:'b',done:()=>state.terminals.b},
+      {id:'power',done:()=>state.powerOff}
+    ];
+    function tick(input){
+      R.step(state,input||{},1/30);
+      return state.status!=='failed';
+    }
+    for(const objective of objectives){
+      const target=level.terminals.find(t=>t.id===objective.id);
+      if(!target){result.errors.push(`missing objective ${objective.id}`);return result;}
+      let path=null,repath=0,lastX=state.player.x,lastY=state.player.y,stuckSeconds=0;
+      let moved=false,braking=false;
+      // 每段最多 40 秒游戏时间；正常完整任务通常只需十几秒。
+      for(let i=0;i<1200;i++){
+        const p=state.player,d=Math.hypot(target.x-p.x,target.y-p.y),speed=Math.hypot(p.vx,p.vy);
+        if(braking||d<=58){
+          braking=true;
+          if(!tick({})){result.errors.push(`mission failed while stopping ${objective.id}`);return result;}
+          if(speed<8){
+            if(d<=72){moved=true;break;}
+            braking=false;path=null;
+          }
+          continue;
+        }
+        if(i%6===0||!path){path=R.findPath(state,target.x,target.y);repath=0;}
+        if(!path||path.length<2){result.errors.push(`mission no path ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}`);return result;}
+        let waypoint=path[path.length-1];
+        for(const node of path){if(Math.hypot(node.x-p.x,node.y-p.y)>28){waypoint=node;break;}}
+        const dx=waypoint.x-p.x,dy=waypoint.y-p.y,length=Math.max(1,Math.hypot(dx,dy));
+        if(!tick({x:dx/length,y:dy/length})){result.errors.push(`mission failed while moving ${objective.id}`);return result;}
+        repath++;
+        if(i%60===0){
+          const traveled=Math.hypot(p.x-lastX,p.y-lastY);
+          if(traveled<3&&i>0)stuckSeconds+=2;else stuckSeconds=0;
+          if(stuckSeconds>=4){result.errors.push(`mission stuck ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}`);return result;}
+          lastX=p.x;lastY=p.y;
+        }
+      }
+      if(!moved){result.errors.push(`mission move timeout ${objective.id}`);return result;}
+      state.player.vx=0;state.player.vy=0;
+      const duration=target.duration||2.2;
+      let completed=false;
+      for(let i=0;i<Math.ceil((duration+3)*30);i++){
+        tick({});
+        if(objective.done()){completed=true;break;}
+        if(state.status==='failed')break;
+      }
+      if(!completed){
+        const near=R.nearbyInteraction(state),p=state.player;
+        result.errors.push(`mission interaction ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}, near=${near&&near.id}, progress=${state.interaction.progress.toFixed(2)}`);
+        return result;
+      }
+      legs.push({id:objective.id,time:Number(state.time.toFixed(2))});
+    }
+    result.ok=state.powerOff&&state.won&&state.status==='won';
+    if(!result.ok)result.errors.push('mission did not reach won state');
+    return result;
+  }
+
   function finalize(level,floor,seed,runSeed,meta){
     level.floor=floor;level.seed=seed;level.runSeed=runSeed;
     level.id=`floor-${floor}-${hashString(String(seed)).toString(36)}`;
@@ -199,11 +269,19 @@
     for(let attempt=1;attempt<=maxAttempts;attempt++){
       const level=L.cloneLevel(L.createFixedLevel());
       const rng=rngFor(`${seed}:${attempt}`);
-      applyTargets(level,rng);
+      applyTargets(level,rng,floor);
       applyCovers(level,rng);
       applyGuards(level,floor,rng);
       const errors=validate(level);
-      if(!errors.length)return finalize(level,floor,seed,runSeed,{attempts:attempt,fallback:false,fixed:false,errors:[]});
+      let missionTime=null;
+      if(!errors.length){
+        const mission=simulateMission(level);
+        if(mission.ok){
+          missionTime=mission.legs.length?mission.legs[mission.legs.length-1].time:null;
+          return finalize(level,floor,seed,runSeed,{attempts:attempt,fallback:false,fixed:false,errors:[],missionValidated:true,missionTime});
+        }
+        errors.push(...mission.errors);
+      }
       errorsByAttempt.push({attempt,errors:errors.slice(0,8)});
     }
     const fallback=L.cloneLevel(L.createFixedLevel());
@@ -213,5 +291,5 @@
     return finalize(fallback,floor,seed,runSeed,{attempts:maxAttempts,fallback:true,fixed:true,errors:errorsByAttempt.slice(-3)});
   }
 
-  return {generateFloor,validate,signature,hashString,rngFor};
+  return {generateFloor,validate,simulateMission,signature,hashString,rngFor};
 });

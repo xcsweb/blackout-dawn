@@ -12,7 +12,7 @@
     constructor(canvas){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.W=390;this.H=844;this.dpr=1;this.time=0;
       this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.shake=0;this.terrain=null;this.terrainKey='';this.cinematicTime=0;
-      this.lightingMode='warning';this.podRows=[0,1,2].map(()=>({open:false,waking:false}));
+      this.lightingMode='warning';this.powerCenter={x:600,y:2700};this.podRows=[0,1,2].map(()=>({open:false,waking:false}));
       this.resize();
     }
     resize(){
@@ -77,7 +77,8 @@
       this.podRows=[0,1,2].map(row=>this.getPodCinematic(row));
       const p=state.player;
       const cinematic=state.powerOff&&state.powerOffAt!=null;
-      const focusX=cinematic?600:p.x,focusY=cinematic?2880:p.y;
+      const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
+      const focusX=cinematic?power.x:p.x,focusY=cinematic?2880:p.y;
       this.camera.x+=(focusX-this.camera.x)*Math.min(1,(dt||1/60)*3.2);
       this.camera.y+=(focusY-this.camera.y)*Math.min(1,(dt||1/60)*3.2);
       this.clampCamera();
@@ -86,7 +87,7 @@
       const sx=this.shake?(Math.random()-.5)*this.shake:0,sy=this.shake?(Math.random()-.5)*this.shake:0;
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
-      if(state.powerOff)this.drawSafeLighting(ctx);else this.drawWarningLighting(ctx);
+      if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
       this.drawHides(ctx,state);
       this.drawPods(ctx,state);
       this.drawDoors(ctx,state);
@@ -102,19 +103,20 @@
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
     }
     drawFallbackFloor(ctx){ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}}
-    drawWarningLighting(ctx){
+    drawWarningLighting(ctx,power){
       this.lightingMode='warning';
-      const pulse=.105+Math.sin(this.time*2.4)*.025;
-      const g=ctx.createRadialGradient(600,2700,24,600,2700,390);
+      const x=power.x,y=power.y,pulse=.105+Math.sin(this.time*2.4)*.025;
+      this.powerCenter={x,y};
+      const g=ctx.createRadialGradient(x,y,24,x,y,390);
       g.addColorStop(0,`rgba(255,72,88,${pulse+.045})`);g.addColorStop(.55,'rgba(255,62,78,.055)');g.addColorStop(1,'rgba(255,62,78,0)');
-      ctx.fillStyle=g;circle(ctx,600,2700,390);ctx.fill();
+      ctx.fillStyle=g;circle(ctx,x,y,390);ctx.fill();
       ctx.strokeStyle=`rgba(255,101,112,${.16+Math.sin(this.time*2.4)*.05})`;ctx.lineWidth=2;
-      for(const radius of [105,150]){circle(ctx,600,2700,radius);ctx.stroke();}
+      for(const radius of [105,150]){circle(ctx,x,y,radius);ctx.stroke();}
     }
-    drawSafeLighting(ctx){
-      this.lightingMode='safe';
+    drawSafeLighting(ctx,power){
+      this.lightingMode='safe';this.powerCenter={x:power.x,y:power.y};
       ctx.save();ctx.globalCompositeOperation='lighter';
-      const lights=[[600,2700,420],[600,2880,390],[600,2980,300]];
+      const lights=[[power.x,power.y,420],[600,2880,390],[600,2980,300]];
       for(const [x,y,r] of lights){
         const g=ctx.createRadialGradient(x,y,20,x,y,r);
         g.addColorStop(0,'rgba(110,255,220,.16)');g.addColorStop(.55,'rgba(86,255,207,.055)');g.addColorStop(1,'rgba(110,255,220,0)');
