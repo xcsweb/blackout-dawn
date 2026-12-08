@@ -48,11 +48,12 @@
     }
     buildTerrain(state){
       if(!globalThis.document||!globalThis.document.createElement)return;
+      const level=state.level||L;this.level=level;
       const canvas=globalThis.document.createElement('canvas');canvas.width=C.world.w;canvas.height=C.world.h;
       const ctx=canvas.getContext('2d');
       const bg=ctx.createLinearGradient(0,0,0,C.world.h);bg.addColorStop(0,'#07131c');bg.addColorStop(.5,'#0a1821');bg.addColorStop(1,'#071118');ctx.fillStyle=bg;ctx.fillRect(0,0,C.world.w,C.world.h);
       // 设施地板分区
-      for(const zone of L.zones){ctx.fillStyle=zone.id===3?'#111820':'#0d1c25';ctx.fillRect(64,zone.top,1072,zone.bottom-zone.top);}
+      for(const zone of level.zones){ctx.fillStyle=zone.id===3?'#111820':'#0d1c25';ctx.fillRect(64,zone.top,1072,zone.bottom-zone.top);}
       ctx.strokeStyle='rgba(103,205,211,.055)';ctx.lineWidth=1;
       for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}
       for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}
@@ -60,7 +61,7 @@
       ctx.strokeStyle='rgba(106,222,222,.11)';ctx.lineWidth=3;ctx.setLineDash([16,20]);
       ctx.beginPath();ctx.moveTo(600,260);ctx.lineTo(600,1270);ctx.moveTo(600,1460);ctx.lineTo(600,2280);ctx.moveTo(600,2380);ctx.lineTo(600,2820);ctx.stroke();ctx.setLineDash([]);
       // 总电源的红色警示灯由 drawCoreWarningLighting 动态绘制，断电后才能完全转为青色。
-      for(const light of L.lights){if(light.color==='255,95,104')continue;const g=ctx.createRadialGradient(light.x,light.y,10,light.x,light.y,light.r);g.addColorStop(0,`rgba(${light.color},.10)`);g.addColorStop(1,`rgba(${light.color},0)`);ctx.fillStyle=g;circle(ctx,light.x,light.y,light.r);ctx.fill();}
+      for(const light of level.lights){if(light.color==='255,95,104')continue;const g=ctx.createRadialGradient(light.x,light.y,10,light.x,light.y,light.r);g.addColorStop(0,`rgba(${light.color},.10)`);g.addColorStop(1,`rgba(${light.color},0)`);ctx.fillStyle=g;circle(ctx,light.x,light.y,light.r);ctx.fill();}
       // 区域编号和地面标识
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 92px Arial';ctx.fillStyle='rgba(130,225,225,.035)';
       ctx.fillText('01',600,420);ctx.fillText('02',600,1530);ctx.fillText('03',600,2420);
@@ -126,7 +127,7 @@
     }
     visible(x,y,pad=160){const s=this.worldToScreen(x,y);return s.x>-pad&&s.x<this.W+pad&&s.y>-pad&&s.y<this.H+pad;}
     drawHides(ctx,state){
-      for(const h of L.hides){if(!this.visible(h.x+h.w/2,h.y+h.h/2,200))continue;
+      for(const h of (state.level||L).hides){if(!this.visible(h.x+h.w/2,h.y+h.h/2,200))continue;
         ctx.fillStyle='rgba(26,73,76,.55)';ctx.strokeStyle='rgba(107,226,203,.35)';ctx.lineWidth=2;rr(ctx,h.x,h.y,h.w,h.h,16);ctx.fill();ctx.stroke();
         ctx.fillStyle='rgba(132,255,221,.45)';ctx.font='800 15px sans-serif';ctx.textAlign='center';ctx.fillText('掩 体',h.x+h.w/2,h.y+h.h/2+5);
       }
@@ -147,7 +148,7 @@
       }
     }
     drawDoors(ctx,state){
-      for(const w of L.walls){
+      for(const w of (state.level||L).walls){
         if(w.kind==='gate'){
           ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
           ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
@@ -159,14 +160,14 @@
         }
       }
       for(const [id,open] of [['a',state.access],['b',state.terminals.a&&state.terminals.b]]){
-        const d=L.walls.find(w=>w.id===`door-${id}`);if(!d)continue;
+        const d=(state.level||L).walls.find(w=>w.id===`door-${id}`);if(!d)continue;
         ctx.save();if(open){ctx.globalAlpha=.18;}
         ctx.fillStyle=open?'#246358':'#4a2530';ctx.strokeStyle=open?'#72f6d2':'#ff6570';ctx.lineWidth=3;rr(ctx,d.x,d.y,d.w,d.h,10);ctx.fill();ctx.stroke();
         ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 17px sans-serif';ctx.fillStyle=open?'#a5ffdf':'#ffadb0';ctx.fillText(open?'已解锁':id==='a'?'接入锁定':'双重锁定',d.x+d.w/2,d.y+d.h/2);ctx.restore();
       }
     }
     drawTerminals(ctx,state){
-      const list=[L.terminals[0],L.terminals[1],L.terminals[2],L.terminals[3]];
+      const list=(state.level||L).terminals;
       this.terminalLabels=[];
       for(const t of list){
         const done=t.kind==='access'?state.access:t.kind==='terminal'?state.terminals[t.id]:state.powerOff;
@@ -273,10 +274,11 @@
     }
   }
   function RCurrent(state){
-    if(!state.access)return L.terminals[0];
-    if(!state.terminals.a)return L.terminals[1];
-    if(!state.terminals.b)return L.terminals[2];
-    return L.terminals[3];
+    const list=(state.level||L).terminals;
+    if(!state.access)return list[0];
+    if(!state.terminals.a)return list[1];
+    if(!state.terminals.b)return list[2];
+    return list[3];
   }
   return Renderer;
 });

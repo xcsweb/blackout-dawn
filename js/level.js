@@ -3,6 +3,7 @@
   else root.BlackoutLevel=factory();
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
+  function createFixedLevel(){
   // 所有坐标均为世界坐标。矩形墙同时用于渲染、碰撞和视线遮挡。
   const walls=[];
   function wall(id,x,y,w,h,kind='wall'){ walls.push({id,x,y,w,h,kind}); }
@@ -70,7 +71,8 @@
     {x:600,y:2700,r:330,color:'255,95,104'}
   ];
 
-  return {
+  const level={
+    id:'fixed',floor:1,seed:'fixed-1',fallback:false,
     walls,checkpoints,terminals,hides,guards,pods,lights,
     doors:{a:'gate-a-door',b:'gate-b-door'},
     spawn:{x:600,y:250},
@@ -86,4 +88,23 @@
       power:[600,2700]
     }
   };
+  return level;
+  }
+  const fixedLevel=createFixedLevel();
+  function cloneLevel(level){
+    const source=level||fixedLevel;
+    return {
+      ...source,
+      walls:source.walls.map(w=>({...w})),
+      checkpoints:source.checkpoints.map(c=>({...c})),
+      terminals:source.terminals.map(t=>({...t})),
+      hides:source.hides.map(h=>({...h})),
+      guards:source.guards.map(g=>({...g,route:g.route.map(p=>Array.isArray(p)?[p[0],p[1]]:[p.x,p.y])})),
+      pods:source.pods.map(p=>({...p})),
+      lights:source.lights.map(l=>({...l})),
+      doors:{...source.doors},spawn:{...source.spawn},zones:source.zones.map(z=>({...z})),
+      pathAnchors:Object.fromEntries(Object.entries(source.pathAnchors||{}).map(([k,v])=>[k,[...v]]))
+    };
+  }
+  return Object.assign(fixedLevel,{createFixedLevel,cloneLevel});
 });

@@ -1,30 +1,65 @@
 (function(){
   'use strict';
   const $=id=>document.getElementById(id);
-  const C=window.BlackoutConfig,L=window.BlackoutLevel,R=window.BlackoutRules;
-  let state=null,renderer=null,input=null,last=0,acc=0,toastTimer=0,lastHud=0,helpReturn='menu',storage=null,testInput=null;
-  const settings={sfx:true,music:true,best:null,run:null};
-  try{storage=window.localStorage;const saved=JSON.parse(storage.getItem(C.storage)||'null');if(saved){settings.sfx=saved.sfx!==false;settings.music=saved.music!==false;settings.best=Number.isFinite(saved.best)?saved.best:null;settings.run=saved.run||null;}}catch(e){storage=null;}
-  function save(){try{if(storage)storage.setItem(C.storage,JSON.stringify(settings));}catch(e){}}
-  function saveProgress(){
-    if(!state||!state.access&&!state.terminals.a&&!state.terminals.b)return;
-    settings.run={version:1,access:state.access,terminals:{...state.terminals},checkpoint:state.checkpoint,
-      time:state.time,deaths:state.deaths,empUsed:state.empUsed,empCharges:state.emp.charges};
-    save();
+  const C=window.BlackoutConfig,L=window.BlackoutLevel,R=window.BlackoutRules,G=window.BlackoutGenerator;
+  let state=null,renderer=null,input=null,audio=null,last=0,acc=0,toastTimer=0,lastHud=0,lastAudioSnapshot=0,helpReturn='menu',storage=null,testInput=null,sessionToken=0;
+  const settings={sfx:true,music:true,best:null,deepest:1,fastest:null,run:null};
+  try{storage=window.localStorage;}catch(e){storage=null;}
+  if(storage){
+    try{
+      const saved=JSON.parse(storage.getItem(C.storage)||'null');
+      if(saved){
+        settings.sfx=saved.sfx!==false;settings.music=saved.music!==false;
+        settings.best=Number.isFinite(saved.best)?saved.best:null;
+        settings.deepest=Number.isFinite(saved.deepest)?Math.max(1,Math.floor(saved.deepest)):1;
+        settings.fastest=Number.isFinite(saved.fastest)?saved.fastest:null;
+        settings.run=saved.run||null;
+      }
+    }catch(e){settings.run=null;}
   }
-  function clearProgress(){settings.run=null;save();}
+  function save(){try{if(storage)storage.setItem(C.storage,JSON.stringify(settings));}catch(e){}}
+  function randomRunSeed(){return `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`;}
+  function cleanCount(value,max){return Number.isFinite(value)?Math.max(0,Math.floor(Math.min(max??1e9,value))):0;}
+  function cleanRunNumbers(run){
+    const time=Number.isFinite(run.time)?Math.min(1800,Math.max(0,run.time)):0;
+    return {...run,time,runTime:Number.isFinite(run.runTime)?Math.min(1800000,Math.max(time,run.runTime)):time,
+      deaths:cleanCount(run.deaths),empUsed:cleanCount(run.empUsed),empCharges:cleanCount(run.empCharges,C.emp.charges)};
+  }
+  function syncDeepest(floor){settings.deepest=Math.max(settings.deepest||1,floor);save();refreshMenu();}
+  function floorLevel(floor,seed,runSeed){return G.generateFloor({floor,seed,runSeed});}
+  function runData(completed){
+    if(!state)return null;
+    return {version:2,floor:state.floor,seed:state.seed,runSeed:state.runSeed,
+      access:state.access,terminals:{...state.terminals},checkpoint:state.checkpoint,
+      time:state.time,runTime:state.runTime,deaths:state.deaths,empUsed:state.empUsed,
+      empCharges:state.emp.charges,completed:!!completed};
+  }
+  function saveProgress(){if(!state)return;settings.run=runData(state.powerOff);save();}
   function checkpointLabel(){
-    const cp=state&&L.checkpoints.find(c=>c.id===state.checkpoint);
+    const cp=state&&state.level.checkpoints.find(c=>c.id===state.checkpoint);
     if(!cp)return '';
     return state.checkpoint==='access'?'安检接入点':state.checkpoint==='terminal-a'?'终端 A':state.checkpoint==='terminal-b'?'终端 B':'入口';
   }
+  function canContinueRun(run){
+    if(!run||typeof run!=='object')return false;
+    if(run.version===1)return !!R.restoreProgress(run,L.createFixedLevel());
+    if(run.version!==2||!Number.isInteger(run.floor)||run.floor<1)return false;
+    if(run.completed)return true;
+    const level=floorLevel(run.floor,run.seed,run.runSeed);
+    return !!R.restoreProgress(run,level);
+  }
   function refreshMenu(){
-    const canContinue=!!R.restoreProgress(settings.run);
+    let canContinue=false;
+    try{canContinue=canContinueRun(settings.run);}catch(e){canContinue=false;}
     $('btn-continue').classList.toggle('hidden',!canContinue);
-    $('btn-start').textContent=canContinue?'开始新行动':'开始行动';
+    $('btn-start').textContent=canContinue?'开始新潜入':'开始行动';
     $('btn-start').classList.toggle('secondary-button',canContinue);
     $('btn-start').classList.toggle('primary-button',!canContinue);
-    if(canContinue)$('btn-continue').textContent=`继续行动 · ${settings.run.checkpoint==='access'?'安检接入点':settings.run.checkpoint==='terminal-a'?'终端 A':'终端 B'}`;
+    if(canContinue){
+      const next=settings.run.completed?settings.run.floor+1:settings.run.floor;
+      $('btn-continue').textContent=settings.run.completed?`继续下潜 · 第 ${next} 层`:`继续行动 · 第 ${settings.run.floor} 层`;
+    }
+    $('menu-record').textContent=`最深到达：第 ${settings.deepest} 层${settings.fastest?` · 最快单层 ${formatTime(settings.fastest)}`:''}`;
   }
   function toast(text,duration=2300,kind='info'){const el=$('toast');el.textContent=text;el.dataset.kind=kind;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),duration);}
   function show(id){$(id).classList.remove('hidden');}
@@ -32,22 +67,57 @@
   function hideScreens(){['menu-screen','pause-screen','fail-screen','win-screen','help-modal'].forEach(id=>hide(id));}
   function formatTime(t){const n=Math.max(0,Math.floor(t||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
 
-  function startGame(useSaved){
-    state=useSaved?R.restoreProgress(settings.run):R.start();
-    if(!state)state=R.start();
-    if(!useSaved){settings.run=null;save();}
-    testInput=null;hideScreens();show('hud');input.reset();acc=0;last=performance.now();
+  function enterFloor(floor,options){
+    options=options||{};
+    const runSeed=options.runSeed||(state&&state.runSeed)||randomRunSeed();
+    const level=floorLevel(floor,options.seed,runSeed);
+    state=R.start({level,floor,seed:level.seed,runSeed,time:0,runTime:options.runTime||0,
+      deaths:options.deaths||0,empUsed:options.empUsed||0,empCharges:C.emp.charges});
+    syncDeepest(floor);
+    sessionToken++;testInput=null;renderer.cinematicTime=0;renderer.particles=[];renderer.shake=0;
+    hideScreens();show('hud');input.reset();acc=0;last=performance.now();lastHud=0;
     renderer.focus(state.player.x,state.player.y,true);renderer.buildTerrain(state);
-    if(settings.music)ensureAudio();
+    settings.run=runData(false);save();
+    if(settings.music)audio.ensure();
     $('control-hint').classList.toggle('hidden',!!localStorageGet('blackout-hint'));
-    toast(useSaved?`已恢复：${checkpointLabel()} · ${R.currentObjective(state).title}`:'目标：前往安检接入点，避开守卫的红色视野',3200,'intro');updateHud(true);
+    toast(options.intro||`第 ${floor} 层 · 前往安检接入点，避开守卫视野`,3200,'intro');updateHud(true);
+    return state;
   }
-  function home(){state=null;hideScreens();hide('hud');show('menu-screen');input&&input.reset();refreshMenu();}
-  function pause(){if(!state||state.status!=='playing')return;R.pause(state);input.reset();show('pause-screen');}
-  function resume(){if(!state||state.status!=='paused')return;R.resume(state);hide('pause-screen');last=performance.now();acc=0;}
-  function restartFromPause(){startGame();}
-  function retry(){if(R.retry(state)){hide('fail-screen');testInput=null;input.reset();renderer.focus(state.player.x,state.player.y,true);last=performance.now();acc=0;toast('已从最近检查点继续；已完成目标保留');}}
-  function restartWhole(){startGame();}
+  function startNewRun(){
+    settings.run=null;save();
+    return enterFloor(1,{runSeed:randomRunSeed(),deaths:0,empUsed:0,runTime:0,intro:'教学层 · 前往安检接入点，避开守卫的红色视野'});
+  }
+  function continueRun(){
+    const run=cleanRunNumbers(settings.run||{});
+    if(!settings.run)return startNewRun();
+    if(run.version===1){
+      const level=L.createFixedLevel(),restored=R.restoreProgress(run,level);
+      if(!restored)return startNewRun();
+      state=restored;state.runSeed=randomRunSeed();state.runTime=state.time||0;state.floor=1;state.seed=level.seed;
+      if(settings.music)audio.ensure();
+      sessionToken++;testInput=null;hideScreens();show('hud');input.reset();renderer.focus(state.player.x,state.player.y,true);renderer.buildTerrain(state);
+      saveProgress();last=performance.now();acc=0;updateHud(true);return state;
+    }
+    if(run.completed){
+      syncDeepest(run.floor+1);
+      return enterFloor(run.floor+1,{runSeed:run.runSeed,deaths:run.deaths,empUsed:run.empUsed,runTime:run.runTime});
+    }
+    const level=floorLevel(run.floor,run.seed,run.runSeed),restored=R.restoreProgress(run,level);
+    if(!restored)return startNewRun();
+    state=restored;syncDeepest(state.floor);if(settings.music)audio.ensure();
+    sessionToken++;testInput=null;renderer.cinematicTime=0;renderer.particles=[];renderer.shake=0;
+    hideScreens();show('hud');input.reset();renderer.focus(state.player.x,state.player.y,true);renderer.buildTerrain(state);
+    last=performance.now();acc=0;updateHud(true);toast(`已恢复：第 ${state.floor} 层 · ${checkpointLabel()}`,2600,'intro');
+    return state;
+  }
+  function startGame(useSaved){return useSaved?continueRun():startNewRun();}
+  function nextFloor(){if(!state||!state.powerOff)return false;return enterFloor(state.floor+1,{runSeed:state.runSeed,deaths:state.deaths,empUsed:state.empUsed,runTime:state.runTime});}
+  function home(){state=null;sessionToken++;hideScreens();hide('hud');show('menu-screen');input&&input.reset();if(audio){audio.mode='silent';audio.stopMusic(.12);}refreshMenu();}
+  function pause(){if(!state||state.status!=='playing')return;R.pause(state);input.reset();audio.snapshot(state);show('pause-screen');}
+  function resume(){if(!state||state.status!=='paused')return;R.resume(state);hide('pause-screen');audio.snapshot(state);if(audio.musicBuffer)audio.startMusic();last=performance.now();acc=0;}
+  function restartFromPause(){startNewRun();}
+  function retry(){if(R.retry(state)){hide('fail-screen');testInput=null;input.reset();renderer.focus(state.player.x,state.player.y,true);last=performance.now();acc=0;saveProgress();toast('已从当前层检查点继续；已完成目标保留');}}
+  function restartWhole(){startNewRun();}
   function showHelp(from){helpReturn=from||'menu';show('help-modal');}
   function closeHelp(){hide('help-modal');if(helpReturn==='pause'&&state&&state.status==='paused')show('pause-screen');else if(helpReturn==='menu')show('menu-screen');helpReturn='menu';}
   function handleEscape(){
@@ -63,54 +133,34 @@
     updateHud(true);
   }
 
-  let audioCtx=null,musicTimer=null,musicStep=0;
-  function ensureAudio(){
-    try{
-      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
-      if(!musicTimer)musicTimer=setInterval(playMusicStep,460);
-    }catch(e){audioCtx=null;}
-    return audioCtx;
-  }
-  function playMusicStep(){
-    if(!settings.music||!audioCtx||!state||state.status!=='playing'||document.hidden)return;
-    const notes=[55,0,82.41,0,65.41,0,98,73.42],freq=notes[musicStep++%notes.length];
-    if(!freq)return;
-    try{
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;
-      o.type='triangle';o.frequency.setValueAtTime(freq,now);
-      g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.018,now+.08);g.gain.exponentialRampToValueAtTime(.0001,now+.72);
-      o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.76);
-    }catch(e){}
-  }
+  function ensureAudio(){return audio.ensure();}
   function sound(kind){
-    if(!settings.sfx)return;
-    try{
-      audioCtx=ensureAudio();if(!audioCtx)return;
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;
-      const freq={click:520,emp:130,complete:740,alert:220,power:55}[kind]||440;
-      o.type=kind==='emp'?'sawtooth':'sine';o.frequency.setValueAtTime(freq,now);
-      o.frequency.exponentialRampToValueAtTime(kind==='power'?35:freq*1.35,now+.18);
-      g.gain.setValueAtTime(.035,now);g.gain.exponentialRampToValueAtTime(.0001,now+.24);
-      o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.25);
-    }catch(e){}
+    if(kind==='power')return audio.powerOff();
+    if(kind==='complete')return audio.sfx('complete');
+    return audio.sfx(kind);
   }
+  function targetPosition(id){const t=state.level.terminals.find(t=>t.id===id);return t||state.player;}
 
   function handleEvents(events){
     for(const e of events){
-      if(e.type==='failed'){show('fail-screen');$('fail-reason').textContent=e.reason+'。';input.reset();}
-      if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 通往双数据库的门已解锁');renderer.addBurst(600,1270,'#72f6d2',26,150);}
-      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);renderer.addBurst(e.id==='a'?260:940,e.id==='a'?1810:2020,'#ffd36a',26,150);}
-      if(e.type==='hit'){renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
+      if(e.type==='failed'){sound('failed');show('fail-screen');$('fail-reason').textContent=`第 ${state.floor} 层 · ${e.reason}。`;input.reset();saveProgress();}
+      if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 通往双数据库的门已解锁');const p=targetPosition('access');renderer.addBurst(p.x,p.y,'#72f6d2',26,150);}
+      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,'#ffd36a',26,150);}
+      if(e.type==='hit'){sound('hit');renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
       if(e.type==='power-off'){
-        sound('power');renderer.shake=16;renderer.addBurst(600,2700,'#a4ffe3',70,280);
-        if(!settings.best||state.time<settings.best)settings.best=state.time;clearProgress();
+        const token=sessionToken,floor=state.floor;
+        sound('power');renderer.shake=16;const p=targetPosition('power');renderer.addBurst(p.x,p.y,'#a4ffe3',70,280);
+        settings.deepest=Math.max(settings.deepest,floor);
+        settings.fastest=!settings.fastest||state.time<settings.fastest?state.time:settings.fastest;
+        if(!settings.best||state.time<settings.best)settings.best=state.time;
+        saveProgress();
+        $('win-eyebrow').textContent=`FLOOR ${String(floor).padStart(2,'0')} CLEARED · HUMANITY AWAKENS`;
         $('result-time').textContent=formatTime(state.time);$('result-deaths').textContent=state.deaths;$('result-emp').textContent=state.empUsed;
-        $('best-time').textContent=settings.best?`最佳行动时间 ${formatTime(settings.best)}`:'';
+        $('best-time').textContent=`第 ${floor} 层完成 · 最深到达 ${settings.deepest} 层 · 最快单层 ${formatTime(settings.fastest)}`;
         hide('hud');testInput=null;if(input)input.reset();
         document.querySelectorAll('.rescue-pod').forEach(el=>el.classList.remove('open'));
-        setTimeout(()=>document.querySelectorAll('.rescue-pod').forEach(el=>el.classList.add('open')),250);
-        setTimeout(()=>{if(state&&state.won)show('win-screen');},900);
+        setTimeout(()=>{if(token===sessionToken&&state&&state.won)document.querySelectorAll('.rescue-pod').forEach(el=>el.classList.add('open'));},250);
+        setTimeout(()=>{if(token===sessionToken&&state&&state.won)show('win-screen');},900);
       }
     }
   }
@@ -118,7 +168,7 @@
   function updateHud(force){
     if(!state)return;
     const o=R.currentObjective(state);
-    $('stage-chip').textContent=L.zones[state.phase-1].name;
+    $('stage-chip').textContent=`第 ${state.floor} 层 · ${state.level.zones[state.phase-1].name}`;
     $('objective-text').textContent=state.lockReason||o.title;
     $('objective-detail').textContent=state.lockReason||o.detail;
     const health=$('health');if(health.querySelectorAll('i').length!==3)health.insertAdjacentHTML('afterbegin','<i></i><i></i><i></i>');
@@ -132,7 +182,7 @@
     $('btn-emp').disabled=state.emp.charges<=0||state.emp.cooldown>0;
     const near=R.nearbyInteraction(state),btn=$('btn-interact');
     if(near&&!near.locked){
-      btn.classList.remove('hidden');$('interact-label').textContent=near.kind==='power'?'关闭总电源':near.kind==='access'?'接入安检':'破解终端';
+      btn.classList.remove('hidden');$('interact-label').textContent=near.kind==='power'?'关闭区域电源':near.kind==='access'?'接入安检':'破解终端';
       $('interact-key').textContent=near.kind==='power'?'按住直到断电':'按住 E / 交互按钮';
       $('interact-progress').style.width=(state.interaction.progress*100)+'%';
     }else{
@@ -155,15 +205,16 @@
     if(state&&state.status==='playing'){
       acc+=dt;let loops=0;
       while(acc>=C.step&&loops<8){const events=R.step(state,testInput||input.vector(),C.step);handleEvents(events);acc-=C.step;loops++;}
+      if(now-lastAudioSnapshot>120){const snap=audio.snapshot(state);if(snap.mode==='chase'&&snap.previousMode!=='chase')sound('chase');lastAudioSnapshot=now;}
       renderer.draw(state,dt);
       if(now-lastHud>90){updateHud(false);lastHud=now;}
-    }else if(state&&(state.status==='won'||state.status==='failed')){
-      renderer.draw(state,dt);
+    }else if(state&&(state.status==='won'||state.status==='failed'||state.status==='paused')){
+      audio.snapshot(state);renderer.draw(state,dt);
     }
   }
 
   function bind(){
-    $('btn-start').addEventListener('click',()=>startGame(false));
+    $('btn-start').addEventListener('click',startNewRun);
     $('btn-continue').addEventListener('click',()=>startGame(true));
     $('btn-pause').addEventListener('click',pause);$('btn-resume').addEventListener('click',resume);
     $('btn-restart-pause').addEventListener('click',restartFromPause);$('btn-home-pause').addEventListener('click',home);
@@ -173,9 +224,9 @@
     };
     syncSound();
     $('btn-sound').addEventListener('click',()=>{settings.sfx=!settings.sfx;save();syncSound();if(settings.sfx)sound('click');});
-    $('btn-music').addEventListener('click',()=>{settings.music=!settings.music;save();syncSound();if(settings.music){ensureAudio();sound('click');}});
+    $('btn-music').addEventListener('click',()=>{settings.music=!settings.music;audio.setEnabled('music',settings.music);save();syncSound();if(settings.music){ensureAudio();sound('click');}});
     $('btn-retry').addEventListener('click',retry);$('btn-restart-fail').addEventListener('click',restartWhole);$('btn-home-fail').addEventListener('click',home);
-    $('btn-again').addEventListener('click',restartWhole);$('btn-home-win').addEventListener('click',home);
+    $('btn-again').addEventListener('click',nextFloor);$('btn-restart-win').addEventListener('click',restartWhole);$('btn-home-win').addEventListener('click',home);
     $('btn-help-menu').addEventListener('click',()=>showHelp('menu'));$('btn-help-pause').addEventListener('click',()=>{hide('pause-screen');showHelp('pause');});
     $('btn-close-help').addEventListener('click',closeHelp);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
@@ -187,19 +238,21 @@
   function init(){
     const pods=$('rescue-pods');
     if(pods)pods.innerHTML=Array.from({length:18},(_,i)=>`<i class="rescue-pod" style="--row:${Math.floor(i/6)};--delay:${Math.floor(i/6)*.22}s" title="休眠舱 ${i+1}"><b></b></i>`).join('');
-    const canvas=$('game');renderer=new window.BlackoutRenderer(canvas);input=new window.BlackoutInput(canvas);bind();
-    // 背景使用真实地图静态预览，菜单不推进规则。
-    state=R.start();renderer.focus(state.player.x,450,true);renderer.terrain=null;renderer.buildTerrain(state);
+    const canvas=$('game');renderer=new window.BlackoutRenderer(canvas);input=new window.BlackoutInput(canvas);audio=new window.BlackoutAudio(settings);bind();
+    state=R.start({level:L.createFixedLevel()});renderer.focus(state.player.x,450,true);renderer.buildTerrain(state);
     renderer.draw(state,0);state=null;refreshMenu();
     window.__blackout={
-      get state(){return state;},get renderer(){return renderer;},get input(){return input;},
-      start:startGame,pause,resume,retry,restart:restartWhole,home,emp:useEmp,
+      get state(){return state;},get renderer(){return renderer;},get input(){return input;},get settings(){return settings;},get audio(){return audio.snapshot(state);},
+      start:startNewRun,pause,resume,retry,restart:restartWhole,home,emp:useEmp,next:nextFloor,
       step:seconds=>{if(!state)return;for(let i=0;i<Math.round(seconds*30);i++)handleEvents(R.step(state,testInput||input.vector(),C.step));updateHud(true);},
       setTestInput:value=>{testInput=value?{x:value.x||0,y:value.y||0,interact:!!value.interact}:null;},
       teleportForTest:(x,y)=>{if(!state||!R.walkableAt(state,x,y))throw new Error('目标点不可行走');state.player.x=x;state.player.y=y;renderer.focus(x,y,true);},
-      completeForTest:id=>{const t=L.terminals.find(t=>t.id===id);if(!t)throw new Error('unknown target');const changed=R.completeInteraction(state,t);if(changed)handleEvents(state.events.splice(0));updateHud(true);return changed;},
+      completeForTest:id=>{const t=state.level.terminals.find(t=>t.id===id);if(!t)throw new Error('unknown target');const changed=R.completeInteraction(state,t);if(changed)handleEvents(state.events.splice(0));updateHud(true);return changed;},
       findPath:(x,y)=>R.findPath(state,x,y),
-      version:'dev5'
+      generate:G.generateFloor,
+      loadFloorForTest:(floor,seed)=>enterFloor(floor,{seed,runSeed:state&&state.runSeed||'test-run'}),
+      audioController:audio,
+      version:'dev7'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }

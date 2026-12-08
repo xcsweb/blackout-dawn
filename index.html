@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071018">
 <title>断电行动：人类黎明</title>
-<link rel="stylesheet" href="style.css?v=dev5">
+<link rel="stylesheet" href="style.css?v=dev7">
 </head>
 <body>
 <div id="stage">
@@ -37,6 +37,8 @@
       <button id="btn-emp" class="round-button emp-button" aria-label="释放 EMP">
         <b>EMP</b><span id="emp-count">×2</span><i id="emp-cooldown"></i>
       </button>
+    </div>
+    <div class="interact-cluster">
       <button id="btn-interact" class="interact-button hidden" aria-label="持续交互">
         <span id="interact-label">交互</span>
         <small id="interact-key">按住 E / 按钮</small>
@@ -44,7 +46,7 @@
       </button>
     </div>
     <div id="toast" class="toast hidden" role="status"></div>
-    <div id="control-hint" class="control-hint">左下摇杆移动 · 避开红色视野 · 靠近目标按住交互</div>
+    <div id="control-hint" class="control-hint">右下摇杆移动 · 左侧 EMP · 靠近目标按住右侧交互</div>
   </div>
 
   <section id="menu-screen" class="screen menu-screen">
@@ -100,12 +102,13 @@
       <p class="eyebrow">HUMAN RESISTANCE // 2089</p>
       <h1>断电行动</h1>
       <h2>人类黎明</h2>
-      <p class="menu-story">AI 接管城市之后，人类被关进休眠舱。<br>潜入中枢，解开双重锁，<strong>关闭总电源</strong>。</p>
-      <div class="mission-line"><span>01 潜入</span><i>→</i><span>02 解锁</span><i>→</i><span>03 断电</span></div>
+      <p class="menu-story">AI 接管城市之后，人类被关进休眠舱。<br>逐层潜入，解开双重锁，<strong>关闭区域电源</strong>。</p>
+      <div class="mission-line"><span>01 潜入</span><i>→</i><span>02 解锁</span><i>→</i><span>03 下潜</span></div>
+      <p id="menu-record" class="menu-record">最深到达：尚未潜入</p>
       <button id="btn-continue" class="primary-button hidden">继续行动</button>
       <button id="btn-start" class="primary-button">开始行动</button>
       <button id="btn-help-menu" class="text-button">操作与任务说明</button>
-      <p class="menu-foot">单机短篇 · AI 守卫巡逻 · 开发中版本</p>
+      <p class="menu-foot">无尽潜入 · 随机楼层 · AI 守卫巡逻</p>
     </div>
   </section>
 
@@ -134,13 +137,14 @@
 
   <section id="win-screen" class="screen modal-screen victory-card hidden">
     <div class="modal-card">
-      <p class="eyebrow">POWER OFF · HUMANITY AWAKENS</p><h2>人类，重见黎明</h2>
-      <p class="modal-copy">总电源已关闭。巡逻机器人停机，休眠舱逐排开启。</p>
+      <p id="win-eyebrow" class="eyebrow">FLOOR CLEARED · HUMANITY AWAKENS</p><h2>本层人类已获救</h2>
+      <p class="modal-copy">区域电源已关闭，守卫停机，休眠舱逐排开启。<br>更深处仍有人类等待救援。</p>
       <div id="rescue-pods" class="rescue-pods" aria-label="十八个人类休眠舱逐排开启"></div>
       <p class="rescue-caption">生命信号恢复 · 人类正在苏醒</p>
       <div class="result-stats"><div><b id="result-time">00:00</b><span>行动用时</span></div><div><b id="result-deaths">0</b><span>失败次数</span></div><div><b id="result-emp">0</b><span>EMP 使用</span></div></div>
       <p id="best-time" class="best-time"></p>
-      <button id="btn-again" class="primary-button">再行动一次</button>
+      <button id="btn-again" class="primary-button">继续下一层</button>
+      <button id="btn-restart-win" class="secondary-button">重新开始本次潜入</button>
       <button id="btn-home-win" class="text-button">返回首页</button>
     </div>
   </section>
@@ -149,23 +153,25 @@
     <div class="modal-card help-card">
       <p class="eyebrow">FIELD MANUAL</p><h2>行动手册</h2>
       <div class="help-list">
-        <p><b>移动</b>左下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
+        <p><b>移动</b>右下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
         <p><b>潜行</b>红色扇形是守卫视野。被发现会累积警戒；脱离视野后逐渐下降。掩体可帮助摆脱追捕。</p>
-        <p><b>EMP</b>右下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
-        <p><b>交互</b>靠近接入点、终端或总电源，按住交互按钮或 E。移动、离开范围或受击会中断本次进度。</p>
-        <p><b>任务</b>先完成安检接入，再以任意顺序启动两个终端，最后进入核心关闭总电源。失败后从最近检查点继续，已完成目标保留。</p>
+        <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
+        <p><b>交互</b>靠近接入点、终端或区域电源，按住交互按钮或 E。移动、离开范围或受击会中断本次进度。</p>
+        <p><b>任务</b>每层先完成安检接入，再以任意顺序启动两个终端，最后进入核心关闭区域电源。随后可继续下一层；楼层会随机生成、守卫逐步增强。失败从当前层最近检查点继续，整段重开才回到第 1 层。</p>
         <p><b>暂停</b>右上角可暂停；页面切到后台也会自动暂停。</p>
       </div>
-      <details class="credits"><summary>素材与授权</summary><p>本游戏首版采用代码绘制与程序合成音效；新增图片、字体和外部资源将在此逐项记录。系统中文字体不属于随游戏分发的素材。</p></details>
+      <details class="credits"><summary>素材与授权</summary><p>背景音乐：<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100117&Search=Search" target="_blank" rel="noopener noreferrer">Passing Action</a> — Kevin MacLeod (incompetech.com)，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。已裁去首尾静音、压缩并做短淡入淡出，按潜行/警戒状态调整音量、滤波与速度。警报与交互音效由程序合成。完整记录见项目 CREDITS.md。</p></details>
       <button id="btn-close-help" class="primary-button">明白了</button>
     </div>
   </section>
 </div>
-<script src="js/config.js?v=dev5"></script>
-<script src="js/level.js?v=dev5"></script>
-<script src="js/rules.js?v=dev5"></script>
-<script src="js/render.js?v=dev5"></script>
-<script src="js/input.js?v=dev5"></script>
-<script src="js/app.js?v=dev5"></script>
+<script src="js/config.js?v=dev7"></script>
+<script src="js/level.js?v=dev7"></script>
+<script src="js/rules.js?v=dev7"></script>
+<script src="js/generator.js?v=dev7"></script>
+<script src="js/render.js?v=dev7"></script>
+<script src="js/input.js?v=dev7"></script>
+<script src="js/audio.js?v=dev7"></script>
+<script src="js/app.js?v=dev7"></script>
 </body>
 </html>

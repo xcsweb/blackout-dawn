@@ -6,10 +6,12 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 
+  function currentLevel(state){return state.level||L;}
   function rects(state){
-    return L.walls.filter(w=>{
-      if(w.id===L.doors.a) return !state.access;
-      if(w.id===L.doors.b) return !state.terminals.a||!state.terminals.b;
+    const level=currentLevel(state);
+    return level.walls.filter(w=>{
+      if(w.id===level.doors.a) return !state.access;
+      if(w.id===level.doors.b) return !state.terminals.a||!state.terminals.b;
       return true;
     });
   }
@@ -49,7 +51,7 @@
 
   function pointInHide(state){
     const p=state.player;
-    return L.hides.find(h=>p.x>=h.x&&p.x<=h.x+h.w&&p.y>=h.y&&p.y<=h.y+h.h)||null;
+    return currentLevel(state).hides.find(h=>p.x>=h.x&&p.x<=h.x+h.w&&p.y>=h.y&&p.y<=h.y+h.h)||null;
   }
 
   function canSee(state,g){
@@ -66,29 +68,33 @@
     return !lineBlocked(state,g.x,g.y,p.x,p.y);
   }
 
-  function createState(){
+  function createState(options){
+    options=options||{};
+    const level=options.level||L;
     return {
-      status:'playing', time:0, deaths:0, empUsed:0,
+      status:'playing', time:options.time||0, runTime:options.runTime||0, deaths:options.deaths||0, empUsed:options.empUsed||0,
+      floor:options.floor||level.floor||1, seed:options.seed||level.seed||'fixed-1', runSeed:options.runSeed||options.seed||'run-1',
+      level,
       access:false, terminals:{a:false,b:false}, powerOff:false, won:false,
       phase:1, checkpoint:'entry', alert:0, detection:0,
       interaction:{id:null,progress:0,held:false}, lockReason:'',
-      emp:{charges:C.emp.charges,cooldown:0,flash:0},
-      player:{x:L.spawn.x,y:L.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false},
-      guards:L.guards.map(g=>({...g,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,mode:'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null})),
-      pods:L.pods.map(p=>({...p})), particles:[], powerOffAt:null, events:[]
+      emp:{charges:Number.isFinite(options.empCharges)?options.empCharges:C.emp.charges,cooldown:0,flash:0},
+      player:{x:level.spawn.x,y:level.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false},
+      guards:level.guards.map(g=>({...g,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,mode:'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null})),
+      pods:level.pods.map(p=>({...p})), particles:[], powerOffAt:null, events:[]
     };
   }
 
   function resetPlayerAtCheckpoint(state){
-    const cp=L.checkpoints.find(c=>c.id===state.checkpoint)||L.checkpoints[0];
+    const cp=currentLevel(state).checkpoints.find(c=>c.id===state.checkpoint)||currentLevel(state).checkpoints[0];
     const p=state.player;
     p.x=cp.x; p.y=cp.y; p.vx=0;p.vy=0;p.health=3;p.hitCooldown=1.2;p.hidden=false;
     state.alert=0;state.detection=0;state.interaction={id:null,progress:0,held:false};state.lockReason='';
     state.emp={charges:state.emp.charges,cooldown:0,flash:0};
-    state.guards=L.guards.map(g=>({...g,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,mode:'patrol',stun:0,attackCooldown:0,lastSeen:null}));
+    state.guards=currentLevel(state).guards.map(g=>({...g,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,mode:'patrol',stun:0,attackCooldown:0,lastSeen:null}));
   }
 
-  function start(){ return createState(); }
+  function start(options){ return createState(options); }
   function pause(state){ if(state.status==='playing')state.status='paused'; }
   function resume(state){ if(state.status==='paused')state.status='playing'; }
 
@@ -99,8 +105,8 @@
 
   function restart(){ return createState(); }
 
-  function restoreProgress(data){
-    if(!data||data.version!==1||typeof data.access!=='boolean')return null;
+  function restoreProgress(data,level){
+    if(!data||(data.version!==1&&data.version!==2)||typeof data.access!=='boolean')return null;
     const a=data.terminals&&data.terminals.a,b=data.terminals&&data.terminals.b;
     if(typeof a!=='boolean'||typeof b!=='boolean')return null;
     if(!data.access&&(a||b))return null;
@@ -110,31 +116,39 @@
     if(data.checkpoint==='terminal-a'&&!a)return null;
     if(data.checkpoint==='terminal-b'&&!b)return null;
     if(a&&b&&!data.access)return null;
-    const s=createState();
+    if(data.version===2&&level){
+      if(data.floor&&level.floor!==data.floor)return null;
+      if(data.seed&&level.seed&&data.seed!==level.seed)return null;
+    }
+    const time=Number.isFinite(data.time)?Math.max(0,data.time):0;
+    const runTime=Number.isFinite(data.runTime)?Math.max(0,data.runTime):time;
+    const s=createState({level:level||L,floor:data.floor||1,seed:data.seed,runSeed:data.runSeed,
+      time:data.time,runTime:data.runTime,deaths:data.deaths,empUsed:data.empUsed,empCharges:data.empCharges});
     s.access=data.access;s.terminals={a,b};
     s.phase=a&&b?3:data.access?2:1;
     s.checkpoint=data.checkpoint;
-    if(Number.isFinite(data.time)&&data.time>=0)s.time=Math.min(data.time,30*60);
-    if(Number.isFinite(data.deaths)&&data.deaths>=0)s.deaths=Math.floor(data.deaths);
-    if(Number.isFinite(data.empUsed)&&data.empUsed>=0)s.empUsed=Math.floor(data.empUsed);
-    if(Number.isFinite(data.empCharges))s.emp.charges=clamp(Math.floor(data.empCharges),0,C.emp.charges);
+    s.time=Math.min(time,30*60);s.runTime=Math.min(runTime,30*60*1000);
+    s.deaths=Number.isFinite(data.deaths)?Math.max(0,Math.floor(data.deaths)):0;
+    s.empUsed=Number.isFinite(data.empUsed)?Math.max(0,Math.floor(data.empUsed)):0;
+    s.emp.charges=Number.isFinite(data.empCharges)?clamp(Math.floor(data.empCharges),0,C.emp.charges):C.emp.charges;
     resetPlayerAtCheckpoint(s);
     return s;
   }
 
   function currentObjective(state){
-    if(!state.access)return {id:'access',...L.terminals[0],stage:1,title:'前往安检接入点',detail:'跟随青色路标，完成区域接入'};
+    const terminals=currentLevel(state).terminals;
+    if(!state.access)return {id:'access',...terminals[0],stage:1,title:'前往安检接入点',detail:'跟随青色路标，完成区域接入'};
     if(!state.terminals.a||!state.terminals.b){
       const missing=!state.terminals.a&&!state.terminals.b?'A 与 B':!state.terminals.a?'A':'B';
-      const target=!state.terminals.a&&!state.terminals.b?L.terminals[1]:!state.terminals.a?L.terminals[1]:L.terminals[2];
+      const target=!state.terminals.a&&!state.terminals.b?terminals[1]:!state.terminals.a?terminals[1]:terminals[2];
       return {id:target.id,...target,stage:2,title:`启动终端 ${missing}`,detail:'两个终端可按任意顺序激活'};
     }
-    return {id:'power',...L.terminals[3],stage:3,title:'关闭 AI 总电源',detail:'进入核心，按住交互完成断电'};
+    return {id:'power',...terminals[3],stage:3,title:'关闭区域电源',detail:'进入核心，按住交互完成本层断电'};
   }
 
   function nearbyInteraction(state){
     const p=state.player;
-    const candidates=[L.terminals[0],L.terminals[1],L.terminals[2],L.terminals[3]];
+    const candidates=currentLevel(state).terminals;
     let nearest=null,best=Infinity;
     for(const t of candidates){
       if(t.kind==='access'&&state.access)continue;
@@ -181,7 +195,8 @@
       for(const pod of state.pods)pod.open=true;
       for(const g of state.guards){g.mode='offline';g.stun=9999;}
       emit(state,'power-off',{});
-      emit(state,'won',{time:state.time});
+      emit(state,'floor-complete',{floor:state.floor,time:state.time});
+      emit(state,'won',{time:state.time,floor:state.floor});
     }else{
       return false;
     }
@@ -245,6 +260,7 @@
     if(state.status!=='playing')return events;
     dt=Math.min(dt||C.step,.1);
     state.time+=dt;
+    state.runTime=(state.runTime||0)+dt;
     state.emp.cooldown=Math.max(0,state.emp.cooldown-dt);
     state.emp.flash=Math.max(0,state.emp.flash-dt);
     state.player.hitCooldown=Math.max(0,state.player.hitCooldown-dt);
