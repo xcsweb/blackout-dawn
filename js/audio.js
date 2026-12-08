@@ -44,7 +44,7 @@
       const ctx=this.ensure();if(!ctx||!this.settings.music||!this.musicBuffer||this.musicPlaying)return;
       const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
       source.buffer=this.musicBuffer;source.loop=true;source.playbackRate.value=.94;
-      filter.type='lowpass';filter.frequency.value=1500;filter.Q.value=.3;
+      filter.type='lowpass';filter.frequency.value=1900;filter.Q.value=.3;
       gain.gain.value=0;
       source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();
       this.musicSource=source;this.musicGain=gain;this.musicFilter=filter;this.musicPlaying=true;
@@ -65,10 +65,10 @@
       if(active)this.startMusic();else{this.stopMusic(immediate?.02:.16);return;}
       if(!this.musicGain)return;
       const config={
-        explore:{volume:.20,rate:.94,cutoff:1450},
-        suspicious:{volume:.27,rate:1.0,cutoff:2500},
-        chase:{volume:.34,rate:1.08,cutoff:4300}
-      }[this.mode]||{volume:.20,rate:.94,cutoff:1450};
+        explore:{volume:.62,rate:.94,cutoff:1900},
+        suspicious:{volume:.72,rate:1.0,cutoff:3000},
+        chase:{volume:.82,rate:1.08,cutoff:4800}
+      }[this.mode]||{volume:.62,rate:.94,cutoff:1900};
       const now=this.ctx.currentTime,timing=immediate?.035:.32;
       this.musicGain.gain.cancelScheduledValues(now);
       this.musicGain.gain.setTargetAtTime(config.volume,now,timing);

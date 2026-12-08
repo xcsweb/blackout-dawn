@@ -17,9 +17,9 @@
 - **来源**：[Incompetech 曲目页](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100117&Search=Search)；下载介绍页：[FreeMusicBG](https://freemusicbg.com/passing-action/)
 - **许可**：Incompetech 官方当前曲目页采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)；第三方介绍页曾记录 CC BY 3.0。两版均允许复制、改编及并入商业/非商业游戏，本项目按官方现行 4.0 署名。
 - **使用范围**：本游戏网页背景音乐；按许可要求保留作者、标题、来源/许可链接与修改说明。
-- **修改**：去掉源文件内嵌封面，转为 44.1kHz 立体声 MP3、112kbps，音量约 0.82；R10 后裁去首尾静音（使用约 4.05–48.72 秒区间），加入 0.18 秒淡入与 0.30 秒淡出，循环文件约 44.67 秒。游戏内实时调整音量、低通滤波与播放速率；未将音乐单独作为音乐曲目再发行或主张权利。
-- **署名文本**：`Passing Action — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0; edited for loop and adaptive playback.`
-- **本地文件**：`assets/audio/passing-action.mp3`（约 0.60 MB，页面实际加载）；原始下载文件已移除以减小项目体积。
+- **修改**：去掉源文件内嵌封面，转为 44.1kHz 立体声 MP3；R10 后裁去首尾静音（使用约 4.05–48.72 秒区间），加入 0.18 秒淡入与 0.30 秒淡出，循环文件约 44.67 秒。2026-12-08 为改善手机端可听度重新编码为 128kbps，并进行 EBU R128 响度标准化（目标 -16 LUFS、真峰值上限 -1.5 dBTP）；成品实测约 -16.6 LUFS、-1.6 dBTP。游戏内实时调整音量、低通滤波与播放速率；未将音乐单独作为音乐曲目再发行或主张权利。
+- **署名文本**：`Passing Action — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0; edited for loop, loudness normalization and adaptive playback.`
+- **本地文件**：`assets/audio/passing-action.mp3`（约 0.68 MB，页面实际加载）；原始下载文件已移除以减小项目体积。
 
 ### 未采用来源说明
 

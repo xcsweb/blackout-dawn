@@ -264,7 +264,7 @@
       generate:G.generateFloor,
       loadFloorForTest:(floor,seed)=>enterFloor(floor,{seed,runSeed:state&&state.runSeed||'test-run'}),
       audioController:audio,
-      version:'dev9'
+      version:'dev10'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
