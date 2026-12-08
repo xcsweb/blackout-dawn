@@ -137,7 +137,7 @@
 
   function currentObjective(state){
     const terminals=currentLevel(state).terminals;
-    if(!state.access)return {id:'access',...terminals[0],stage:1,title:'前往安检接入点',detail:'跟随青色路标，完成区域接入'};
+    if(!state.access)return {id:'access',...terminals[0],stage:1,title:'前往安检接入点',detail:'站定后自动接入，离开范围将重新计时'};
     if(!state.terminals.a||!state.terminals.b){
       const missing=!state.terminals.a&&!state.terminals.b?'A 与 B':!state.terminals.a?'A':'B';
       const target=!state.terminals.a&&!state.terminals.b?terminals[1]:!state.terminals.a?terminals[1]:terminals[2];
@@ -310,9 +310,13 @@
 
     const nearby=nearbyInteraction(state);
     state.lockReason=nearby&&nearby.locked?nearby.reason:'';
-    const held=!!input.interact;
-    state.interaction.held=held;
-    if(!nearby||nearby.locked||!held||moving||state.alert>72||state.status!=='playing'){
+    const automatic=nearby&&nearby.kind==='access';
+    const held=automatic||!!input.interact;
+    // 自动接入要求角色真正停稳，不能在松开摇杆后的惯性滑行中累计。
+    const actualSpeed=Math.hypot(p.vx,p.vy);
+    const interactionMoving=automatic?(moving||actualSpeed>8):moving;
+    state.interaction.held=held&&!interactionMoving;
+    if(!nearby||nearby.locked||!held||interactionMoving||state.alert>72||state.status!=='playing'){
       state.interaction.id=nearby&&!nearby.locked?nearby.id:null;
       state.interaction.progress=0;
     }else{

@@ -40,12 +40,18 @@
     if(!cp)return '';
     return state.checkpoint==='access'?'安检接入点':state.checkpoint==='terminal-a'?'终端 A':state.checkpoint==='terminal-b'?'终端 B':'入口';
   }
-  function canContinueRun(run){
-    if(!run||typeof run!=='object')return false;
-    if(run.version===1)return !!R.restoreProgress(run,L.createFixedLevel());
-    if(run.version!==2||!Number.isInteger(run.floor)||run.floor<1)return false;
+  function normalizedRun(run){
+    if(!run||typeof run!=='object')return null;
+    const legacy=run.version===1;
+    if(!legacy&&run.version!==2)return null;
+    const floor=!legacy&&Number.isInteger(run.floor)&&run.floor>=1?run.floor:1;
+    // v1 没有楼层/待下潜语义，即使混入 completed 也按第 1 层当前进度恢复。
+    return {...run,floor,completed:legacy?false:!!run.completed,legacy};
+  }
+  function canContinueRun(raw){
+    const run=normalizedRun(raw);if(!run)return false;
     if(run.completed)return true;
-    const level=floorLevel(run.floor,run.seed,run.runSeed);
+    const level=run.legacy?L.createFixedLevel():floorLevel(run.floor,run.seed,run.runSeed);
     return !!R.restoreProgress(run,level);
   }
   function refreshMenu(){
@@ -56,8 +62,8 @@
     $('btn-start').classList.toggle('secondary-button',canContinue);
     $('btn-start').classList.toggle('primary-button',!canContinue);
     if(canContinue){
-      const next=settings.run.completed?settings.run.floor+1:settings.run.floor;
-      $('btn-continue').textContent=settings.run.completed?`继续下潜 · 第 ${next} 层`:`继续行动 · 第 ${settings.run.floor} 层`;
+      const run=normalizedRun(settings.run),floor=run.floor,next=run.completed?floor+1:floor;
+      $('btn-continue').textContent=run.completed?`继续下潜 · 第 ${next} 层`:`继续行动 · 第 ${floor} 层`;
     }
     $('menu-record').textContent=`最深到达：第 ${settings.deepest} 层${settings.fastest?` · 最快单层 ${formatTime(settings.fastest)}`:''}`;
   }
@@ -88,9 +94,11 @@
     return enterFloor(1,{runSeed:randomRunSeed(),deaths:0,empUsed:0,runTime:0,intro:'教学层 · 前往安检接入点，避开守卫的红色视野'});
   }
   function continueRun(){
-    const run=cleanRunNumbers(settings.run||{});
     if(!settings.run)return startNewRun();
-    if(run.version===1){
+    const normalized=normalizedRun(settings.run);
+    if(!normalized)return startNewRun();
+    const run=cleanRunNumbers(normalized);
+    if(run.legacy){
       const level=L.createFixedLevel(),restored=R.restoreProgress(run,level);
       if(!restored)return startNewRun();
       state=restored;state.runSeed=randomRunSeed();state.runTime=state.time||0;state.floor=1;state.seed=level.seed;
@@ -182,16 +190,18 @@
     $('btn-emp').disabled=state.emp.charges<=0||state.emp.cooldown>0;
     const near=R.nearbyInteraction(state),btn=$('btn-interact');
     if(near&&!near.locked){
-      btn.classList.remove('hidden');$('interact-label').textContent=near.kind==='power'?'关闭区域电源':near.kind==='access'?'接入安检':'破解终端';
-      $('interact-key').textContent=near.kind==='power'?'按住直到断电':'按住 E / 交互按钮';
+      btn.classList.remove('hidden');btn.classList.toggle('automatic',near.kind==='access');
+      $('interact-label').textContent=near.kind==='power'?'关闭区域电源':near.kind==='access'?'正在接入安检':'破解终端';
+      $('interact-key').textContent=near.kind==='access'?'自动进行 · 离开重置':near.kind==='power'?'按住直到断电':'按住 E / 交互按钮';
       $('interact-progress').style.width=(state.interaction.progress*100)+'%';
     }else{
+      btn.classList.remove('automatic');
       btn.classList.add('hidden');
       if(near&&near.locked&&force)toast(near.reason);
     }
     const moving=Math.hypot(state.player.vx,state.player.vy)>25;
     if(moving&&$('toast').dataset.kind==='intro')hide('toast');
-    if((state.time>20||moving||state.interaction.held)&&!$('control-hint').classList.contains('hidden'))dismissControlHint();
+    if((state.time>20||moving||state.interaction.held||near&&near.kind==='access')&&!$('control-hint').classList.contains('hidden'))dismissControlHint();
   }
   function localStorageGet(k){try{return storage&&storage.getItem(k);}catch(e){return null;}}
   function dismissControlHint(){
@@ -252,7 +262,7 @@
       generate:G.generateFloor,
       loadFloorForTest:(floor,seed)=>enterFloor(floor,{seed,runSeed:state&&state.runSeed||'test-run'}),
       audioController:audio,
-      version:'dev7'
+      version:'dev8'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
