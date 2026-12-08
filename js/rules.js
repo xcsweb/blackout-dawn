@@ -141,9 +141,9 @@
     if(!state.terminals.a||!state.terminals.b){
       const missing=!state.terminals.a&&!state.terminals.b?'A 与 B':!state.terminals.a?'A':'B';
       const target=!state.terminals.a&&!state.terminals.b?terminals[1]:!state.terminals.a?terminals[1]:terminals[2];
-      return {id:target.id,...target,stage:2,title:`启动终端 ${missing}`,detail:'两个终端可按任意顺序激活'};
+      return {id:target.id,...target,stage:2,title:`启动终端 ${missing}`,detail:'站定自动破解，两个终端可按任意顺序激活'};
     }
-    return {id:'power',...terminals[3],stage:3,title:'关闭区域电源',detail:'进入核心，按住交互完成本层断电'};
+    return {id:'power',...terminals[3],stage:3,title:'关闭区域电源',detail:'进入核心并站定，自动断电；移动或离开将重置'};
   }
 
   function nearbyInteraction(state){
@@ -273,8 +273,6 @@
     const responsiveness=1-Math.exp(-C.player.accel*dt);
     p.vx+=(targetVx-p.vx)*responsiveness;p.vy+=(targetVy-p.vy)*responsiveness;
     if(!moving&&Math.hypot(p.vx,p.vy)<2){p.vx=0;p.vy=0;}
-    // 开始持续交互时站稳，避免惯性滑出终端范围导致读条反复中断。
-    if(input.interact&&!moving){p.vx=0;p.vy=0;}
     const blockers=rects(state);
     const moved=moveBody(p,p.vx*dt,p.vy*dt,C.player.radius,blockers);
     if(Math.abs(moved.x)<Math.abs(p.vx*dt)*.25)p.vx=0;
@@ -310,13 +308,12 @@
 
     const nearby=nearbyInteraction(state);
     state.lockReason=nearby&&nearby.locked?nearby.reason:'';
-    const automatic=nearby&&nearby.kind==='access';
-    const held=automatic||!!input.interact;
-    // 自动接入要求角色真正停稳，不能在松开摇杆后的惯性滑行中累计。
+    // 所有任务目标均为自动读条：不依赖按住，角色必须停止输入且实际速度足够低。
     const actualSpeed=Math.hypot(p.vx,p.vy);
-    const interactionMoving=automatic?(moving||actualSpeed>8):moving;
-    state.interaction.held=held&&!interactionMoving;
-    if(!nearby||nearby.locked||!held||interactionMoving||state.alert>72||state.status!=='playing'){
+    const interactionMoving=moving||actualSpeed>8;
+    const held=!!nearby&&!nearby.locked&&!interactionMoving&&state.alert<=72;
+    state.interaction.held=held;
+    if(!held){
       state.interaction.id=nearby&&!nearby.locked?nearby.id:null;
       state.interaction.progress=0;
     }else{

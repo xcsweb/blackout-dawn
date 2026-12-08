@@ -190,18 +190,20 @@
     $('btn-emp').disabled=state.emp.charges<=0||state.emp.cooldown>0;
     const near=R.nearbyInteraction(state),btn=$('btn-interact');
     if(near&&!near.locked){
-      btn.classList.remove('hidden');btn.classList.toggle('automatic',near.kind==='access');
-      $('interact-label').textContent=near.kind==='power'?'关闭区域电源':near.kind==='access'?'正在接入安检':'破解终端';
-      $('interact-key').textContent=near.kind==='access'?'自动进行 · 离开重置':near.kind==='power'?'按住直到断电':'按住 E / 交互按钮';
+      btn.classList.remove('hidden');btn.classList.add('automatic');
+      $('interact-label').textContent=near.kind==='power'?'正在关闭电源':near.kind==='access'?'正在接入安检':'正在破解终端';
+      $('interact-key').textContent='自动进行 · 移动/离开重置';
       $('interact-progress').style.width=(state.interaction.progress*100)+'%';
+      btn.setAttribute('aria-valuenow',String(Math.round(state.interaction.progress*100)));
     }else{
       btn.classList.remove('automatic');
       btn.classList.add('hidden');
+      btn.setAttribute('aria-valuenow','0');
       if(near&&near.locked&&force)toast(near.reason);
     }
     const moving=Math.hypot(state.player.vx,state.player.vy)>25;
     if(moving&&$('toast').dataset.kind==='intro')hide('toast');
-    if((state.time>20||moving||state.interaction.held||near&&near.kind==='access')&&!$('control-hint').classList.contains('hidden'))dismissControlHint();
+    if((state.time>20||moving||state.interaction.held||near)&&!$('control-hint').classList.contains('hidden'))dismissControlHint();
   }
   function localStorageGet(k){try{return storage&&storage.getItem(k);}catch(e){return null;}}
   function dismissControlHint(){
@@ -262,7 +264,7 @@
       generate:G.generateFloor,
       loadFloorForTest:(floor,seed)=>enterFloor(floor,{seed,runSeed:state&&state.runSeed||'test-run'}),
       audioController:audio,
-      version:'dev8'
+      version:'dev9'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }

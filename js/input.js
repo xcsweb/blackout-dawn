@@ -10,7 +10,7 @@
         this.keys.add(k);
         if(k==='escape'&&this.onPause)this.onPause();
         if(k==='q'&&this.onEmp)this.onEmp();
-        if(k==='e'||k===' ')this.interact=true;
+        // 所有任务交互均为站定自动读条，E/空格不再形成长按状态。
       });
       window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();this.keys.delete(k);if(k==='e'||k===' ')this.interact=false;});
       window.addEventListener('blur',()=>this.reset());
@@ -29,12 +29,6 @@
         joy.addEventListener('pointermove',e=>{if(e.pointerId===this.joy.id){e.preventDefault();update(e);}});
         const end=e=>{if(e.pointerId===this.joy.id){this.joy.id=null;this.joy.x=0;this.joy.y=0;knob.style.transform='translate(0,0)';}};
         joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
-      }
-      const interact=document.getElementById('btn-interact');
-      if(interact){
-        const down=e=>{e.preventDefault();this.interact=true;try{interact.setPointerCapture&&interact.setPointerCapture(e.pointerId);}catch(err){}};
-        const up=e=>{e.preventDefault();this.interact=false;};
-        interact.addEventListener('pointerdown',down);interact.addEventListener('pointerup',up);interact.addEventListener('pointercancel',up);interact.addEventListener('lostpointercapture',up);
       }
       const emp=document.getElementById('btn-emp');
       if(emp)emp.addEventListener('pointerdown',e=>{e.preventDefault();if(this.onEmp)this.onEmp();});

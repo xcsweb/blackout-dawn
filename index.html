@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071018">
 <title>断电行动：人类黎明</title>
-<link rel="stylesheet" href="style.css?v=dev8">
+<link rel="stylesheet" href="style.css?v=dev9">
 </head>
 <body>
 <div id="stage">
@@ -39,14 +39,14 @@
       </button>
     </div>
     <div class="interact-cluster">
-      <button id="btn-interact" class="interact-button hidden" aria-label="持续交互">
+      <div id="btn-interact" class="interact-button hidden" role="progressbar" aria-label="自动交互进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span id="interact-label">交互</span>
-        <small id="interact-key">站定自动接入</small>
+        <small id="interact-key">站定自动交互</small>
         <i id="interact-progress"></i>
-      </button>
+      </div>
     </div>
     <div id="toast" class="toast hidden" role="status"></div>
-    <div id="control-hint" class="control-hint">右下摇杆移动 · 左侧 EMP · 安检站定自动接入</div>
+    <div id="control-hint" class="control-hint">右下摇杆移动 · 左侧 EMP · 靠近目标站定自动交互</div>
   </div>
 
   <section id="menu-screen" class="screen menu-screen">
@@ -156,7 +156,7 @@
         <p><b>移动</b>右下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
         <p><b>潜行</b>红色扇形是守卫视野。被发现会累积警戒；脱离视野后逐渐下降。掩体可帮助摆脱追捕。</p>
         <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
-        <p><b>交互</b>安检接入点：进入范围并站定后自动计时，离开范围或继续移动会清零，回来重新计时。终端和区域电源仍需按住交互按钮或 E；受击会中断本次进度。</p>
+        <p><b>交互</b>安检、终端和区域电源均在进入范围并站定后自动计时，无需长按；移动、惯性滑行、离开范围或受击会清零，回来重新计时。警戒过高时也会暂停接入。</p>
         <p><b>任务</b>每层先完成安检接入，再以任意顺序启动两个终端，最后进入核心关闭区域电源。随后可继续下一层；楼层会随机生成、守卫逐步增强。失败从当前层最近检查点继续，整段重开才回到第 1 层。</p>
         <p><b>暂停</b>右上角可暂停；页面切到后台也会自动暂停。</p>
       </div>
@@ -165,13 +165,13 @@
     </div>
   </section>
 </div>
-<script src="js/config.js?v=dev8"></script>
-<script src="js/level.js?v=dev8"></script>
-<script src="js/rules.js?v=dev8"></script>
-<script src="js/generator.js?v=dev8"></script>
-<script src="js/render.js?v=dev8"></script>
-<script src="js/input.js?v=dev8"></script>
-<script src="js/audio.js?v=dev8"></script>
-<script src="js/app.js?v=dev8"></script>
+<script src="js/config.js?v=dev9"></script>
+<script src="js/level.js?v=dev9"></script>
+<script src="js/rules.js?v=dev9"></script>
+<script src="js/generator.js?v=dev9"></script>
+<script src="js/render.js?v=dev9"></script>
+<script src="js/input.js?v=dev9"></script>
+<script src="js/audio.js?v=dev9"></script>
+<script src="js/app.js?v=dev9"></script>
 </body>
 </html>
