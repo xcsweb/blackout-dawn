@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071018">
 <title>断电行动：人类黎明</title>
-<link rel="stylesheet" href="style.css?v=dev12">
+<link rel="stylesheet" href="style.css?v=dev13">
 </head>
 <body>
 <div id="stage">
@@ -128,6 +128,7 @@
     <div class="modal-card danger-card">
       <p class="eyebrow">CONNECTION LOST</p><h2>行动失败</h2>
       <p id="fail-reason" class="modal-copy">守卫发现了你。</p>
+      <p id="fail-taunt" class="guard-taunt hidden"></p>
       <p id="checkpoint-note" class="modal-copy muted">将从最近检查点继续，已完成的终端不会重置。</p>
       <button id="btn-retry" class="primary-button">从检查点继续</button>
       <button id="btn-restart-fail" class="secondary-button">重新开始整关</button>
@@ -154,7 +155,7 @@
       <p class="eyebrow">FIELD MANUAL</p><h2>行动手册</h2>
       <div class="help-list">
         <p><b>移动</b>右下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
-        <p><b>潜行</b>红色扇形是守卫视野。被发现会累积警戒；脱离视野后逐渐下降。掩体可帮助摆脱追捕。</p>
+        <p><b>掩体</b>进入掩体后看颜色：青色“隐蔽生效”表示未被持续目击；红色“已被目击”表示守卫看着你进入，仍会追来；黄色“正在搜索”表示守卫记得最后位置。趁红色状态脱离或使用 EMP，提前藏好并等守卫搜索结束才安全。</p>
         <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
         <p><b>交互</b>安检、终端和区域电源均在进入范围并站定后自动计时，无需长按；移动、惯性滑行、离开范围或受击会清零，回来重新计时。警戒过高时也会暂停接入。</p>
         <p><b>任务</b>每层先完成安检接入，再以任意顺序启动两个终端，最后进入核心关闭区域电源。随后可继续下一层；楼层会随机生成、守卫逐步增强。失败从当前层最近检查点继续，整段重开才回到第 1 层。</p>
@@ -165,13 +166,13 @@
     </div>
   </section>
 </div>
-<script src="js/config.js?v=dev12"></script>
-<script src="js/level.js?v=dev12"></script>
-<script src="js/rules.js?v=dev12"></script>
-<script src="js/generator.js?v=dev12"></script>
-<script src="js/render.js?v=dev12"></script>
-<script src="js/input.js?v=dev12"></script>
-<script src="js/audio.js?v=dev12"></script>
-<script src="js/app.js?v=dev12"></script>
+<script src="js/config.js?v=dev13"></script>
+<script src="js/level.js?v=dev13"></script>
+<script src="js/rules.js?v=dev13"></script>
+<script src="js/generator.js?v=dev13"></script>
+<script src="js/render.js?v=dev13"></script>
+<script src="js/input.js?v=dev13"></script>
+<script src="js/audio.js?v=dev13"></script>
+<script src="js/app.js?v=dev13"></script>
 </body>
 </html>

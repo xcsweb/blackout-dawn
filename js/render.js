@@ -12,6 +12,7 @@
     constructor(canvas){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.W=390;this.H=844;this.dpr=1;this.time=0;
       this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.shake=0;this.terrain=null;this.terrainKey='';this.cinematicTime=0;
+      this.renderTime=0;this.interpolation=1;this.playerRender={x:600,y:250,angle:-Math.PI/2};this.guardRender=new Map();this.lastState=null;
       this.lightingMode='warning';this.powerCenter={x:600,y:2700};this.podRows=[0,1,2].map(()=>({open:false,waking:false}));
       this.resize();
     }
@@ -24,7 +25,24 @@
       this.canvas.style.width=this.W+'px';this.canvas.style.height=this.H+'px';
       this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);this.clampCamera();
     }
-    focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;}this.clampCamera();}
+    focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
+    interpolatePosition(entity,alpha){
+      const x=Number.isFinite(entity.prevX)?entity.prevX:entity.x,y=Number.isFinite(entity.prevY)?entity.prevY:entity.y;
+      // 瞬移、检查点重置或加载新楼层时不做跨地图补间。
+      if(Math.hypot(entity.x-x,entity.y-y)>180)return {x:entity.x,y:entity.y};
+      return {x:x+(entity.x-x)*alpha,y:y+(entity.y-y)*alpha};
+    }
+    updateRenderTransform(state,dt,alpha){
+      const p=state.player,sameState=this.lastState===state;
+      this.playerRender=sameState?this.interpolatePosition(p,alpha):{x:p.x,y:p.y};
+      const positions=new Map();
+      for(const g of state.guards){
+        const pos=sameState?this.interpolatePosition(g,alpha):{x:g.x,y:g.y};
+        positions.set(g.id,pos);
+      }
+      this.guardRender=positions;this.lastState=state;
+      return this.playerRender;
+    }
     clampCamera(){
       const z=this.camera.zoom, vw=this.W/z, vh=this.H/z;
       this.camera.x=Math.max(vw/2,Math.min(C.world.w-vw/2,this.camera.x));
@@ -69,16 +87,17 @@
       ctx.fillText('CHECKPOINT // ACCESS',600,1320);ctx.fillText('DUAL DATABASE',600,2230);ctx.fillText('MAIN POWER CORE',600,2980);
       this.terrain=canvas;
     }
-    draw(state,dt){
+    draw(state,dt,alpha){
       const ctx=this.ctx;ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.W,this.H);
       ctx.fillStyle='#040a10';ctx.fillRect(0,0,this.W,this.H);
       this.time+=dt||0;
       if(state.won)this.cinematicTime+=dt||0;else this.cinematicTime=0;
       this.podRows=[0,1,2].map(row=>this.getPodCinematic(row));
       const p=state.player;
+      const renderPlayer=this.updateRenderTransform(state,dt,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
       const cinematic=state.powerOff&&state.powerOffAt!=null;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
-      const focusX=cinematic?power.x:p.x,focusY=cinematic?2880:p.y;
+      const focusX=cinematic?power.x:renderPlayer.x,focusY=cinematic?2880:renderPlayer.y;
       this.camera.x+=(focusX-this.camera.x)*Math.min(1,(dt||1/60)*3.2);
       this.camera.y+=(focusY-this.camera.y)*Math.min(1,(dt||1/60)*3.2);
       this.clampCamera();
@@ -88,10 +107,10 @@
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
-      this.drawHides(ctx,state);
       this.drawPods(ctx,state);
       this.drawDoors(ctx,state);
       this.drawTerminals(ctx,state);
+      this.drawHides(ctx,state);
       this.drawGuards(ctx,state);
       this.drawPlayer(ctx,state);
       this.drawParticles(ctx,dt);
@@ -129,9 +148,38 @@
     }
     visible(x,y,pad=160){const s=this.worldToScreen(x,y);return s.x>-pad&&s.x<this.W+pad&&s.y>-pad&&s.y<this.H+pad;}
     drawHides(ctx,state){
+      const cover=state.cover||{},activeId=cover.id,status=state.player.hidden?cover.status:null;
+      const palette=status==='exposed'?{rgb:'255,95,104',text:'已被目击',sub:'守卫知道你在这里'}
+        :status==='search'?{rgb:'255,211,106',text:'正在搜索',sub:'最后位置已暴露'}
+        :{rgb:'114,246,210',text:'隐蔽生效',sub:'守卫正在丢失目标'};
       for(const h of (state.level||L).hides){if(!this.visible(h.x+h.w/2,h.y+h.h/2,200))continue;
-        ctx.fillStyle='rgba(26,73,76,.55)';ctx.strokeStyle='rgba(107,226,203,.35)';ctx.lineWidth=2;rr(ctx,h.x,h.y,h.w,h.h,16);ctx.fill();ctx.stroke();
-        ctx.fillStyle='rgba(132,255,221,.45)';ctx.font='800 15px sans-serif';ctx.textAlign='center';ctx.fillText('掩 体',h.x+h.w/2,h.y+h.h/2+5);
+        const active=state.player.hidden&&h.id===activeId;
+        const rgb=active?palette.rgb:'107,226,203';
+        ctx.save();
+        if(active){ctx.shadowColor=`rgba(${rgb},.7)`;ctx.shadowBlur=16;}
+        ctx.fillStyle=active?`rgba(${rgb},.2)`:'rgba(26,73,76,.55)';
+        ctx.strokeStyle=active?`rgba(${rgb},.98)`:'rgba(107,226,203,.35)';ctx.lineWidth=active?4:2;
+        rr(ctx,h.x,h.y,h.w,h.h,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+        ctx.fillStyle=active?`rgba(${rgb},.72)`:'rgba(132,255,221,.45)';
+        ctx.font='800 15px "Microsoft YaHei",sans-serif';ctx.textAlign='center';
+        ctx.fillText('掩 体',h.x+h.w/2,h.y+h.h/2+5);
+        const tauntActive=cover.taunt&&state.time<(cover.tauntUntil||0);
+        if(active&&!tauntActive){
+          const cx=h.x+h.w/2,pulse=3+Math.sin(this.time*6)*1.5;
+          ctx.fillStyle=`rgba(${rgb},.16)`;circle(ctx,cx,h.y+h.h/2,h.h*.65+pulse);ctx.fill();
+          const bw=190,bh=45,by=h.y-66,screen=this.worldToScreen(cx,h.y);
+          const labelScreenX=Math.max(bw/2+10,Math.min(this.W-bw/2-10,screen.x));
+          const labelX=labelScreenX-this.W/2+this.camera.x;
+          ctx.fillStyle='rgba(5,15,21,.94)';ctx.strokeStyle=`rgba(${rgb},.85)`;ctx.lineWidth=1.5;
+          rr(ctx,labelX-bw/2,by,bw,bh,10);ctx.fill();ctx.stroke();
+          ctx.beginPath();ctx.moveTo(cx-7,by+bh-1);ctx.lineTo(cx,by+bh+8);ctx.lineTo(cx+7,by+bh-1);
+          ctx.fillStyle='rgba(5,15,21,.94)';ctx.fill();
+          ctx.textBaseline='middle';ctx.font='1000 14px "Microsoft YaHei",sans-serif';ctx.fillStyle=`rgb(${rgb})`;
+          ctx.fillText(palette.text,labelX,by+15);
+          ctx.font='700 10px "Microsoft YaHei",sans-serif';ctx.fillStyle='rgba(213,235,235,.82)';
+          ctx.fillText(palette.sub,labelX,by+32);ctx.textBaseline='alphabetic';
+        }
+        ctx.restore();
       }
     }
     drawPods(ctx,state){
@@ -262,36 +310,53 @@
       }
     }
     drawGuards(ctx,state){
+      const cover=state.cover||{};
       for(const g of state.guards){
         if(!this.visible(g.x,g.y,360))continue;
+        const gp=this.guardRender.get(g.id)||{x:g.x,y:g.y},gx=gp.x,gy=gp.y;
         const off=g.mode==='offline',stunned=g.stun>0;
         const color=off?'#42545c':stunned?'#62d9ff':g.mode==='chase'?'#ff4654':'#ff8068';
         if(!off&&!stunned){
           const range=C.guard.vision*(g.mode==='chase'?1.18:1),half=g.mode==='chase'?Math.PI:C.guard.cosHalf;
-          const grad=ctx.createRadialGradient(g.x,g.y,20,g.x,g.y,range);grad.addColorStop(0,hexA(color,.17));grad.addColorStop(1,hexA(color,.025));
-          ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.arc(g.x,g.y,range,g.angle-half,g.angle+half);ctx.closePath();ctx.fill();
+          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,.17));grad.addColorStop(1,hexA(color,.025));
+          ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);ctx.arc(gx,gy,range,g.angle-half,g.angle+half);ctx.closePath();ctx.fill();
           ctx.strokeStyle=hexA(color,.24);ctx.lineWidth=1.5;ctx.stroke();
         }
-        ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.angle+Math.PI/2);
+        ctx.save();ctx.translate(gx,gy);ctx.rotate(g.angle+Math.PI/2);
         ctx.fillStyle='#111b24';ctx.strokeStyle=color;ctx.lineWidth=2.5;rr(ctx,-17,-20,34,40,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=color;rr(ctx,-10,-14,20,9,4);ctx.fill();
         ctx.strokeStyle=hexA(color,.7);ctx.beginPath();ctx.moveTo(-13,17);ctx.lineTo(-18,27);ctx.moveTo(13,17);ctx.lineTo(18,27);ctx.stroke();
         ctx.restore();
-        if(stunned&&!off){ctx.fillStyle='#a9efff';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText(`EMP ${g.stun.toFixed(1)}s`,g.x,g.y-34);}
-        if(g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',g.x,g.y-30);}
+        if(stunned&&!off){ctx.fillStyle='#a9efff';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText(`EMP ${g.stun.toFixed(1)}s`,gx,gy-34);}
+        if(g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',gx,gy-30);}
+        if(cover.taunt&&cover.tauntGuard===g.id&&state.time<(cover.tauntUntil||0)){
+          ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+          const maxTextWidth=this.W-62;let fontSize=13;
+          ctx.font=`800 ${fontSize}px "Microsoft YaHei",sans-serif`;
+          while(ctx.measureText(cover.taunt).width>maxTextWidth&&fontSize>10){fontSize--;ctx.font=`800 ${fontSize}px "Microsoft YaHei",sans-serif`;}
+          const tw=Math.min(maxTextWidth,ctx.measureText(cover.taunt).width),bw=tw+22,bh=34;
+          const screen=this.worldToScreen(gx,gy),clampedX=Math.max(bw/2+12,Math.min(this.W-bw/2-12,screen.x));
+          const labelX=clampedX-this.W/2+this.camera.x,by=gy-78;
+          ctx.fillStyle='rgba(28,12,18,.96)';ctx.strokeStyle='#ff7b86';ctx.lineWidth=1.5;
+          rr(ctx,labelX-bw/2,by-bh/2,bw,bh,11);ctx.fill();ctx.stroke();
+          ctx.beginPath();ctx.moveTo(labelX-7,by+bh/2-1);ctx.lineTo(labelX,by+bh/2+8);ctx.lineTo(labelX+7,by+bh/2-1);ctx.fillStyle='rgba(28,12,18,.96)';ctx.fill();
+          ctx.fillStyle='#ffe5e7';ctx.fillText(cover.taunt,labelX,by+1,tw);ctx.restore();
+        }
       }
     }
     drawPlayer(ctx,state){
-      const p=state.player;ctx.save();ctx.translate(p.x,p.y);
-      if(p.hidden){ctx.fillStyle='rgba(114,246,210,.12)';circle(ctx,0,0,28);ctx.fill();}
+      const p=state.player,pos=this.playerRender||p,px=pos.x,py=pos.y;
+      const coverColor=p.coverState==='exposed'?'#ff5f68':p.coverState==='search'?'#ffd36a':'#72f6d2';
+      ctx.save();ctx.translate(px,py);
+      if(p.hidden){ctx.fillStyle=hexA(coverColor,.16);circle(ctx,0,0,32+Math.sin(this.time*5)*2);ctx.fill();ctx.strokeStyle=hexA(coverColor,.7);ctx.lineWidth=2;ctx.stroke();}
       ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,12,17,9,0,0,TAU);ctx.fill();
       ctx.rotate(p.angle+Math.PI/2);
-      ctx.fillStyle=p.hitCooldown>0&&Math.floor(this.time*12)%2?'#fff':'#d9fff3';ctx.strokeStyle='#56f2cf';ctx.lineWidth=2.5;
+      ctx.fillStyle=p.hitCooldown>0&&Math.floor(this.time*12)%2?'#fff':'#d9fff3';ctx.strokeStyle=p.hidden?coverColor:'#56f2cf';ctx.lineWidth=2.5;
       rr(ctx,-13,-17,26,34,10);ctx.fill();ctx.stroke();
       ctx.fillStyle='#102c35';rr(ctx,-9,-13,18,12,5);ctx.fill();ctx.fillStyle='#8effe2';ctx.fillRect(-6,-10,12,3);
       ctx.strokeStyle='#9dffe8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-11,10);ctx.lineTo(-16,20);ctx.moveTo(11,10);ctx.lineTo(16,20);ctx.stroke();
       ctx.restore();
-      ctx.strokeStyle='rgba(114,246,210,.65)';ctx.lineWidth=2;circle(ctx,p.x,p.y,23+Math.sin(this.time*4)*1.5);ctx.stroke();
+      ctx.strokeStyle=p.hidden?hexA(coverColor,.9):'rgba(114,246,210,.65)';ctx.lineWidth=2;circle(ctx,px,py,23+Math.sin(this.time*4)*1.5);ctx.stroke();
     }
     drawParticles(ctx,dt){
       for(let i=this.particles.length-1;i>=0;i--){const p=this.particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;if(p.life<=0){this.particles.splice(i,1);continue;}ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;circle(ctx,p.x,p.y,3);ctx.fill();}ctx.globalAlpha=1;
@@ -324,6 +389,7 @@
       const top=Math.max(150,(hud?hud.getBoundingClientRect().bottom:100)+48);
       const bottom=Math.max(top+70,(joy?joy.getBoundingClientRect().top:this.H-150)-82);
       this.arrowLayout={top,bottom,visible:false};
+      if(state.cover&&state.cover.taunt&&state.time<(state.cover.tauntUntil||0))return;
       if(s.x>55&&s.x<this.W-55&&s.y>top+18&&s.y<bottom){
         this.arrowLayout={top,bottom,visible:true,x:s.x,y:s.y,distanceY:s.y+25};
         return;

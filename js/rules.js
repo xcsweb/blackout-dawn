@@ -5,6 +5,11 @@
   'use strict';
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const COVER_TAUNTS=[
+    '我都看到你钻进去了，还躲？当我瞎呀！',
+    '别藏了，我看见你进去了！',
+    '这掩体挡得住视线，挡不住我记住你在哪儿！'
+  ];
 
   function currentLevel(state){return state.level||L;}
   function rects(state){
@@ -79,8 +84,9 @@
       phase:1, checkpoint:'entry', alert:0, detection:0,
       interaction:{id:null,progress:0,held:false}, lockReason:'',
       emp:{charges:Number.isFinite(options.empCharges)?options.empCharges:C.emp.charges,cooldown:0,flash:0},
-      player:{x:level.spawn.x,y:level.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false},
-      guards:level.guards.map(g=>({...g,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,mode:'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null})),
+      player:{x:level.spawn.x,y:level.spawn.y,prevX:level.spawn.x,prevY:level.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false,visible:false,coverState:null},
+      cover:{status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null},
+      guards:level.guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,mode:'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false})),
       pods:level.pods.map(p=>({...p})), particles:[], powerOffAt:null, events:[]
     };
   }
@@ -88,10 +94,11 @@
   function resetPlayerAtCheckpoint(state){
     const cp=currentLevel(state).checkpoints.find(c=>c.id===state.checkpoint)||currentLevel(state).checkpoints[0];
     const p=state.player;
-    p.x=cp.x; p.y=cp.y; p.vx=0;p.vy=0;p.health=3;p.hitCooldown=1.2;p.hidden=false;
+    p.x=cp.x; p.y=cp.y; p.prevX=p.x;p.prevY=p.y;p.vx=0;p.vy=0;p.health=3;p.hitCooldown=1.2;p.hidden=false;p.visible=false;p.coverState=null;
     state.alert=0;state.detection=0;state.interaction={id:null,progress:0,held:false};state.lockReason='';
+    state.cover={status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null};
     state.emp={charges:state.emp.charges,cooldown:0,flash:0};
-    state.guards=currentLevel(state).guards.map(g=>({...g,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,mode:'patrol',stun:0,attackCooldown:0,lastSeen:null}));
+    state.guards=currentLevel(state).guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,mode:'patrol',stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false}));
   }
 
   function start(options){ return createState(options); }
@@ -168,11 +175,11 @@
 
   function emit(state,type,data){ const event={type,time:state.time,...data}; state.events.push(event); return event; }
 
-  function fail(state,reason){
+  function fail(state,reason,data){
     if(state.status!=='playing')return false;
     state.status='failed';state.deaths++;state.alert=100;
     state.interaction.held=false;
-    emit(state,'failed',{reason});
+    emit(state,'failed',Object.assign({reason},data||{}));
     return true;
   }
 
@@ -225,6 +232,19 @@
 
   function moveGuard(state,g,dt,blockers){
     if(g.stun>0){g.stun=Math.max(0,g.stun-dt);if(g.stun===0&&g.mode==='stunned')g.mode='patrol';return;}
+    const player=state.player;
+    // 到达最后目击点不等于原地停手：若目标仍在近身范围且没有墙体遮挡，
+    // 保持追捕并完成抓捕；目标远离后仍按搜索/脱战流程处理。
+    const nearLastSeen=!!g.lastSeen&&dist(g,g.lastSeen)<28;
+    const closeDistance=dist(g,player);
+    const canReachPlayer=closeDistance<=C.guard.catchDistance-2&&!lineBlocked(state,g.x,g.y,player.x,player.y);
+    const closeGrab=(g.mode==='chase'||g.mode==='search')&&(nearLastSeen||g.sawEnterHide)&&
+      closeDistance<C.guard.catchDistance+4&&!lineBlocked(state,g.x,g.y,player.x,player.y);
+    if(closeGrab){
+      g.mode='chase';g.alert=100;g.lastSeen={x:player.x,y:player.y};g.searchTime=2.5;
+      // 攻击冷却中或尚差几像素时继续贴近，不能在攻击范围外停成木桩。
+      if(canReachPlayer)return;
+    }
     let target=null,speed=g.speed;
     if(!Array.isArray(g.route)||!g.route.length)g.route=[{x:g.x,y:g.y}];
     if(!Number.isInteger(g.waypoint)||g.waypoint<0||g.waypoint>=g.route.length)g.waypoint=0;
@@ -266,6 +286,9 @@
     state.player.hitCooldown=Math.max(0,state.player.hitCooldown-dt);
 
     const p=state.player;
+    p.prevX=p.x;p.prevY=p.y;
+    const cover=state.cover||(state.cover={status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null});
+    const wasHidden=!!p.hidden, wasVisible=!!p.visible;
     let ix=clamp(input.x||0,-1,1),iy=clamp(input.y||0,-1,1);
     const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il;}
     const moving=il>.08;
@@ -278,15 +301,43 @@
     if(Math.abs(moved.x)<Math.abs(p.vx*dt)*.25)p.vx=0;
     if(Math.abs(moved.y)<Math.abs(p.vy*dt)*.25)p.vy=0;
     if(moving)p.angle=Math.atan2(iy,ix);
-    p.hidden=!!pointInHide(state);
+    const hide=pointInHide(state);
+    p.hidden=!!hide;
+    if(!p.hidden){
+      cover.status=null;cover.id=null;cover.lastSeen=null;
+      for(const g of state.guards)g.sawEnterHide=false;
+    }else{
+      if(!wasHidden){
+        cover.id=hide.id;cover.lastSeen=wasVisible?{x:p.x,y:p.y}:null;
+        for(const g of state.guards)g.sawEnterHide=wasVisible&&g.mode==='chase';
+        const alreadyHunting=state.guards.some(g=>g.mode==='chase'||g.mode==='search');
+        if(wasVisible){
+          cover.status='exposed';cover.sightedAt=state.time;
+          cover.toast='你被盯着进入掩体了！守卫仍记得你的位置';cover.toastUntil=state.time+2.4;
+          emit(state,'cover-exposed',{id:hide.id});
+        }else if(alreadyHunting){
+          cover.status='search';cover.sightedAt=0;
+          cover.toast='已进入掩体 · 守卫正在搜索最后位置';cover.toastUntil=state.time+1.8;
+          emit(state,'cover-search',{id:hide.id});
+        }else{
+          cover.status='safe';cover.sightedAt=0;
+          cover.toast='隐蔽生效 · 保持静止，守卫会丢失目标';cover.toastUntil=state.time+1.8;
+          emit(state,'cover-safe',{id:hide.id});
+        }
+      }else if(cover.id!==hide.id){
+        cover.id=hide.id;cover.status=wasVisible?'exposed':'safe';cover.lastSeen=null;
+      }
+    }
 
     let visible=false,nearestThreat=Infinity;
     for(const g of state.guards){
       if(g.mode==='offline')continue;
+      g.prevX=g.x;g.prevY=g.y;
       g.attackCooldown=Math.max(0,g.attackCooldown-dt);
       const sees=canSee(state,g);
       if(sees){
         visible=true;g.mode='chase';g.lastSeen={x:p.x,y:p.y};g.alert=100;
+        if(p.hidden){cover.status='exposed';cover.sightedAt=state.time;cover.lastSeen={x:p.x,y:p.y};g.sawEnterHide=true;}
         nearestThreat=Math.min(nearestThreat,dist(g,p));
       }else if(g.mode==='chase'){
         g.alert=Math.max(0,g.alert-35*dt);
@@ -295,12 +346,32 @@
       }
       moveGuard(state,g,dt,blockers);
       const gd=dist(g,p);
-      if(g.mode==='chase'&&gd<42&&g.attackCooldown<=0&&p.hitCooldown<=0){
+      const nearLastSeen=!!g.lastSeen&&dist(g,g.lastSeen)<28;
+      const grabEligible=g.mode==='chase'||(g.mode==='search'&&(nearLastSeen||g.sawEnterHide));
+      if(grabEligible&&gd<C.guard.catchDistance&&g.attackCooldown<=0&&p.hitCooldown<=0&&!lineBlocked(state,g.x,g.y,p.x,p.y)){
         g.attackCooldown=1.05;p.hitCooldown=1;p.health--;
         state.interaction.progress=0;
-        emit(state,'hit',{health:p.health});
-        if(p.health<=0){fail(state,'守卫抓住了你');}
+        let taunt='';
+        if(g.sawEnterHide||p.hidden){
+          taunt=COVER_TAUNTS[state.deaths%COVER_TAUNTS.length];
+          const finalHit=p.health<=0;
+          if(finalHit||state.time>=(cover.tauntUntil||0)){
+            cover.taunt=taunt;cover.tauntUntil=state.time+3.2;cover.tauntGuard=g.id;
+            emit(state,'guard-taunt',{guard:g.id,text:taunt,finalHit});
+          }
+        }
+        emit(state,'hit',{health:p.health,taunt});
+        if(p.health<=0){fail(state,'守卫抓住了你',{taunt});}
       }
+    }
+    p.visible=visible;
+    if(p.hidden){
+      const exposed=visible||state.guards.some(g=>g.mode==='chase'&&g.sawEnterHide);
+      const hunting=state.guards.some(g=>g.mode==='chase'||g.mode==='search');
+      if(!visible)cover.status=exposed?'exposed':hunting?'search':'safe';
+      p.coverState=cover.status;
+    }else{
+      p.coverState=null;
     }
     if(visible)state.alert=Math.min(100,state.alert+C.guard.alertGain*dt);
     else state.alert=Math.max(0,state.alert-C.guard.alertDecay*(p.hidden?2.5:1)*dt);

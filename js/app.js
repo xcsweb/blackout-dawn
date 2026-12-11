@@ -151,7 +151,11 @@
 
   function handleEvents(events){
     for(const e of events){
-      if(e.type==='failed'){sound('failed');show('fail-screen');$('fail-reason').textContent=`第 ${state.floor} 层 · ${e.reason}。`;input.reset();saveProgress();}
+      if(e.type==='failed'){sound('failed');show('fail-screen');$('fail-reason').textContent=`第 ${state.floor} 层 · ${e.reason}。`;$('fail-taunt').textContent=e.taunt?`“${e.taunt}”`:'';$('fail-taunt').classList.toggle('hidden',!e.taunt);input.reset();saveProgress();}
+      if(e.type==='cover-safe'){toast('隐蔽生效 · 青色状态表示掩体正在保护你',1800,'cover');}
+      if(e.type==='cover-exposed'){toast('已被目击！红色掩体仍会被守卫追捕，换点或用 EMP',2400,'danger');}
+      if(e.type==='cover-search'){toast('已进入掩体 · 黄色状态表示守卫正在搜索最后位置',2000,'cover');}
+      if(e.type==='guard-taunt'&&!e.finalHit){clearTimeout(toastTimer);hide('toast');}
       if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 通往双数据库的门已解锁');const p=targetPosition('access');renderer.addBurst(p.x,p.y,'#72f6d2',26,150);}
       if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,'#ffd36a',26,150);}
       if(e.type==='hit'){sound('hit');renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
@@ -184,7 +188,10 @@
     $('health-text').textContent=`生命 ${state.player.health}/3`;
     $('alert-fill').style.width=state.alert+'%';
     $('alert-fill').style.background=state.alert>65?'#ff5f68':state.alert>30?'#ffd36a':'#72f6d2';
-    $('alert-text').textContent=state.alert>75?'追捕中':state.alert>30?'被怀疑':state.player.hidden?'掩体中':'未发现';
+    const coverLabel=state.player.coverState==='exposed'?'已被目击':state.player.coverState==='search'?'搜索最后位置':'隐蔽生效';
+    $('alert-text').textContent=state.alert>75?'追捕中':state.alert>30?'被怀疑':state.player.hidden?coverLabel:'未发现';
+    $('alert-text').classList.toggle('cover-safe',state.player.hidden&&state.player.coverState==='safe');
+    $('alert-text').classList.toggle('cover-danger',state.player.hidden&&state.player.coverState==='exposed');
     $('emp-count').textContent='×'+state.emp.charges;
     const cd=$('emp-cooldown');cd.style.height=state.emp.cooldown>0?(state.emp.cooldown/C.emp.cooldown*100)+'%':'0';
     $('btn-emp').disabled=state.emp.charges<=0||state.emp.cooldown>0;
@@ -218,7 +225,7 @@
       acc+=dt;let loops=0;
       while(acc>=C.step&&loops<8){const events=R.step(state,testInput||input.vector(),C.step);handleEvents(events);acc-=C.step;loops++;}
       if(now-lastAudioSnapshot>120){const snap=audio.snapshot(state);if(snap.mode==='chase'&&snap.previousMode!=='chase')sound('chase');lastAudioSnapshot=now;}
-      renderer.draw(state,dt);
+      renderer.draw(state,dt,acc/C.step);
       if(now-lastHud>90){updateHud(false);lastHud=now;}
     }else if(state&&(state.status==='won'||state.status==='failed'||state.status==='paused')){
       audio.snapshot(state);renderer.draw(state,dt);
@@ -264,7 +271,7 @@
       generate:G.generateFloor,
       loadFloorForTest:(floor,seed)=>enterFloor(floor,{seed,runSeed:state&&state.runSeed||'test-run'}),
       audioController:audio,
-      version:'dev12'
+      version:'dev13'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
