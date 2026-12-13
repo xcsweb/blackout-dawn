@@ -140,7 +140,7 @@
     sfx(kind){
       if(!this.settings.sfx)return false;
       const now=this.now();
-      const throttle={hit:.8,failed:2.5,chase:3.5}[kind]||0;
+      const throttle={hit:.8,failed:2.5,chase:3.5,'stabilizer-noise':.75}[kind]||0;
       if(throttle&&now-(this.lastAlert[kind]||-99)<throttle)return false;
       if(this.lastAlert[kind]!==undefined)this.lastAlert[kind]=now;
       this.stats.sfx++;
@@ -156,7 +156,7 @@
         this.tone({freq:620,endFreq:880,duration:.18,volume:.022,type:'square',delay:.22});
         return true;
       }
-      const presets={click:[520,700,.1],emp:[130,45,.32],complete:[660,990,.3],power:[70,32,.8],terminal:[520,780,.24]};
+      const presets={click:[520,700,.1],emp:[130,45,.32],complete:[660,990,.3],power:[70,32,.8],terminal:[520,780,.24],'stabilizer-noise':[330,240,.16]};
       const p=presets[kind]||[440,560,.16];
       return this.tone({freq:p[0],endFreq:p[1],duration:p[2],volume:kind==='power'?.045:.026,
         type:kind==='emp'?'sawtooth':'sine'});

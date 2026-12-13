@@ -1,7 +1,7 @@
 (function(root,factory){
-  if(typeof module==='object'&&module.exports) module.exports=factory(require('./config.js'),require('./level.js'));
-  else root.BlackoutRenderer=factory(root.BlackoutConfig,root.BlackoutLevel);
-})(typeof globalThis!=='undefined'?globalThis:this,function(C,L){
+  if(typeof module==='object'&&module.exports) module.exports=factory(require('./config.js'),require('./level.js'),require('./rules.js'));
+  else root.BlackoutRenderer=factory(root.BlackoutConfig,root.BlackoutLevel,root.BlackoutRules);
+})(typeof globalThis!=='undefined'?globalThis:this,function(C,L,R){
   'use strict';
   const TAU=Math.PI*2;
   function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
@@ -11,7 +11,7 @@
   class Renderer{
     constructor(canvas){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.W=390;this.H=844;this.dpr=1;this.time=0;
-      this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.shake=0;this.terrain=null;this.terrainKey='';this.cinematicTime=0;
+      this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.floatingTexts=[];this.shake=0;this.terrain=null;this.terrainKey='';this.cinematicTime=0;this.worldBounds=null;
       this.renderTime=0;this.interpolation=1;this.playerRender={x:600,y:250,angle:-Math.PI/2};this.guardRender=new Map();this.lastState=null;
       this.lightingMode='warning';this.powerCenter={x:600,y:2700};this.podRows=[0,1,2].map(()=>({open:false,waking:false}));
       this.resize();
@@ -46,7 +46,8 @@
     clampCamera(){
       const z=this.camera.zoom, vw=this.W/z, vh=this.H/z;
       this.camera.x=Math.max(vw/2,Math.min(C.world.w-vw/2,this.camera.x));
-      // 整个画布始终由 0..world 的地图覆盖；南北实体防线保证可达角色不进入 HUD/摇杆。
+      // 连续模式只放宽南端连接井；普通模式仍严格限制在 0..3100。
+      const bounds=this.worldBounds||{top:0,bottom:C.world.h};
       let focusY=vh*.42;
       if(globalThis.document){
         const hud=globalThis.document.querySelector('.top-hud');
@@ -55,11 +56,15 @@
         }
       }
       this.focusY=focusY;
-      const minY=focusY,maxY=C.world.h-(vh-focusY);
+      const minY=bounds.top<0?-100000:focusY,maxY=bounds.bottom-(vh-focusY);
       this.camera.y=Math.max(Math.min(minY,maxY),Math.min(Math.max(minY,maxY),this.camera.y));
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
+    addFloatingText(x,y,text,color='#ffd36a'){
+      this.floatingTexts.push({x,y,text,color,life:1.05,max:1.05});
+      if(this.floatingTexts.length>24)this.floatingTexts.shift();
+    }
     addBurst(x,y,color,count=18,speed=120){
       for(let i=0;i<count;i++){const a=Math.random()*TAU,s=speed*(.3+Math.random()*.7);this.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45+Math.random()*.45,max:1,color});}
       if(this.particles.length>240)this.particles.splice(0,this.particles.length-240);
@@ -67,7 +72,8 @@
     buildTerrain(state){
       if(!globalThis.document||!globalThis.document.createElement)return;
       const level=state.level||L;this.level=level;
-      const canvas=globalThis.document.createElement('canvas');canvas.width=C.world.w;canvas.height=C.world.h;
+      this.worldBounds=state.continuous?{top:-800,bottom:state.powerOff?3500:3300}:{top:0,bottom:C.world.h};
+      const canvas=globalThis.document.createElement('canvas');canvas.width=C.world.w;canvas.height=state.continuous?3300:C.world.h;
       const ctx=canvas.getContext('2d');
       const bg=ctx.createLinearGradient(0,0,0,C.world.h);bg.addColorStop(0,'#07131c');bg.addColorStop(.5,'#0a1821');bg.addColorStop(1,'#071118');ctx.fillStyle=bg;ctx.fillRect(0,0,C.world.w,C.world.h);
       // 设施地板分区
@@ -95,7 +101,7 @@
       this.podRows=[0,1,2].map(row=>this.getPodCinematic(row));
       const p=state.player;
       const renderPlayer=this.updateRenderTransform(state,dt,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
-      const cinematic=state.powerOff&&state.powerOffAt!=null;
+      const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
       const focusX=cinematic?power.x:renderPlayer.x,focusY=cinematic?2880:renderPlayer.y;
       this.camera.x+=(focusX-this.camera.x)*Math.min(1,(dt||1/60)*3.2);
@@ -111,9 +117,12 @@
       this.drawDoors(ctx,state);
       this.drawTerminals(ctx,state);
       this.drawHides(ctx,state);
+      this.drawNoise(ctx,state);
+      this.drawChips(ctx,state);
       this.drawGuards(ctx,state);
       this.drawPlayer(ctx,state);
       this.drawParticles(ctx,dt);
+      this.drawFloatingTexts(ctx,dt);
       ctx.restore();
       if(state.powerOff){ctx.fillStyle='rgba(74,255,211,.045)';ctx.fillRect(0,0,this.W,this.H);}
       if(state.won)this.drawVictoryCinematic(ctx,state);
@@ -200,7 +209,8 @@
     drawDoors(ctx,state){
       const level=state.level||L;
       const doorIds=[level.doors&&level.doors.a||'gate-a-door',level.doors&&level.doors.b||'gate-b-door'];
-      for(const w of level.walls){
+      const walls=state.continuous?R.rects(state):level.walls;
+      for(const w of walls){
         if(doorIds.includes(w.id))continue;
         if(w.kind==='gate'){
           ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
@@ -212,11 +222,37 @@
           ctx.fillStyle='#75dace22';ctx.fillRect(w.x+10,w.y+8,w.w-20,4);
         }
       }
+      if(state.continuous)this.drawConnectors(ctx,state);
       this.doorLayouts=[];
-      for(const [id,open] of [['a',state.access],['b',!!(state.terminals.a&&state.terminals.b)]]){
+      const bOpen=state.sequence?state.sequence.index>=3:!!(state.terminals.a&&state.terminals.b);
+      for(const [id,open] of [['a',state.access],['b',bOpen]]){
         const d=level.walls.find(w=>w.id===doorIds[id==='a'?0:1]);if(!d)continue;
         this.drawMainDoor(ctx,d,id,open);
       }
+    }
+    drawConnectors(ctx,state){
+      const open=state.powerOff,cx=600;
+      this.connectorStates={southOpen:open,northReturn:state.floor>1};
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      // 南侧连接井：断电后原 rail 不再绘制，这里强调真实可通行的 200px 缺口。
+      if(open){
+        ctx.fillStyle='rgba(98,255,207,.07)';ctx.fillRect(500,2860,200,420);
+        ctx.strokeStyle='rgba(114,246,210,.5)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
+        ctx.beginPath();ctx.moveTo(500,2888);ctx.lineTo(500,3270);ctx.moveTo(700,2888);ctx.lineTo(700,3270);ctx.stroke();ctx.setLineDash([]);
+        for(const y of [2940,3020,3100,3180]){
+          ctx.fillStyle=`rgba(114,246,210,${.45+Math.sin(this.time*3+y)*.15})`;
+          ctx.beginPath();ctx.moveTo(cx-12,y);ctx.lineTo(cx+12,y);ctx.lineTo(cx,y+16);ctx.closePath();ctx.fill();
+        }
+      }
+      if(state.floor>1){
+        ctx.fillStyle='rgba(98,217,255,.055)';ctx.fillRect(500,-280,200,324);
+        ctx.strokeStyle='rgba(98,217,255,.42)';ctx.lineWidth=2;ctx.setLineDash([10,12]);
+        ctx.beginPath();ctx.moveTo(500,-260);ctx.lineTo(500,180);ctx.moveTo(700,-260);ctx.lineTo(700,180);ctx.stroke();ctx.setLineDash([]);
+        ctx.font='800 12px "Microsoft YaHei",sans-serif';ctx.fillStyle='#8fdfff';ctx.fillText('返回上一深度',cx,112);
+        ctx.fillStyle='rgba(143,223,255,.7)';
+        for(const y of [-190,-110,-30]){ctx.beginPath();ctx.moveTo(cx-10,y+12);ctx.lineTo(cx+10,y+12);ctx.lineTo(cx,y-4);ctx.closePath();ctx.fill();}
+      }
+      ctx.restore();
     }
     drawMainDoor(ctx,d,id,open){
       const x=d.x,y=d.y,w=d.w,h=d.h,cx=x+w/2,cy=y+h/2;
@@ -280,23 +316,68 @@
       ctx.restore();
       this.doorLayouts.push({id:d.id,label,status,open,x,y,w,h,cx,cy});
     }
+    drawNoise(ctx,state){
+      const pulses=state.noise&&state.noise.pulses||[];
+      for(const p of pulses){
+        const age=Math.max(0,state.time-p.born),k=age/p.ttl;
+        if(k>=1)continue;
+        const radius=18+k*p.radius;
+        ctx.save();ctx.strokeStyle=`rgba(255,211,106,${(1-k)*.55})`;ctx.lineWidth=p.strong?3:2;
+        circle(ctx,p.x,p.y,radius);ctx.stroke();
+        ctx.strokeStyle=`rgba(255,238,180,${(1-k)*.24})`;circle(ctx,p.x,p.y,radius*.68);ctx.stroke();ctx.restore();
+      }
+    }
+    drawChips(ctx,state){
+      for(const chip of state.level.chips||[]){
+        if(state.chips[chip.id]||!this.visible(chip.x,chip.y,100))continue;
+        const type=chip.type||'score';
+        const color=type==='emp'?'#ffd36a':type==='haste'?'#ff8b68':'#72e6ff';
+        const label=type==='emp'?'EMP 芯片':type==='haste'?'疾速芯片':'数据芯片';
+        const pulse=1+Math.sin(this.time*4+chip.x)*.12;
+        ctx.save();ctx.translate(chip.x,chip.y);ctx.rotate(Math.PI/4);
+        ctx.strokeStyle=color+'59';ctx.lineWidth=2;ctx.strokeRect(-19*pulse,-19*pulse,38*pulse,38*pulse);
+        ctx.fillStyle='#0c2933';ctx.strokeStyle=color;ctx.lineWidth=2;ctx.fillRect(-10,-10,20,20);ctx.strokeRect(-10,-10,20,20);
+        ctx.rotate(-Math.PI/4);ctx.fillStyle=color;ctx.font='1000 10px monospace';ctx.textAlign='center';ctx.fillText(type==='emp'?'E':type==='haste'?'»':'D',0,4);ctx.restore();
+        ctx.font='800 11px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(label,chip.x,chip.y+43);
+      }
+    }
+    drawFloatingTexts(ctx,dt){
+      for(let i=this.floatingTexts.length-1;i>=0;i--){const t=this.floatingTexts[i];t.life-=dt;t.y-=28*dt;if(t.life<=0){this.floatingTexts.splice(i,1);continue;}
+        ctx.save();ctx.globalAlpha=Math.min(1,t.life/t.max*1.8);ctx.font='1000 20px monospace';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(4,12,18,.85)';ctx.strokeText(t.text,t.x,t.y);ctx.fillStyle=t.color;ctx.fillText(t.text,t.x,t.y);ctx.restore();}
+    }
     drawTerminals(ctx,state){
-      const list=(state.level||L).terminals;
+      const list=[...(state.level||L).terminals,...(state.sequence?(state.level.stabilizers||[]):[])];
       this.terminalLabels=[];
-      for(const t of list){
-        const done=t.kind==='access'?state.access:t.kind==='terminal'?state.terminals[t.id]:state.powerOff;
-        if(done&&t.kind!=='power')continue;
+      const placedLabelRects=[];
+      const objectiveId=RCurrent(state).id;
+      const sortedNodes=[...list].sort((a,b)=>{
+        const priority=t=>t.id===objectiveId?0:t.kind==='power'?1:1;
+        return priority(a)-priority(b);
+      });
+      for(const t of sortedNodes){
+        const done=t.kind==='access'?state.access:t.kind==='terminal'?state.terminals[t.id]:t.kind==='stabilizer'?state.stabilizers.c:state.powerOff;
+        if(done&&t.kind==='access')continue;
         if(!this.visible(t.x,t.y,150))continue;
-        const color=done?'#72f6d2':t.kind==='power'?'#ff6570':'#ffd36a';
+        const labelScreen=this.worldToScreen(t.x,t.y);
+        const hud=globalThis.document&&globalThis.document.querySelector('.top-hud');
+        const hudBottom=hud?hud.getBoundingClientRect().bottom:110;
+        // 屏幕外实体的标签不强行绘制，避免从地图边缘钻入顶部 HUD。
+        if(labelScreen.x<-30||labelScreen.x>this.W+30||labelScreen.y<hudBottom+34||labelScreen.y>this.H-120)continue;
+        const seqIndex=state.sequence?state.sequence.order.indexOf(t.id):-1;
+        const current=!state.sequence||seqIndex===state.sequence.index;
+        const color=done?'#72f6d2':t.kind==='power'?'#ff6570':current?'#ffd36a':'#78909a';
         const pulse=1+Math.sin(this.time*3+t.x)*.06;
         ctx.save();ctx.translate(t.x,t.y);ctx.scale(pulse,pulse);
         ctx.strokeStyle=hexA(color,.35);ctx.lineWidth=2;circle(ctx,0,0,44);ctx.stroke();
         ctx.fillStyle='#0a1821';ctx.strokeStyle=color;ctx.lineWidth=3;rr(ctx,-25,-30,50,60,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=hexA(color,.2);rr(ctx,-17,-21,34,25,5);ctx.fill();
-        ctx.fillStyle=color;ctx.font='900 17px monospace';ctx.textAlign='center';ctx.fillText(t.kind==='power'&&!done?'⏻':t.kind==='access'?'✓':done?'✓':'⌁',0,-2);
+        ctx.fillStyle=color;ctx.font='900 17px monospace';ctx.textAlign='center';ctx.fillText(t.kind==='power'&&!done?'⏻':t.kind==='access'?'✓':done?'✓':t.kind==='stabilizer'?'ϟ':'⌁',0,-2);
+        if(seqIndex>=0){ctx.font='1000 11px monospace';ctx.fillStyle=color;ctx.fillText(`${seqIndex+1}`,0,-38);}
         ctx.restore();
-        const title=t.kind==='power'&&done?'AI 总电源 · 已关闭':t.label;
-        const subtitle=t.kind==='power'?(done?'安全模式已启用':state.terminals.a&&state.terminals.b?'权限已解除':'需要终端 A + B'):'';
+        const baseTitle=t.kind==='power'&&done?'AI 总电源 · 已关闭':state.sequence&&seqIndex>=0?`${seqIndex+1}/3 · ${t.label}`:t.label;
+        const title=done&&t.kind!=='power'?`✓ ${baseTitle} · 已稳压`:baseTitle;
+        const allNodes=state.sequence?state.sequence.index>=3:state.terminals.a&&state.terminals.b;
+        const subtitle=done&&t.kind!=='power'?'节点已完成 · 进度已保存':t.kind==='power'?(done?'安全模式已启用':allNodes?'权限已解除':'需要完成稳压顺序'):state.sequence&&seqIndex>=0?(current?'当前目标 · 稳压会发出噪声':'顺序锁定 · 先完成高亮节点'):'';
         ctx.textAlign='center';
         ctx.font='800 16px "Microsoft YaHei",sans-serif';const titleWidth=ctx.measureText(title).width;
         ctx.font='700 12px sans-serif';const subtitleWidth=subtitle?ctx.measureText(subtitle).width:0;
@@ -304,9 +385,41 @@
         const screen=this.worldToScreen(t.x,t.y);
         const clampedScreenX=Math.max(margin+maxTextWidth/2,Math.min(this.W-margin-maxTextWidth/2,screen.x));
         const labelX=clampedScreenX-this.W/2+this.camera.x;
-        ctx.font='800 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=color;ctx.fillText(title,labelX,t.y+66);
-        this.terminalLabels.push({id:t.id,text:title,screenX:clampedScreenX,y:t.y+66,width:titleWidth,left:clampedScreenX-titleWidth/2,right:clampedScreenX+titleWidth/2});
-        if(subtitle){ctx.font='700 12px sans-serif';ctx.fillStyle=done?'#9dffe0':'#c5a0a8';ctx.fillText(subtitle,labelX,t.y+88);}
+        const controls=['#joystick','#btn-emp','#btn-interact'].map(selector=>{
+          const el=globalThis.document&&globalThis.document.querySelector(selector);
+          if(!el||el.classList.contains('hidden'))return null;
+          const r=el.getBoundingClientRect();return {left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
+        }).filter(Boolean);
+        const placeLabel=offset=>{
+          const top=screen.y+offset-18,bottom=screen.y+offset+(subtitle?27:5);
+          const rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top,bottom};
+          const blocked=top<hudBottom+8||bottom>this.H-10||controls.some(r=>rect.right>r.left&&rect.left<r.right&&rect.bottom>r.top&&rect.top<r.bottom);
+          return {offset,blocked,top,bottom};
+        };
+        const overlapsPlaced=candidate=>placedLabelRects.some(r=>candidate.rect.right>r.left+4&&candidate.rect.left<r.right-4&&
+          candidate.rect.bottom>r.top+3&&candidate.rect.top<r.bottom-3);
+        const below=placeLabel(t.kind==='stabilizer'?102:66);
+        const above=placeLabel(-58);
+        below.rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top:below.top,bottom:below.bottom};
+        above.rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top:above.top,bottom:above.bottom};
+        let placement=[below,above].find(p=>!p.blocked&&!overlapsPlaced(p));
+        if(!placement&&t.id===objectiveId){
+          // 当前目标优先：必要时允许沿纵向小幅错位，但不覆盖其他标签正文。
+          const belowBase=t.kind==='stabilizer'?102:66;
+          for(const offset of [belowBase+34,belowBase-34,belowBase+68,belowBase-68,-92,-126,-24]){
+            const shifted=placeLabel(offset);
+            shifted.rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top:shifted.top,bottom:shifted.bottom};
+            if(!shifted.blocked&&!overlapsPlaced(shifted)){placement=shifted;break;}
+          }
+        }
+        if(!placement)continue;
+        placedLabelRects.push(placement.rect);
+        const labelOffset=placement.offset;
+        ctx.font='800 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=color;ctx.fillText(title,labelX,t.y+labelOffset);
+        this.terminalLabels.push({id:t.id,text:title,subtitle,screenX:clampedScreenX,y:screen.y+labelOffset,width:maxTextWidth,
+          titleWidth,subtitleWidth,left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,
+          top:placement.top,bottom:placement.bottom,placement:labelOffset<0?'above':'below'});
+        if(subtitle){ctx.font='700 12px sans-serif';ctx.fillStyle=done?'#9dffe0':'#c5a0a8';ctx.fillText(subtitle,labelX,t.y+labelOffset+22);}
       }
     }
     drawGuards(ctx,state){
@@ -317,11 +430,24 @@
         const off=g.mode==='offline',stunned=g.stun>0;
         const color=off?'#42545c':stunned?'#62d9ff':g.mode==='chase'?'#ff4654':'#ff8068';
         if(!off&&!stunned){
-          const range=C.guard.vision*(g.mode==='chase'?1.18:1),half=g.mode==='chase'?Math.PI:C.guard.cosHalf;
+          const rays=R.visionRays(state,{...g,x:gx,y:gy},C.guard.visionRays);
+          const range=C.guard.vision*(g.mode==='chase'?1.18:1);
           const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,.17));grad.addColorStop(1,hexA(color,.025));
-          ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);ctx.arc(gx,gy,range,g.angle-half,g.angle+half);ctx.closePath();ctx.fill();
+          ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);
+          for(let i=0;i<rays.length;i++){const ray=rays[i];if(i===0)ctx.lineTo(ray.x,ray.y);else ctx.lineTo(ray.x,ray.y);}
+          ctx.closePath();ctx.fill();
           ctx.strokeStyle=hexA(color,.24);ctx.lineWidth=1.5;ctx.stroke();
+          // 墙体截断处加一道低亮边，让玩家能分辨“视野到墙为止”，而不是扇形消失。
+          ctx.strokeStyle=hexA(color,.38);ctx.lineWidth=1;
+          for(let i=1;i<rays.length;i++){
+            const a=rays[i-1],b=rays[i];
+            if(a.distance<range-1||b.distance<range-1){
+              ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+            }
+          }
         }
+        if(g.haste>0){ctx.save();ctx.strokeStyle='#ff7868';ctx.lineWidth=3;ctx.shadowColor='#ff4d5d';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(gx,gy,27+Math.sin(this.time*10)*2,0,TAU);ctx.stroke();ctx.restore();}
+        if(g.contestTarget){ctx.save();ctx.fillStyle='#ffd36a';ctx.font='1000 12px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillText('争夺芯片',gx,gy-52);ctx.restore();}
         ctx.save();ctx.translate(gx,gy);ctx.rotate(g.angle+Math.PI/2);
         ctx.fillStyle='#111b24';ctx.strokeStyle=color;ctx.lineWidth=2.5;rr(ctx,-17,-20,34,40,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=color;rr(ctx,-10,-14,20,9,4);ctx.fill();
@@ -329,6 +455,7 @@
         ctx.restore();
         if(stunned&&!off){ctx.fillStyle='#a9efff';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText(`EMP ${g.stun.toFixed(1)}s`,gx,gy-34);}
         if(g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',gx,gy-30);}
+        else if(g.investigate){ctx.fillStyle='#ffd36a';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('?',gx,gy-30);}
         if(cover.taunt&&cover.tauntGuard===g.id&&state.time<(cover.tauntUntil||0)){
           ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
           const maxTextWidth=this.W-62;let fontSize=13;
@@ -406,11 +533,15 @@
     }
   }
   function RCurrent(state){
-    const list=(state.level||L).terminals;
+    const list=[...(state.level||L).terminals,...(state.sequence?(state.level.stabilizers||[]):[])];
     if(!state.access)return list[0];
-    if(!state.terminals.a)return list[1];
-    if(!state.terminals.b)return list[2];
-    return list[3];
+    if(state.sequence&&state.sequence.index<3){
+      const id=state.sequence.order[state.sequence.index];
+      return list.find(t=>t.id===id)||list[1];
+    }
+    if(!state.sequence&&!state.terminals.a)return list[1];
+    if(!state.sequence&&!state.terminals.b)return list[2];
+    return list.find(t=>t.kind==='power')||list[3];
   }
   return Renderer;
 });

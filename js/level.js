@@ -74,6 +74,7 @@
   const level={
     id:'fixed',floor:1,seed:'fixed-1',fallback:false,
     walls,checkpoints,terminals,hides,guards,pods,lights,
+    connector:{id:'south-rail',x:494,y:2852,w:212,h:44,exitY:3090,enterY:3300+250},
     doors:{a:'gate-a-door',b:'gate-b-door'},
     spawn:{x:600,y:250},
     zones:[
@@ -91,6 +92,9 @@
   return level;
   }
   const fixedLevel=createFixedLevel();
+  function createStabilizer(){
+    return {id:'c',kind:'stabilizer',x:600,y:2075,r:32,label:'稳压节点 C',duration:2.6};
+  }
   function cloneLevel(level){
     const source=level||fixedLevel;
     return {
@@ -98,13 +102,17 @@
       walls:source.walls.map(w=>({...w})),
       checkpoints:source.checkpoints.map(c=>({...c})),
       terminals:source.terminals.map(t=>({...t})),
+      stabilizers:(source.stabilizers||[]).map(t=>({...t})),
+      chips:(source.chips||[]).map(t=>({...t})),
+      mechanics:source.mechanics?JSON.parse(JSON.stringify(source.mechanics)):null,
       hides:source.hides.map(h=>({...h})),
       guards:source.guards.map(g=>({...g,route:g.route.map(p=>Array.isArray(p)?[p[0],p[1]]:[p.x,p.y])})),
       pods:source.pods.map(p=>({...p})),
       lights:source.lights.map(l=>({...l})),
+      connector:source.connector?{...source.connector}:null,
       doors:{...source.doors},spawn:{...source.spawn},zones:source.zones.map(z=>({...z})),
       pathAnchors:Object.fromEntries(Object.entries(source.pathAnchors||{}).map(([k,v])=>[k,[...v]]))
     };
   }
-  return Object.assign(fixedLevel,{createFixedLevel,cloneLevel});
+  return Object.assign(fixedLevel,{createFixedLevel,createStabilizer,cloneLevel});
 });
