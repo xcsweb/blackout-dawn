@@ -369,11 +369,11 @@
     if(cause==='timeout'){
       lead='行动超时';detail='设施完成封锁，你在行动窗口内没有完成本段目标。';
     }else if(cause==='alert'){
-      detail=`它的视线从${fromDirection}方向扫过来，在你停留的位置持续聚焦，把警戒推满；满格会扣血并强制暴露，同一段内第二次再扣 2 点生命。`;
+      detail=`它的视线从${fromDirection}侧扫过来，在你停留的位置持续聚焦，把警戒推满；满格会扣血并强制暴露，同一段内第二次再扣 2 点生命。`;
     }else if(cause==='grab'){
-      detail=p.hidden?`它从${fromDirection}方向看着你躲进掩体，随后直接追了进来。`:`它从${fromDirection}方向追近；被发现后没有及时切断视线或拉开距离。`;
+      detail=p.hidden?`它从${fromDirection}侧看着你躲进掩体，随后直接追了进来。`:`它从${fromDirection}侧追近；被发现后没有及时切断视线或拉开距离。`;
     }else if(gx!=null){
-      detail=`它的视线从${fromDirection}方向扫过来，你没有及时躲到墙后。`;
+      detail=`它的视线从${fromDirection}侧扫过来，你没有及时躲到墙后。`;
     }
     return {lead:`深度 ${String(s.floor).padStart(2,'0')} · ${lead}`,detail};
   }

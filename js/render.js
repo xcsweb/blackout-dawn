@@ -73,22 +73,27 @@
         const available=Math.max(140,cardTop-hudBottom-topPad);
         const info=state.failInfo||{},p=state.player;
         const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
-        const pts=[{x:p.x,y:p.y}];
+        const core=[{x:p.x,y:p.y}];
         if(guard){
-          pts.push({x:guard.x,y:guard.y});
-          for(const ray of R.visionRays(state,guard,32))pts.push({x:ray.x,y:ray.y});
+          core.push({x:guard.x,y:guard.y});
         }else if(Number.isFinite(info.guardX)&&Number.isFinite(info.guardY)){
-          pts.push({x:info.guardX,y:info.guardY});
+          core.push({x:info.guardX,y:info.guardY});
         }
+        const pts=[...core];
+        if(guard)for(const ray of R.visionRays(state,guard,32))pts.push({x:ray.x,y:ray.y});
         const framePad=cfg.failFramePad||34;
-        let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-        for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
-        minX-=framePad;maxX+=framePad;minY-=framePad;maxY+=framePad;
-        const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
+        const boundsOf=list=>{let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;for(const pt of list){a=Math.min(a,pt.x);b=Math.max(b,pt.x);c=Math.min(c,pt.y);d=Math.max(d,pt.y);}return {minX:a,maxX:b,minY:c,maxY:d};};
+        const union=boundsOf(pts),center=boundsOf(core);
+        union.minX-=framePad;union.maxX+=framePad;union.minY-=framePad;union.maxY+=framePad;
+        center.minX-=framePad*.6;center.maxX+=framePad*.6;center.minY-=framePad*.6;center.maxY+=framePad*.6;
+        const bw=Math.max(1,union.maxX-union.minX),bh=Math.max(1,union.maxY-union.minY);
         const fit=Math.min((this.W-margin*2)/bw,(available-margin*2)/bh);
-        z=Math.max(cfg.failMinZoom||.24,Math.min(this.baseZoom||z,fit));
+        const minZoom=cfg.failMinZoom||.24;
+        z=Math.max(minZoom,Math.min(this.baseZoom||z,fit));
+        // 缩到下限时优先把玩家与发现者留在画面中心，锥体远端允许出画，避免人物被压得过小。
+        const focusBox=fit<minZoom?center:union;
         this.camera.zoom=z;
-        this.camera.x=(minX+maxX)/2;this.camera.y=(minY+maxY)/2;
+        this.camera.x=(focusBox.minX+focusBox.maxX)/2;this.camera.y=(focusBox.minY+focusBox.maxY)/2;
         focusY=hudBottom+topPad+available*.5;
       }else{
         // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
@@ -112,23 +117,49 @@
       this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
     }
     threatFrame(state,p){
-      // 追捕中的守卫会把整个视野圈画出来；镜头对玩家+锥体整体取景，避免锥体被屏幕边缘裁切。
-      const cfg=C.camera||{},chasers=state.guards.filter(g=>g.mode==='chase'&&g.stun<=0);
-      if(!chasers.length)return null;
+      // 玩家 + 附近守卫锥体整体取景：巡逻锥体贴到屏幕边缘时优先平移镜头，确实放不下才缩小。
+      const cfg=C.camera||{};
+      const z=this.camera.zoom||this.baseZoom||1,focus=this.focusY||this.H*(cfg.focusRatio||.42);
+      const viewPad=cfg.patrolViewPad||12;
+      const view={
+        left:this.camera.x-this.W/(2*z)-viewPad,right:this.camera.x+this.W/(2*z)+viewPad,
+        top:this.camera.y-focus/z-viewPad,bottom:this.camera.y+(this.H-focus)/z+viewPad
+      };
       const pts=[{x:p.x,y:p.y}];
-      for(const g of chasers){
+      let hasChaser=false;
+      for(const g of state.guards){
+        if(g.mode==='offline'||g.stun>0)continue;
+        const isChaser=g.mode==='chase';
+        if(!isChaser&&!this.visible(g.x,g.y,360))continue;
         const gp=this.guardRender.get(g.id)||g;
+        const rays=R.visionRays(state,{...g,x:gp.x,y:gp.y},C.guard.visionRays);
+        let minX=gp.x,maxX=gp.x,minY=gp.y,maxY=gp.y;
+        for(const ray of rays){minX=Math.min(minX,ray.x);maxX=Math.max(maxX,ray.x);minY=Math.min(minY,ray.y);maxY=Math.max(maxY,ray.y);}
+        if(!isChaser){
+          const visible=maxX>view.left&&minX<view.right&&maxY>view.top&&minY<view.bottom;
+          // 视口里出现的巡逻锥体整体纳入取景；锥体完整在画面内后仍保留，避免镜头在边缘反复进退。
+          if(!visible)continue;
+        }
+        hasChaser=hasChaser||isChaser;
         pts.push({x:gp.x,y:gp.y});
-        for(const ray of R.visionRays(state,{...g,x:gp.x,y:gp.y},24))pts.push({x:ray.x,y:ray.y});
+        for(const ray of rays)pts.push({x:ray.x,y:ray.y});
       }
-      const pad=cfg.threatFramePad||26,margin=cfg.threatMargin||14;
+      if(pts.length===1)return null;
+      const pad=hasChaser?(cfg.threatFramePad||26):(cfg.patrolFramePad||22),margin=cfg.threatMargin||14;
       let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
       for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
       minX-=pad;maxX+=pad;minY-=pad;maxY+=pad;
       const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
       const availW=this.W-margin*2,availH=this.H-(this.hudBottom||0)-margin*2;
       const fit=Math.min(availW/bw,availH/bh);
-      return {x:(minX+maxX)/2,y:(minY+maxY)/2,zoom:Math.max(cfg.threatMinZoom||.34,Math.min(this.baseZoom||1,fit))};
+      const minZoom=hasChaser?(cfg.threatMinZoom||.34):(cfg.patrolMinZoom||.46);
+      const zoom=Math.max(minZoom,Math.min(this.baseZoom||1,fit));
+      // 把整体包围盒放到 HUD 与屏幕下沿之间的可用区域中心，而不是固定到玩家焦点。
+      let screenFocus=this.H*(cfg.focusRatio||.42);
+      if(this.hudBottom>0)screenFocus=Math.max(screenFocus,this.hudBottom+(cfg.hudGap||110));
+      screenFocus=Math.max(this.H*.3,Math.min(this.H*.62,screenFocus));
+      const centerY=(minY+maxY)/2-(((this.hudBottom||0)+this.H)/2-screenFocus)/zoom;
+      return {x:(minX+maxX)/2,y:centerY,zoom};
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
@@ -206,7 +237,11 @@
       if(state.won)this.drawVictoryCinematic(ctx,state);
       if(!state.won&&state.status!=='failed')this.drawObjectiveArrow(ctx,state);
       if(state.status==='failed')this.drawFailMarkers(ctx,state);
-      else{this.drawTutorialMarker(ctx,state);this.drawScreenEdgeFade(ctx);}
+      else{
+        this.drawTutorialMarker(ctx,state);
+        // 常态不使用暗边压暗贴边守卫和终端；只在追捕这种极端画幅下做轻微过渡。
+        if(state.guards.some(g=>g.mode==='chase'&&g.stun<=0))this.drawScreenEdgeFade(ctx);
+      }
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
     }
@@ -427,6 +462,7 @@
     }
     drawTerminals(ctx,state){
       const list=[...(state.level||L).terminals,...(state.sequence?(state.level.stabilizers||[]):[])];
+      const failed=state.status==='failed';
       this.terminalLabels=[];
       const placedLabelRects=[];
       const objectiveId=RCurrent(state).id;
@@ -448,12 +484,15 @@
         const color=done?'#72f6d2':t.kind==='power'?'#ff6570':current?'#ffd36a':'#78909a';
         const pulse=1+Math.sin(this.time*3+t.x)*.06;
         ctx.save();ctx.translate(t.x,t.y);ctx.scale(pulse,pulse);
+        if(failed)ctx.globalAlpha=.32;
         ctx.strokeStyle=hexA(color,.35);ctx.lineWidth=2;circle(ctx,0,0,44);ctx.stroke();
         ctx.fillStyle='#0a1821';ctx.strokeStyle=color;ctx.lineWidth=3;rr(ctx,-25,-30,50,60,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=hexA(color,.2);rr(ctx,-17,-21,34,25,5);ctx.fill();
         ctx.fillStyle=color;ctx.font='900 17px monospace';ctx.textAlign='center';ctx.fillText(t.kind==='power'&&!done?'⏻':t.kind==='access'?'✓':done?'✓':t.kind==='stabilizer'?'ϟ':'⌁',0,-2);
         if(seqIndex>=0){ctx.font='1000 11px monospace';ctx.fillStyle=color;ctx.fillText(`${seqIndex+1}`,0,-38);}
         ctx.restore();
+        // 失败复盘只保留现场与发现者，终端标题不再抢夺焦点。
+        if(failed)continue;
         const baseTitle=t.kind==='power'&&done?'AI 总电源 · 已关闭':state.sequence&&seqIndex>=0?`${seqIndex+1}/3 · ${t.label}`:t.label;
         const title=done&&t.kind!=='power'?`✓ ${baseTitle} · 已稳压`:baseTitle;
         const allNodes=state.sequence?state.sequence.index>=3:state.terminals.a&&state.terminals.b;
@@ -510,19 +549,20 @@
         if(g.activateAt!=null&&g.mode==='offline'&&!state.powerOff)continue;
         if(!this.visible(g.x,g.y,360))continue;
         const highlighted=!!failInfo&&failInfo.guardId===g.id;
+        const dim=!!failInfo&&!highlighted;
         const gp=this.guardRender.get(g.id)||{x:g.x,y:g.y},gx=gp.x,gy=gp.y;
         const off=g.mode==='offline',stunned=g.stun>0;
         const color=off?'#42545c':stunned?'#62d9ff':g.mode==='chase'?'#ff4654':'#ff8068';
         if(!off&&!stunned){
           const rays=R.visionRays(state,{...g,x:gx,y:gy},C.guard.visionRays);
           const range=C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1);
-          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,highlighted?.28:.17));grad.addColorStop(1,hexA(color,highlighted?.05:.025));
+          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,highlighted?.28:dim?.035:.17));grad.addColorStop(1,hexA(color,highlighted?.05:dim?.008:.025));
           ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);
           for(let i=0;i<rays.length;i++){const ray=rays[i];if(i===0)ctx.lineTo(ray.x,ray.y);else ctx.lineTo(ray.x,ray.y);}
           ctx.closePath();ctx.fill();
-          ctx.strokeStyle=hexA(color,highlighted?.62:.24);ctx.lineWidth=highlighted?2.4:1.5;ctx.stroke();
+          ctx.strokeStyle=hexA(color,highlighted?.62:dim?.09:.24);ctx.lineWidth=highlighted?2.4:1.5;ctx.stroke();
           // 墙体截断处加一道低亮边，让玩家能分辨“视野到墙为止”，而不是扇形消失。
-          ctx.strokeStyle=hexA(color,highlighted?.7:.38);ctx.lineWidth=1;
+          ctx.strokeStyle=hexA(color,highlighted?.7:dim?.14:.38);ctx.lineWidth=1;
           for(let i=1;i<rays.length;i++){
             const a=rays[i-1],b=rays[i];
             if(a.distance<range-1||b.distance<range-1){
@@ -530,9 +570,10 @@
             }
           }
         }
-        if(g.haste>0){ctx.save();ctx.strokeStyle='#ff7868';ctx.lineWidth=3;ctx.shadowColor='#ff4d5d';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(gx,gy,27+Math.sin(this.time*10)*2,0,TAU);ctx.stroke();ctx.restore();}
-        if(g.contestTarget){ctx.save();ctx.fillStyle='#ffd36a';ctx.font='1000 12px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillText('争夺芯片',gx,gy-52);ctx.restore();}
+        if(g.haste>0&&!dim){ctx.save();ctx.strokeStyle='#ff7868';ctx.lineWidth=3;ctx.shadowColor='#ff4d5d';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(gx,gy,27+Math.sin(this.time*10)*2,0,TAU);ctx.stroke();ctx.restore();}
+        if(!dim&&g.contestTarget){ctx.save();ctx.fillStyle='#ffd36a';ctx.font='1000 12px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillText('争夺芯片',gx,gy-52);ctx.restore();}
         ctx.save();ctx.translate(gx,gy);ctx.rotate(g.angle+Math.PI/2);
+        if(dim)ctx.globalAlpha=.42;
         if(highlighted){ctx.shadowColor='#ff5f68';ctx.shadowBlur=18;}
         ctx.fillStyle='#111b24';ctx.strokeStyle=color;ctx.lineWidth=2.5;rr(ctx,-17,-20,34,40,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=color;rr(ctx,-10,-14,20,9,4);ctx.fill();
@@ -543,8 +584,8 @@
           circle(ctx,gx,gy,31);ctx.stroke();ctx.restore();
         }
         if(stunned&&!off){ctx.fillStyle='#a9efff';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText(`EMP ${g.stun.toFixed(1)}s`,gx,gy-34);}
-        if(g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',gx,gy-30);}
-        else if(g.investigate){ctx.fillStyle='#ffd36a';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('?',gx,gy-30);}
+        if(!dim&&g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',gx,gy-30);}
+        else if(!dim&&g.investigate){ctx.fillStyle='#ffd36a';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('?',gx,gy-30);}
         if(cover.taunt&&cover.tauntGuard===g.id&&state.time<(cover.tauntUntil||0)){
           ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
           const maxTextWidth=this.W-62;let fontSize=13;
