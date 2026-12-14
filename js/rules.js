@@ -110,7 +110,7 @@
 
   function visionRays(state,g,count){
     count=Math.max(8,Math.min(96,Math.floor(count||48)));
-    const range=C.guard.vision*(g.mode==='chase'?1.18:1);
+    const range=C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1);
     // 历史配置字段名为 cosHalf，但非追捕判定直接把它作为弧度阈值；预览必须沿用同一口径。
     const half=g.mode==='chase'?Math.PI:C.guard.cosHalf;
     const rays=[];
@@ -129,8 +129,10 @@
 
   function canSee(state,g){
     if(g.mode==='offline'||g.stun>0)return false;
+    // 首层视线演示守卫在开场短暂只演示不判定，避免玩家第一次直行就无预警掉血。
+    if(g.demo&&state.tutorial&&state.time<(state.tutorial.demoBlindUntil||0))return false;
     const p=state.player, d=dist(g,p);
-    if(d>C.guard.vision*(g.mode==='chase'?1.18:1)) return false;
+    if(d>C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1)) return false;
     const hidden=pointInHide(state);
     if(hidden&&d>88) return false;
     if(g.mode!=='chase'){
@@ -175,7 +177,7 @@
       roundChips:Number.isFinite(saved.roundChips)?Math.max(0,Math.floor(saved.roundChips)):0,
       ghost:saved.ghost!==false&&!saved.seen&&!saved.hit,seen:!!saved.seen,hit:!!saved.hit,
       roundTime:Number.isFinite(saved.roundTime)?Math.max(0,saved.roundTime):0,
-      summary:null,settled:false,gameOver:!!saved.gameOver,
+      summary:null,settled:false,gameOver:!!saved.gameOver,lateChipScore:0,
       ghostRounds:Number.isFinite(saved.ghostRounds)?Math.max(0,Math.floor(saved.ghostRounds)):0,
       totalTime:Number.isFinite(saved.totalTime)?Math.max(0,saved.totalTime):0,
       bestAtStart:saved.bestAtStart&&typeof saved.bestAtStart==='object'?{
@@ -197,6 +199,7 @@
     const base=C.arcade.base[kind]||0,multiplier=comboMultiplier(a.combo);
     const gained=Math.round(base*multiplier);
     a.score+=gained;a.combo++;a.maxCombo=Math.max(a.maxCombo,a.combo);a.multiplier=comboMultiplier(a.combo);
+    if(lateChip)a.lateChipScore=(a.lateChipScore||0)+gained;
     emit(state,'score',{kind,points:gained,base,multiplier,combo:a.combo,score:a.score,x:position&&position.x,y:position&&position.y,label:label||''});
     if(a.multiplier>multiplier)emit(state,'multiplier-up',{multiplier:a.multiplier,combo:a.combo});
     return gained;
@@ -232,7 +235,7 @@
     a.score+=timeBonus+ghostBonus;a.settled=true;
     if(a.ghost)a.ghostRounds++;
     a.summary={floor:state.floor,roundTime:a.roundTime,par,timeBonus,ghost:a.ghost,ghostBonus,
-      score:a.score,chips:a.roundChips,maxCombo:a.maxCombo};
+      score:a.score,chips:a.roundChips,maxCombo:a.maxCombo,multiplier:a.multiplier,lateChipScore:0};
     emit(state,'round-settled',a.summary);
     return a.summary;
   }
@@ -264,7 +267,10 @@
   }
   function addScoreRaw(state,amount){
     if(!state.arcade||state.arcade.gameOver||(state.arcade.settled&&!(state.continuous&&state.powerOff))||state.status!=='playing')return 0;
-    state.arcade.score+=Math.max(0,Math.round(amount));
+    const points=Math.max(0,Math.round(amount));
+    state.arcade.score+=points;
+    // 结算后 EMP 芯片满仓转成的额外分数，同样计入“结算后芯片”明细。
+    if(state.arcade.settled&&state.continuous&&state.powerOff)state.arcade.lateChipScore=(state.arcade.lateChipScore||0)+points;
     return amount;
   }
   function collectChip(state,id){
@@ -277,24 +283,30 @@
     const level=options.level||L;
     const order=options.legacySequence?null:sequenceOrderForLevel(level);
     const arcade=createArcade(options);arcade.multiplier=comboMultiplier(arcade.combo);
+    const elapsed=options.time||0;
+    const tutorial=level.tutorial?{duration:level.tutorial.duration||C.tutorial.durationSeconds,
+      hintAt:Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt,
+      demoGuardId:level.tutorial.demoGuardId||null,demoBlindUntil:Number.isFinite(level.tutorial.demoBlindSeconds)?level.tutorial.demoBlindSeconds:C.tutorial.demoBlindSeconds,
+      hintShown:elapsed>=(Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt)}:null;
     return {
       status:'playing', time:options.time||0, runTime:options.runTime||0, deaths:options.deaths||0, empUsed:options.empUsed||0,
       continuous:!!options.continuous, segmentEnteredAt:options.time||0,
       floor:options.floor||level.floor||1, deepestFloor:Math.max(options.floor||level.floor||1,options.deepestFloor||1),
       seed:options.seed||level.seed||'fixed-1', runSeed:options.runSeed||options.seed||'run-1',
-      level,
+      level,tutorial,
       access:false, terminals:{a:false,b:false}, stabilizers:{c:false}, chips:{}, powerOff:false, won:false,
       arcade,
       sequence:order?{order,index:0,completed:{a:false,b:false,c:false},activeId:null}:null,
       noise:{pulses:[],channelId:null,elapsed:0,nextPulse:C.stabilizer.firstPulse,serial:0},
       pathing:{doorKey:'',grid:null,cols:0,rows:0,rebuilds:0,searches:0},
-      phase:1, checkpoint:'entry', alert:0, detection:0,
+      phase:1, checkpoint:'entry', alert:0, detection:0, alertGrace:0, alertSpikes:0, lastSeer:null, failInfo:null,
       interaction:{id:null,progress:0,held:false}, lockReason:'',
-      emp:{charges:Number.isFinite(options.empCharges)?options.empCharges:C.emp.charges,cooldown:0,flash:0},
+      emp:{charges:Number.isFinite(options.empCharges)?options.empCharges:C.emp.charges,cooldown:0,lock:0,flash:0},
       player:{x:level.spawn.x,y:level.spawn.y,prevX:level.spawn.x,prevY:level.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false,visible:false,coverState:null,
         haste:Number.isFinite(options.haste)?clamp(options.haste,0,C.chips.hasteSeconds):0},
       cover:{status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null},
-      guards:level.guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,mode:'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null})),
+      guards:level.guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,
+        mode:g.activateAt!=null&&elapsed<g.activateAt?'offline':'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null})),
       pods:level.pods.map(p=>({...p})), particles:[], powerOffAt:null, events:[]
     };
   }
@@ -303,13 +315,15 @@
     const cp=currentLevel(state).checkpoints.find(c=>c.id===state.checkpoint)||currentLevel(state).checkpoints[0];
     const p=state.player;
     p.x=cp.x; p.y=cp.y; p.prevX=p.x;p.prevY=p.y;p.vx=0;p.vy=0;p.health=3;p.hitCooldown=1.2;p.hidden=false;p.visible=false;p.coverState=null;
-    state.alert=0;state.detection=0;state.interaction={id:null,progress:0,held:false};state.lockReason='';
+    state.alert=0;state.detection=0;state.alertGrace=0;state.alertSpikes=0;state.lastSeer=null;state.failInfo=null;
+    state.interaction={id:null,progress:0,held:false};state.lockReason='';
     syncSequenceIndex(state);
     if(state.sequence)state.sequence.activeId=null;
     resetNoise(state);
     state.cover={status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null};
-    state.emp={charges:state.emp.charges,cooldown:0,flash:0};
-    state.guards=currentLevel(state).guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,mode:'patrol',stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null}));
+    state.emp={charges:state.emp.charges,cooldown:0,lock:0,flash:0};
+    state.guards=currentLevel(state).guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,
+      mode:g.activateAt!=null&&state.time<g.activateAt?'offline':'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null}));
   }
 
   function start(options){ return createState(options); }
@@ -538,9 +552,52 @@
   function fail(state,reason,data){
     if(state.status!=='playing')return false;
     state.status='failed';state.deaths++;state.alert=100;
+    state.failInfo={reason,cause:'unknown',...(data||{}),floor:state.floor,health:state.player.health,
+      x:state.player.x,y:state.player.y,playerAngle:state.player.angle,at:state.time,
+      lastSeer:state.lastSeer?{...state.lastSeer}:null};
     if(state.arcade){state.arcade.gameOver=true;state.arcade.summary={reason,score:state.arcade.score,floor:state.floor};}
     state.interaction.held=false;
     emit(state,'failed',Object.assign({reason},data||{}));
+    return true;
+  }
+
+  // 警戒满不再直接结束整局：扣血、回落警戒、强制暴露最后位置并短暂锁定 EMP。
+  function softAlert(state){
+    if(state.status!=='playing')return false;
+    const cfg=C.alertSoft,p=state.player;
+    const escalated=state.alertSpikes>0;
+    const cost=escalated?cfg.secondHealthCost:cfg.firstHealthCost;
+    const seer=state.lastSeer;
+    const guard=seer&&seer.id?state.guards.find(g=>g.id===seer.id)||null:null;
+    state.alertSpikes++;
+    state.alert=cfg.resetMin+Math.random()*Math.max(0,cfg.resetMax-cfg.resetMin);
+    state.alertGrace=cfg.graceSeconds;
+    p.health=Math.max(0,p.health-cost);
+    p.hitCooldown=Math.max(p.hitCooldown,cfg.invulnSeconds);
+    state.emp.lock=Math.max(state.emp.lock||0,cfg.empLockSeconds);
+    if(p.hidden){
+      const cover=state.cover||(state.cover={});
+      cover.status='exposed';cover.sightedAt=state.time;cover.lastSeen={x:p.x,y:p.y};
+    }
+    // 强制暴露：附近仍在线的守卫获知玩家最后位置，向该点搜索。
+    for(const g of state.guards){
+      if(g.mode==='offline'||g.stun>0)continue;
+      if(dist(g,p)>cfg.exposeRadius)continue;
+      if(g.mode!=='chase')g.mode='search';
+      g.lastSeen={x:p.x,y:p.y};
+      g.investigate={x:p.x,y:p.y};
+      g.investigateTime=Math.max(g.investigateTime||0,cfg.exposeSearchSeconds);
+      g.searchTime=Math.max(g.searchTime||0,cfg.exposeSearchSeconds);
+      g.alert=Math.max(g.alert||0,75);
+      g.investigatePath=null;g.investigateRepath=0;g.pathDoorKey=null;
+    }
+    emit(state,'alert-spike',{cost,escalated,health:p.health,guardId:seer?seer.id:null,
+      guardX:guard?guard.x:null,guardY:guard?guard.y:null,guardAngle:guard?guard.angle:null});
+    emit(state,'hit',{health:p.health,taunt:'',source:'alert'});
+    if(p.health<=0){
+      fail(state,escalated?'连续暴露，守卫完成了合围':'警戒满格，守卫完成了包围',
+        {cause:'alert',guardId:seer?seer.id:null,guardX:guard?guard.x:null,guardY:guard?guard.y:null,guardAngle:guard?guard.angle:null});
+    }
     return true;
   }
 
@@ -596,6 +653,7 @@
 
   function useEmp(state){
     if(state.status!=='playing')return {ok:false,reason:'当前无法使用'};
+    if(state.emp.lock>0)return {ok:false,reason:`EMP 过载锁定 ${state.emp.lock.toFixed(1)} 秒`};
     if(state.emp.cooldown>0)return {ok:false,reason:'EMP 冷却中'};
     if(state.emp.charges<=0)return {ok:false,reason:'EMP 次数已用完'};
     state.emp.charges--;state.emp.cooldown=C.emp.cooldown;state.emp.flash=.55;state.empUsed++;
@@ -811,8 +869,19 @@
     if(state.arcade){state.arcade.roundTime+=dt;state.arcade.totalTime+=dt;}
     state.emp.cooldown=Math.max(0,state.emp.cooldown-dt);
     state.emp.flash=Math.max(0,state.emp.flash-dt);
+    state.emp.lock=Math.max(0,(state.emp.lock||0)-dt);
+    state.alertGrace=Math.max(0,(state.alertGrace||0)-dt);
     state.player.hitCooldown=Math.max(0,state.player.hitCooldown-dt);
     state.player.haste=Math.max(0,(state.player.haste||0)-dt);
+    // 首层教学守卫只在前 N 秒出场，到时自动上线。
+    for(const g of state.guards){
+      if(g.mode!=='offline'||!Number.isFinite(g.activateAt))continue;
+      if(state.time>=g.activateAt&&!state.powerOff){g.mode='patrol';g.stun=0;g.alert=0;}
+    }
+    if(state.tutorial&&!state.tutorial.done&&state.time>=state.tutorial.duration){
+      state.tutorial.done=true;
+      emit(state,'tutorial-complete',{duration:state.tutorial.duration});
+    }
 
     const p=state.player;
     p.prevX=p.x;p.prevY=p.y;
@@ -883,6 +952,7 @@
       if(sees){
         markSeen(state);
         visible=true;g.mode='chase';g.lastSeen={x:p.x,y:p.y};g.alert=100;g.investigate=null;g.investigateTime=0;g.investigatePath=null;g.pathDoorKey=null;
+        state.lastSeer={id:g.id,x:g.x,y:g.y,angle:g.angle,at:state.time};
         if(p.hidden){cover.status='exposed';cover.sightedAt=state.time;cover.lastSeen={x:p.x,y:p.y};g.sawEnterHide=true;}
         nearestThreat=Math.min(nearestThreat,dist(g,p));
       }else if(g.mode==='chase'){
@@ -907,7 +977,7 @@
           }
         }
         emit(state,'hit',{health:p.health,taunt});
-        if(p.health<=0){fail(state,'守卫抓住了你',{taunt});}
+        if(p.health<=0)fail(state,'守卫抓住了你',{taunt,cause:'grab',guardId:g.id,guardX:g.x,guardY:g.y,guardAngle:g.angle});
       }
     }
     p.visible=visible;
@@ -919,9 +989,13 @@
     }else{
       p.coverState=null;
     }
-    if(visible)state.alert=Math.min(100,state.alert+C.guard.alertGain*dt);
+    if(visible&&!(state.alertGrace>0))state.alert=Math.min(100,state.alert+C.guard.alertGain*dt);
     else state.alert=Math.max(0,state.alert-C.guard.alertDecay*(p.hidden?2.5:1)*dt);
-    if(state.alert>=100&&state.status==='playing')fail(state,'警戒已满，设施封锁了出口');
+    if(state.alert>=100&&state.status==='playing')softAlert(state);
+    if(state.tutorial&&!state.tutorial.hintShown&&state.time>=state.tutorial.hintAt){
+      state.tutorial.hintShown=true;
+      emit(state,'tutorial-hint',{at:state.time,duration:state.tutorial.duration});
+    }
 
     if(state.continuous&&state.status==='playing'){
       if(state.powerOff&&p.y>=C.continuous.crossingY){emit(state,'segment-cross',{direction:'next',from:state.floor});state.status='transition';}
@@ -959,7 +1033,7 @@
     if(state.sequence&&state.sequence.activeId!==(stabilizing?nearby.id:null))state.sequence.activeId=stabilizing?nearby.id:null;
     if(completedNode)emitNoise(state,completedNode,true);
     updateNoiseClock(state,dt,stabilizing,nearby);
-    if((state.continuous?state.runTime:state.time)>30*60)fail(state,'行动超时');
+    if((state.continuous?state.runTime:state.time)>30*60)fail(state,'行动超时',{cause:'timeout'});
     events.push(...state.events.splice(0));
     return events;
   }
@@ -1047,6 +1121,6 @@
   }
 
   return {createState,start,pause,resume,retry,restart,restoreProgress,step,useEmp,currentObjective,nearbyInteraction,
-    rects,moveBody,moveGuard,lineBlocked,rayRectDistance,visionDistance,visionRays,canSee,pointInHide,walkableAt,nearestWalkable,findPath,completeInteraction,fail,
+    rects,moveBody,moveGuard,lineBlocked,rayRectDistance,visionDistance,visionRays,canSee,pointInHide,walkableAt,nearestWalkable,findPath,completeInteraction,fail,softAlert,
     dist,C,L,syncSequenceIndex,emitNoise,collectChip,claimChip,comboMultiplier,settleRound,addScore,markSeen,markHit,moveGuard};
 });

@@ -23,9 +23,18 @@
       if(stage){stage.style.width=this.W+'px';stage.style.height=this.H+'px';}
       this.canvas.width=Math.round(this.W*this.dpr);this.canvas.height=Math.round(this.H*this.dpr);
       this.canvas.style.width=this.W+'px';this.canvas.style.height=this.H+'px';
-      this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);this.clampCamera();
+      this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+      // 视野锥必须整段落在屏幕内：按画布宽度和守卫视距反推缩放，避免屏外发现。
+      this.baseZoom=this.fitZoom();
+      this.camera.zoom=this.baseZoom;
+      this.clampCamera();
     }
-    focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
+    fitZoom(){
+      const cfg=C.camera||{},span=C.guard.vision*(C.guard.chaseVision||1)+(cfg.visionPadding||0);
+      const fit=this.W/Math.max(1,span*2);
+      return Math.max(cfg.minZoom||.5,Math.min(cfg.maxZoom||1,fit));
+    }
+    focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.camera.zoom=this.baseZoom||this.fitZoom();this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
     interpolatePosition(entity,alpha){
       const x=Number.isFinite(entity.prevX)?entity.prevX:entity.x,y=Number.isFinite(entity.prevY)?entity.prevY:entity.y;
       // 瞬移、检查点重置或加载新楼层时不做跨地图补间。
@@ -43,21 +52,51 @@
       this.guardRender=positions;this.lastState=state;
       return this.playerRender;
     }
-    clampCamera(){
-      const z=this.camera.zoom, vw=this.W/z, vh=this.H/z;
-      this.camera.x=Math.max(vw/2,Math.min(C.world.w-vw/2,this.camera.x));
-      // 连续模式只放宽南端连接井；普通模式仍严格限制在 0..3100。
-      const bounds=this.worldBounds||{top:0,bottom:C.world.h};
-      let focusY=vh*.42;
+    clampCamera(state){
+      // camera.x/y 是世界坐标；focusY 是屏幕像素。两者不能直接相减。
+      const failed=!!(state&&state.status==='failed');
+      let z=this.camera.zoom||1;
+      let hudBottom=0;
       if(globalThis.document){
         const hud=globalThis.document.querySelector('.top-hud');
-        if(hud&&hud.getBoundingClientRect().height>0){
-          focusY=Math.max(focusY,hud.getBoundingClientRect().bottom+110);
-        }
+        if(hud&&hud.getBoundingClientRect().height>0)hudBottom=hud.getBoundingClientRect().bottom;
       }
-      this.focusY=focusY;
-      const minY=bounds.top<0?-100000:focusY,maxY=bounds.bottom-(vh-focusY);
-      this.camera.y=Math.max(Math.min(minY,maxY),Math.min(Math.max(minY,maxY),this.camera.y));
+      let focusY;
+      if(failed){
+        // 失败复盘：让玩家和发现者一起停在结算卡上方的可视区域里。
+        let cardTop=this.H*(C.camera.failCardFallbackRatio||.55);
+        if(globalThis.document){
+          const card=globalThis.document.querySelector('#fail-screen:not(.hidden) .modal-card');
+          if(card&&card.getBoundingClientRect().height>0)cardTop=card.getBoundingClientRect().top;
+        }
+        const available=Math.max(120,cardTop-hudBottom);
+        const info=state.failInfo||{};
+        const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
+        const gx=guard?guard.x:(Number.isFinite(info.guardX)?info.guardX:null);
+        const gy=guard?guard.y:(Number.isFinite(info.guardY)?info.guardY:null);
+        const span=gx==null?0:Math.hypot(gx-state.player.x,gy-state.player.y);
+        const fit=span>0?(available-28)/span:this.baseZoom||z;
+        z=Math.max(C.camera.failMinZoom||.28,Math.min(this.baseZoom||z,fit));
+        focusY=hudBottom+available*.5;
+      }else{
+        this.camera.zoom=this.baseZoom||z;
+        z=this.camera.zoom;
+        focusY=this.H*(C.camera.focusRatio||.42);
+        if(hudBottom>0)focusY=Math.max(focusY,hudBottom+(C.camera.hudGap||110));
+      }
+      focusY=failed?Math.max(hudBottom+20,Math.min(this.H*.6,focusY)):Math.max(this.H*.3,Math.min(this.H*.62,focusY));
+      this.focusY=focusY;this.hudBottom=hudBottom;
+      const halfW=this.W/(2*z),bottom=(this.H-focusY)/z;
+      const bounds=this.worldBounds||{top:0,bottom:C.world.h};
+      // 顶部允许镜头多走一点，让世界顶端停在 HUD 下沿而不是屏幕顶端，避免玩家贴墙时被 HUD 盖住。
+      const hudInset=Math.max(0,focusY-hudBottom)/z;
+      const minX=halfW,maxX=C.world.w-halfW;
+      this.camera.x=minX>maxX?C.world.w/2:Math.max(minX,Math.min(maxX,this.camera.x));
+      let minY=bounds.top+hudInset;
+      // 玩家在正常楼层时不要把镜头拉出世界顶端，避免 HUD 下方露出黑边。
+      if(!failed&&state&&state.player.y>=0)minY=Math.max(minY,(focusY-hudBottom)/z);
+      const maxY=bounds.bottom-bottom;
+      this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
@@ -94,20 +133,31 @@
       this.terrain=canvas;
     }
     draw(state,dt,alpha){
+      const delta=Number.isFinite(dt)?dt:0;
       const ctx=this.ctx;ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.W,this.H);
       ctx.fillStyle='#040a10';ctx.fillRect(0,0,this.W,this.H);
-      this.time+=dt||0;
-      if(state.won)this.cinematicTime+=dt||0;else this.cinematicTime=0;
+      this.time+=delta;
+      if(state.won)this.cinematicTime+=delta;else this.cinematicTime=0;
       this.podRows=[0,1,2].map(row=>this.getPodCinematic(row));
       const p=state.player;
-      const renderPlayer=this.updateRenderTransform(state,dt,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
+      const renderPlayer=this.updateRenderTransform(state,delta,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
       const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
-      const focusX=cinematic?power.x:renderPlayer.x,focusY=cinematic?2880:renderPlayer.y;
-      this.camera.x+=(focusX-this.camera.x)*Math.min(1,(dt||1/60)*3.2);
-      this.camera.y+=(focusY-this.camera.y)*Math.min(1,(dt||1/60)*3.2);
-      this.clampCamera();
-      if(this.shake>0){this.shake=Math.max(0,this.shake-(dt||.016)*22);}
+      let focusX=cinematic?power.x:renderPlayer.x,focusWorldY=cinematic?2880:renderPlayer.y;
+      if(state.status==='failed'){
+        const info=state.failInfo||{};
+        const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
+        const gx=guard?guard.x:(Number.isFinite(info.guardX)?info.guardX:null);
+        const gy=guard?guard.y:(Number.isFinite(info.guardY)?info.guardY:null);
+        if(gx!=null){focusX=(renderPlayer.x+gx)/2;focusWorldY=(renderPlayer.y+gy)/2;}
+        // 失败定格：镜头直接对准玩家与发现者的中点，保证双方与视野锥都在卡片上方可见。
+        this.camera.x=focusX;this.camera.y=focusWorldY;
+      }else{
+        this.camera.x+=(focusX-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
+        this.camera.y+=(focusWorldY-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+      }
+      this.clampCamera(state);
+      if(this.shake>0){this.shake=Math.max(0,this.shake-delta*22);}
       ctx.save();
       const sx=this.shake?(Math.random()-.5)*this.shake:0,sy=this.shake?(Math.random()-.5)*this.shake:0;
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
@@ -121,12 +171,14 @@
       this.drawChips(ctx,state);
       this.drawGuards(ctx,state);
       this.drawPlayer(ctx,state);
-      this.drawParticles(ctx,dt);
-      this.drawFloatingTexts(ctx,dt);
+      this.drawParticles(ctx,delta);
+      this.drawFloatingTexts(ctx,delta);
       ctx.restore();
       if(state.powerOff){ctx.fillStyle='rgba(74,255,211,.045)';ctx.fillRect(0,0,this.W,this.H);}
       if(state.won)this.drawVictoryCinematic(ctx,state);
-      if(!state.won)this.drawObjectiveArrow(ctx,state);
+      if(!state.won&&state.status!=='failed')this.drawObjectiveArrow(ctx,state);
+      if(state.status==='failed')this.drawFailMarkers(ctx,state);
+      else this.drawTutorialMarker(ctx,state);
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
     }
@@ -178,7 +230,7 @@
           ctx.fillStyle=`rgba(${rgb},.16)`;circle(ctx,cx,h.y+h.h/2,h.h*.65+pulse);ctx.fill();
           const bw=190,bh=45,by=h.y-66,screen=this.worldToScreen(cx,h.y);
           const labelScreenX=Math.max(bw/2+10,Math.min(this.W-bw/2-10,screen.x));
-          const labelX=labelScreenX-this.W/2+this.camera.x;
+          const labelX=this.camera.x+(labelScreenX-this.W/2)/this.camera.zoom;
           ctx.fillStyle='rgba(5,15,21,.94)';ctx.strokeStyle=`rgba(${rgb},.85)`;ctx.lineWidth=1.5;
           rr(ctx,labelX-bw/2,by,bw,bh,10);ctx.fill();ctx.stroke();
           ctx.beginPath();ctx.moveTo(cx-7,by+bh-1);ctx.lineTo(cx,by+bh+8);ctx.lineTo(cx+7,by+bh-1);
@@ -384,7 +436,7 @@
         const maxTextWidth=Math.max(titleWidth,subtitleWidth),margin=12;
         const screen=this.worldToScreen(t.x,t.y);
         const clampedScreenX=Math.max(margin+maxTextWidth/2,Math.min(this.W-margin-maxTextWidth/2,screen.x));
-        const labelX=clampedScreenX-this.W/2+this.camera.x;
+        const labelX=this.camera.x+(clampedScreenX-this.W/2)/this.camera.zoom;
         const controls=['#joystick','#btn-emp','#btn-interact'].map(selector=>{
           const el=globalThis.document&&globalThis.document.querySelector(selector);
           if(!el||el.classList.contains('hidden'))return null;
@@ -424,21 +476,25 @@
     }
     drawGuards(ctx,state){
       const cover=state.cover||{};
+      const failInfo=state.status==='failed'?state.failInfo:null;
       for(const g of state.guards){
+        // 首层教学期间尚未激活的守卫保持完全隐形，避免“木桩守卫”干扰阅读。
+        if(g.activateAt!=null&&g.mode==='offline'&&!state.powerOff)continue;
         if(!this.visible(g.x,g.y,360))continue;
+        const highlighted=!!failInfo&&failInfo.guardId===g.id;
         const gp=this.guardRender.get(g.id)||{x:g.x,y:g.y},gx=gp.x,gy=gp.y;
         const off=g.mode==='offline',stunned=g.stun>0;
         const color=off?'#42545c':stunned?'#62d9ff':g.mode==='chase'?'#ff4654':'#ff8068';
         if(!off&&!stunned){
           const rays=R.visionRays(state,{...g,x:gx,y:gy},C.guard.visionRays);
-          const range=C.guard.vision*(g.mode==='chase'?1.18:1);
-          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,.17));grad.addColorStop(1,hexA(color,.025));
+          const range=C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1);
+          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,highlighted?.28:.17));grad.addColorStop(1,hexA(color,highlighted?.05:.025));
           ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);
           for(let i=0;i<rays.length;i++){const ray=rays[i];if(i===0)ctx.lineTo(ray.x,ray.y);else ctx.lineTo(ray.x,ray.y);}
           ctx.closePath();ctx.fill();
-          ctx.strokeStyle=hexA(color,.24);ctx.lineWidth=1.5;ctx.stroke();
+          ctx.strokeStyle=hexA(color,highlighted?.62:.24);ctx.lineWidth=highlighted?2.4:1.5;ctx.stroke();
           // 墙体截断处加一道低亮边，让玩家能分辨“视野到墙为止”，而不是扇形消失。
-          ctx.strokeStyle=hexA(color,.38);ctx.lineWidth=1;
+          ctx.strokeStyle=hexA(color,highlighted?.7:.38);ctx.lineWidth=1;
           for(let i=1;i<rays.length;i++){
             const a=rays[i-1],b=rays[i];
             if(a.distance<range-1||b.distance<range-1){
@@ -449,10 +505,15 @@
         if(g.haste>0){ctx.save();ctx.strokeStyle='#ff7868';ctx.lineWidth=3;ctx.shadowColor='#ff4d5d';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(gx,gy,27+Math.sin(this.time*10)*2,0,TAU);ctx.stroke();ctx.restore();}
         if(g.contestTarget){ctx.save();ctx.fillStyle='#ffd36a';ctx.font='1000 12px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillText('争夺芯片',gx,gy-52);ctx.restore();}
         ctx.save();ctx.translate(gx,gy);ctx.rotate(g.angle+Math.PI/2);
+        if(highlighted){ctx.shadowColor='#ff5f68';ctx.shadowBlur=18;}
         ctx.fillStyle='#111b24';ctx.strokeStyle=color;ctx.lineWidth=2.5;rr(ctx,-17,-20,34,40,10);ctx.fill();ctx.stroke();
         ctx.fillStyle=color;rr(ctx,-10,-14,20,9,4);ctx.fill();
         ctx.strokeStyle=hexA(color,.7);ctx.beginPath();ctx.moveTo(-13,17);ctx.lineTo(-18,27);ctx.moveTo(13,17);ctx.lineTo(18,27);ctx.stroke();
         ctx.restore();
+        if(highlighted){
+          ctx.save();ctx.strokeStyle='#ff5f68';ctx.lineWidth=2.5;ctx.shadowColor='#ff5f68';ctx.shadowBlur=16;
+          circle(ctx,gx,gy,31);ctx.stroke();ctx.restore();
+        }
         if(stunned&&!off){ctx.fillStyle='#a9efff';ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillText(`EMP ${g.stun.toFixed(1)}s`,gx,gy-34);}
         if(g.mode==='chase'){ctx.fillStyle='#ffd7d7';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('!',gx,gy-30);}
         else if(g.investigate){ctx.fillStyle='#ffd36a';ctx.font='1000 18px sans-serif';ctx.textAlign='center';ctx.fillText('?',gx,gy-30);}
@@ -463,13 +524,50 @@
           while(ctx.measureText(cover.taunt).width>maxTextWidth&&fontSize>10){fontSize--;ctx.font=`800 ${fontSize}px "Microsoft YaHei",sans-serif`;}
           const tw=Math.min(maxTextWidth,ctx.measureText(cover.taunt).width),bw=tw+22,bh=34;
           const screen=this.worldToScreen(gx,gy),clampedX=Math.max(bw/2+12,Math.min(this.W-bw/2-12,screen.x));
-          const labelX=clampedX-this.W/2+this.camera.x,by=gy-78;
+          const labelX=this.camera.x+(clampedX-this.W/2)/this.camera.zoom,by=gy-78;
           ctx.fillStyle='rgba(28,12,18,.96)';ctx.strokeStyle='#ff7b86';ctx.lineWidth=1.5;
           rr(ctx,labelX-bw/2,by-bh/2,bw,bh,11);ctx.fill();ctx.stroke();
           ctx.beginPath();ctx.moveTo(labelX-7,by+bh/2-1);ctx.lineTo(labelX,by+bh/2+8);ctx.lineTo(labelX+7,by+bh/2-1);ctx.fillStyle='rgba(28,12,18,.96)';ctx.fill();
           ctx.fillStyle='#ffe5e7';ctx.fillText(cover.taunt,labelX,by+1,tw);ctx.restore();
         }
       }
+    }
+    drawFailMarkers(ctx,state){
+      const info=state.failInfo||{},p=this.worldToScreen(state.player.x,state.player.y);
+      const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
+      const g=guard?this.worldToScreen(guard.x,guard.y):(Number.isFinite(info.guardX)&&Number.isFinite(info.guardY)?this.worldToScreen(info.guardX,info.guardY):null);
+      ctx.save();
+      ctx.strokeStyle='rgba(255,95,104,.8)';ctx.lineWidth=1.5;ctx.setLineDash([7,7]);
+      if(g){ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(p.x,p.y);ctx.stroke();}
+      ctx.setLineDash([]);
+      ctx.strokeStyle='#ff5f68';ctx.lineWidth=2.5;ctx.shadowColor='#ff5f68';ctx.shadowBlur=14;
+      circle(ctx,p.x,p.y,30);ctx.stroke();ctx.shadowBlur=0;
+      const hud=this.hudBottom||0;
+      if(g&&guard){
+        const label=`发现你的守卫 · ${String(guard.id).toUpperCase()}`;
+        ctx.font='900 11px "Microsoft YaHei",sans-serif';
+        const tw=ctx.measureText(label).width,bw=tw+18,bh=26;
+        const bx=Math.max(bw/2+10,Math.min(this.W-bw/2-10,g.x));
+        let by=g.y-46;if(by<hud+18)by=Math.min(this.H-22,g.y+44);
+        ctx.fillStyle='rgba(30,10,16,.94)';ctx.strokeStyle='#ff7b86';ctx.lineWidth=1.5;
+        rr(ctx,bx-bw/2,by-bh/2,bw,bh,9);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#ffe3e6';ctx.fillText(label,bx,by+1);
+      }
+      ctx.restore();
+    }
+    drawTutorialMarker(ctx,state){
+      const tut=state.level&&state.level.tutorial;
+      if(!tut||state.time>=(tut.demoBlindSeconds||0))return;
+      const g=state.guards.find(item=>item.demo&&item.mode!=='offline');
+      if(!g)return;
+      const s=this.worldToScreen(g.x,g.y);
+      const label='视线演示';
+      ctx.save();ctx.textAlign='center';ctx.font='900 10px "Microsoft YaHei",sans-serif';
+      const tw=ctx.measureText(label).width,bw=tw+16,bh=22;
+      const bx=Math.max(bw/2+10,Math.min(this.W-bw/2-10,s.x)),by=Math.max(20,s.y-40);
+      ctx.fillStyle='rgba(38,28,10,.92)';ctx.strokeStyle='#ffd36a';ctx.lineWidth=1.2;
+      rr(ctx,bx-bw/2,by-bh/2,bw,bh,8);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffe7a5';ctx.fillText(label,bx,by+1);ctx.restore();
     }
     drawPlayer(ctx,state){
       const p=state.player,pos=this.playerRender||p,px=pos.x,py=pos.y;
