@@ -64,7 +64,7 @@
       let focusY;
       if(failed){
         // 失败复盘：以玩家、发现者和它画出来的视野锥为一个整体取景，卡片上方完整展示。
-        const cfg=C.camera||{},margin=cfg.failMargin||14,topPad=cfg.failTopPad||12;
+        const cfg=C.camera||{},margin=cfg.failMargin||14,topPad=cfg.failTopPad||12,gap=cfg.failBottomGap||6;
         let cardTop=this.H*(cfg.failCardFallbackRatio||.55);
         if(globalThis.document){
           const card=globalThis.document.querySelector('#fail-screen:not(.hidden) .modal-card');
@@ -81,20 +81,34 @@
         }
         const pts=[...core];
         if(guard)for(const ray of R.visionRays(state,guard,32))pts.push({x:ray.x,y:ray.y});
-        const framePad=cfg.failFramePad||34;
+        const framePad=cfg.failFramePad||34,corePad=cfg.failCorePad||40,short=this.H<=(cfg.failShortHeight||700);
+        const minZoom=short?(cfg.failShortMinZoom||.4):(cfg.failMinZoom||.48);
         const boundsOf=list=>{let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;for(const pt of list){a=Math.min(a,pt.x);b=Math.max(b,pt.x);c=Math.min(c,pt.y);d=Math.max(d,pt.y);}return {minX:a,maxX:b,minY:c,maxY:d};};
         const union=boundsOf(pts),center=boundsOf(core);
         union.minX-=framePad;union.maxX+=framePad;union.minY-=framePad;union.maxY+=framePad;
-        center.minX-=framePad*.6;center.maxX+=framePad*.6;center.minY-=framePad*.6;center.maxY+=framePad*.6;
-        const bw=Math.max(1,union.maxX-union.minX),bh=Math.max(1,union.maxY-union.minY);
-        const fit=Math.min((this.W-margin*2)/bw,(available-margin*2)/bh);
-        const minZoom=cfg.failMinZoom||.24;
-        z=Math.max(minZoom,Math.min(this.baseZoom||z,fit));
-        // 缩到下限时优先把玩家与发现者留在画面中心，锥体远端允许出画，避免人物被压得过小。
-        const focusBox=fit<minZoom?center:union;
-        this.camera.zoom=z;
-        this.camera.x=(focusBox.minX+focusBox.maxX)/2;this.camera.y=(focusBox.minY+focusBox.maxY)/2;
+        center.minX-=corePad;center.maxX+=corePad;center.minY-=corePad;center.maxY+=corePad;
+        const unionW=Math.max(1,union.maxX-union.minX),unionH=Math.max(1,union.maxY-union.minY);
+        const coreW=Math.max(1,center.maxX-center.minX),coreH=Math.max(1,center.maxY-center.minY);
+        const fitUnion=Math.min((this.W-margin*2)/unionW,(available-margin*2)/unionH);
+        const fitCore=Math.min((this.W-margin*2)/coreW,(available-gap*2)/coreH);
+        z=Math.max(minZoom,Math.min(this.baseZoom||z,fitUnion));
+        // 视野锥放不下时，优先保证玩家标记和发现者本体完整落在卡片上方。
+        if(fitUnion<z-1e-9&&fitCore<z)z=Math.max(minZoom,fitCore);
+        const useCore=fitUnion<z-1e-9;
+        const box=useCore?center:union;
+        const boxH=(box.maxY-box.minY)*z;
+        const topLimit=hudBottom+topPad,bottomLimit=cardTop-gap;
+        let centerScreen;
+        if(useCore){
+          centerScreen=topLimit+boxH/2;
+          if(centerScreen>bottomLimit-boxH/2)centerScreen=(topLimit+bottomLimit)/2;
+        }else{
+          centerScreen=Math.max(topLimit+boxH/2,Math.min(bottomLimit-boxH/2,(topLimit+bottomLimit)/2));
+        }
         focusY=hudBottom+topPad+available*.5;
+        this.camera.zoom=z;
+        this.camera.x=(box.minX+box.maxX)/2;
+        this.camera.y=(box.minY+box.maxY)/2-(centerScreen-focusY)/z;
       }else{
         // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
         z=this.camera.zoom||this.baseZoom||1;
@@ -618,7 +632,8 @@
       if(g){ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.lineTo(p.x,p.y);ctx.stroke();}
       ctx.setLineDash([]);
       ctx.strokeStyle='#ff5f68';ctx.lineWidth=2.5;ctx.shadowColor='#ff5f68';ctx.shadowBlur=14;
-      circle(ctx,p.x,p.y,30);ctx.stroke();ctx.shadowBlur=0;
+      const markR=Math.max(12,30*this.camera.zoom);
+      circle(ctx,p.x,p.y,markR);ctx.stroke();ctx.shadowBlur=0;
       const hud=this.hudBottom||0;
       if(g&&guard){
         const label=`发现你的守卫 · ${String(guard.id).toUpperCase()}`;
