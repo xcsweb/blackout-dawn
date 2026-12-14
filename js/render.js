@@ -96,7 +96,7 @@
         if(fitUnion<z-1e-9&&fitCore<z)z=Math.max(minZoom,fitCore);
         const useCore=fitUnion<z-1e-9;
         const box=useCore?center:union;
-        const boxH=(box.maxY-box.minY)*z;
+        const boxH=(box.maxY-box.minY)*z,boxCenterY=(box.minY+box.maxY)/2;
         const topLimit=hudBottom+topPad,bottomLimit=cardTop-gap;
         let centerScreen;
         if(useCore){
@@ -105,10 +105,14 @@
         }else{
           centerScreen=Math.max(topLimit+boxH/2,Math.min(bottomLimit-boxH/2,(topLimit+bottomLimit)/2));
         }
+        // 无论整体锥体怎么摆，都再夹一次玩家/发现者核心区，保证玩家标记顶部和发现者本体不被切。
+        const coreTop=(center.minY-boxCenterY)*z,coreBottom=(center.maxY-boxCenterY)*z;
+        const minCenter=topLimit-coreTop,maxCenter=bottomLimit-coreBottom;
+        centerScreen=minCenter<=maxCenter?Math.max(minCenter,Math.min(maxCenter,centerScreen)):(topLimit+bottomLimit)/2;
         focusY=hudBottom+topPad+available*.5;
         this.camera.zoom=z;
         this.camera.x=(box.minX+box.maxX)/2;
-        this.camera.y=(box.minY+box.maxY)/2-(centerScreen-focusY)/z;
+        this.camera.y=boxCenterY-(centerScreen-focusY)/z;
       }else{
         // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
         z=this.camera.zoom||this.baseZoom||1;
