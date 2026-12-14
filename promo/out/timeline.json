@@ -1,0 +1,181 @@
+{
+ "total": 42.6,
+ "timeline": [
+  {
+   "take": "menu",
+   "from": 0,
+   "to": 3,
+   "zoom": 1.05,
+   "start": 0,
+   "dur": 2.91
+  },
+  {
+   "take": "sneak",
+   "from": 1.3,
+   "to": 4.3,
+   "start": 2.91,
+   "dur": 3.193
+  },
+  {
+   "take": "sneak",
+   "from": 4.35,
+   "to": 7.1,
+   "start": 6.103,
+   "dur": 2.612
+  },
+  {
+   "take": "access",
+   "from": 3.9,
+   "to": 6.9,
+   "start": 8.715,
+   "dur": 2.902
+  },
+  {
+   "take": "access",
+   "from": 6.75,
+   "to": 9.95,
+   "start": 11.617,
+   "dur": 3.193
+  },
+  {
+   "take": "hack-a",
+   "from": 0.3,
+   "to": 3.5,
+   "start": 14.81,
+   "dur": 3.483
+  },
+  {
+   "take": "chase",
+   "from": 0.5,
+   "to": 2.8,
+   "start": 18.293,
+   "dur": 2.032
+  },
+  {
+   "take": "chase",
+   "from": 2.7,
+   "to": 5.25,
+   "start": 20.325,
+   "dur": 2.612
+  },
+  {
+   "take": "hack-b",
+   "from": 0.3,
+   "to": 2.8,
+   "start": 22.937,
+   "dur": 2.612
+  },
+  {
+   "take": "power",
+   "from": 0.4,
+   "to": 6.55,
+   "start": 25.549,
+   "dur": 6.096
+  },
+  {
+   "take": "power",
+   "from": 6.45,
+   "to": 9.4,
+   "start": 31.645,
+   "dur": 2.902
+  },
+  {
+   "take": "power",
+   "from": 9.4,
+   "to": 12.4,
+   "zoom": 1.14,
+   "zoomY": 0.62,
+   "start": 34.547,
+   "dur": 3.193
+  },
+  {
+   "endcard": true,
+   "to": 5,
+   "zoom": 1.04,
+   "start": 37.74,
+   "dur": 4.86
+  }
+ ],
+ "captions": [
+  {
+   "id": "c1",
+   "shot": 1,
+   "offset": 0.3,
+   "dur": 2.4,
+   "kicker": "潜 行",
+   "text": "红光之外，才是安全区",
+   "start": 3.21,
+   "end": 5.61
+  },
+  {
+   "id": "c2",
+   "shot": 2,
+   "offset": 0.25,
+   "dur": 2.2,
+   "kicker": "掩 体",
+   "text": "青色，等于从视野里消失",
+   "start": 6.353,
+   "end": 8.553
+  },
+  {
+   "id": "c3",
+   "shot": 4,
+   "offset": 0.45,
+   "dur": 2.5,
+   "kicker": "接 入",
+   "text": "站定即破解，闸门为你打开",
+   "start": 12.067,
+   "end": 14.567
+  },
+  {
+   "id": "c4",
+   "shot": 6,
+   "offset": 0.1,
+   "dur": 1.9,
+   "kicker": "追 捕",
+   "text": "被看见的瞬间，整层都醒了",
+   "start": 18.393,
+   "end": 20.293
+  },
+  {
+   "id": "c5",
+   "shot": 7,
+   "offset": 1.05,
+   "dur": 1.75,
+   "kicker": "E M P",
+   "text": "瘫痪守卫，抢回三秒",
+   "start": 21.375,
+   "end": 22.937
+  },
+  {
+   "id": "c6",
+   "shot": 8,
+   "offset": 0.25,
+   "dur": 2.1,
+   "kicker": "终 端",
+   "text": "两个数据库上线，权限解除",
+   "start": 23.187,
+   "end": 25.287
+  },
+  {
+   "id": "c7",
+   "shot": 9,
+   "offset": 0.3,
+   "dur": 2.2,
+   "kicker": "断 电",
+   "text": "关掉总电源，人类开始苏醒",
+   "start": 25.849,
+   "end": 28.049
+  },
+  {
+   "id": "c8",
+   "shot": 10,
+   "offset": 1,
+   "dur": 2.6,
+   "kicker": "人类黎明",
+   "text": "休眠舱逐排开启，生命信号恢复",
+   "start": 32.645,
+   "end": 34.547
+  }
+ ]
+}
