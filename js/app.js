@@ -361,22 +361,19 @@
     const guard=fi.guardId?s.guards.find(g=>g.id===fi.guardId):null;
     const gx=guard?guard.x:Number.isFinite(fi.guardX)?fi.guardX:null;
     const gy=guard?guard.y:Number.isFinite(fi.guardY)?fi.guardY:null;
-    const dir=gx!=null?bearingLabel(gx-p.x,gy-p.y):'';
+    const fromDirection=gx!=null?bearingLabel(gx-p.x,gy-p.y):'';
     const cause=fi.cause||'unknown';
     let lead=fi.reason||'行动失败';
-    if(gx!=null)lead=`${String(fi.guardId||'').toUpperCase()} 从${dir}方${cause==='alert'?'发现了你':'抓住了你'}`;
+    if(gx!=null)lead=cause==='grab'?`${String(fi.guardId||'').toUpperCase()} 抓住了你`:`${String(fi.guardId||'').toUpperCase()} 的视线锁定了你`;
     let detail='';
     if(cause==='timeout'){
       lead='行动超时';detail='设施完成封锁，你在行动窗口内没有完成本段目标。';
     }else if(cause==='alert'){
-      detail='你在开阔地停留过久，警戒被推满；满格会扣血并强制暴露，同一段内第二次满格再扣 2 点生命。';
+      detail=`它的视线从${fromDirection}方向扫过来，在你停留的位置持续聚焦，把警戒推满；满格会扣血并强制暴露，同一段内第二次再扣 2 点生命。`;
     }else if(cause==='grab'){
-      detail=p.hidden?'你在掩体里被守卫直接抓住，说明它看着你躲了进去。':'你没能拉开距离，被追上了。';
-    }
-    if(gx!=null){
-      const toGuard=Math.atan2(gy-p.y,gx-p.x);
-      const diff=Math.atan2(Math.sin(toGuard-p.angle),Math.cos(toGuard-p.angle));
-      detail+=Math.abs(diff)>Math.PI*.6?'它从你的背后接近，你的朝向没有覆盖到它。':'它就在你的正面视野里，但你没能在警戒满之前躲到墙后。';
+      detail=p.hidden?`它从${fromDirection}方向看着你躲进掩体，随后直接追了进来。`:`它从${fromDirection}方向追近；被发现后没有及时切断视线或拉开距离。`;
+    }else if(gx!=null){
+      detail=`它的视线从${fromDirection}方向扫过来，你没有及时躲到墙后。`;
     }
     return {lead:`深度 ${String(s.floor).padStart(2,'0')} · ${lead}`,detail};
   }
@@ -398,6 +395,10 @@
     for(const e of events){
       if(e.type==='failed'){
         sound('failed');const arcade=state.arcade;
+        // 失败页只保留现场与结算卡：清掉顶部提示条和 HUD，避免与“行动失败”并存。
+        clearTimeout(toastTimer);toastTimer=0;
+        const toastEl=$('toast');toastEl.classList.add('hidden');toastEl.textContent='';toastEl.dataset.kind='';
+        hide('hud');hide('segment-summary');
         failedRun={runSeed:state.runSeed,depth:state.floor};
         const record=commitRecords(true);saveProgress();if(arcade){settings.run=null;save();}
         const copy=failureCopy(state,state.failInfo);

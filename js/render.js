@@ -63,29 +63,42 @@
       }
       let focusY;
       if(failed){
-        // 失败复盘：让玩家和发现者一起停在结算卡上方的可视区域里。
-        let cardTop=this.H*(C.camera.failCardFallbackRatio||.55);
+        // 失败复盘：以玩家、发现者和它画出来的视野锥为一个整体取景，卡片上方完整展示。
+        const cfg=C.camera||{},margin=cfg.failMargin||14,topPad=cfg.failTopPad||12;
+        let cardTop=this.H*(cfg.failCardFallbackRatio||.55);
         if(globalThis.document){
           const card=globalThis.document.querySelector('#fail-screen:not(.hidden) .modal-card');
           if(card&&card.getBoundingClientRect().height>0)cardTop=card.getBoundingClientRect().top;
         }
-        const available=Math.max(120,cardTop-hudBottom);
-        const info=state.failInfo||{};
+        const available=Math.max(140,cardTop-hudBottom-topPad);
+        const info=state.failInfo||{},p=state.player;
         const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
-        const gx=guard?guard.x:(Number.isFinite(info.guardX)?info.guardX:null);
-        const gy=guard?guard.y:(Number.isFinite(info.guardY)?info.guardY:null);
-        const span=gx==null?0:Math.hypot(gx-state.player.x,gy-state.player.y);
-        const fit=span>0?(available-28)/span:this.baseZoom||z;
-        z=Math.max(C.camera.failMinZoom||.28,Math.min(this.baseZoom||z,fit));
-        focusY=hudBottom+available*.5;
+        const pts=[{x:p.x,y:p.y}];
+        if(guard){
+          pts.push({x:guard.x,y:guard.y});
+          for(const ray of R.visionRays(state,guard,32))pts.push({x:ray.x,y:ray.y});
+        }else if(Number.isFinite(info.guardX)&&Number.isFinite(info.guardY)){
+          pts.push({x:info.guardX,y:info.guardY});
+        }
+        const framePad=cfg.failFramePad||34;
+        let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+        for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
+        minX-=framePad;maxX+=framePad;minY-=framePad;maxY+=framePad;
+        const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
+        const fit=Math.min((this.W-margin*2)/bw,(available-margin*2)/bh);
+        z=Math.max(cfg.failMinZoom||.24,Math.min(this.baseZoom||z,fit));
+        this.camera.zoom=z;
+        this.camera.x=(minX+maxX)/2;this.camera.y=(minY+maxY)/2;
+        focusY=hudBottom+topPad+available*.5;
       }else{
-        this.camera.zoom=this.baseZoom||z;
-        z=this.camera.zoom;
+        // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
+        z=this.camera.zoom||this.baseZoom||1;
         focusY=this.H*(C.camera.focusRatio||.42);
         if(hudBottom>0)focusY=Math.max(focusY,hudBottom+(C.camera.hudGap||110));
       }
       focusY=failed?Math.max(hudBottom+20,Math.min(this.H*.6,focusY)):Math.max(this.H*.3,Math.min(this.H*.62,focusY));
       this.focusY=focusY;this.hudBottom=hudBottom;
+      if(failed)return;
       const halfW=this.W/(2*z),bottom=(this.H-focusY)/z;
       const bounds=this.worldBounds||{top:0,bottom:C.world.h};
       // 顶部允许镜头多走一点，让世界顶端停在 HUD 下沿而不是屏幕顶端，避免玩家贴墙时被 HUD 盖住。
@@ -97,6 +110,25 @@
       if(!failed&&state&&state.player.y>=0)minY=Math.max(minY,(focusY-hudBottom)/z);
       const maxY=bounds.bottom-bottom;
       this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
+    }
+    threatFrame(state,p){
+      // 追捕中的守卫会把整个视野圈画出来；镜头对玩家+锥体整体取景，避免锥体被屏幕边缘裁切。
+      const cfg=C.camera||{},chasers=state.guards.filter(g=>g.mode==='chase'&&g.stun<=0);
+      if(!chasers.length)return null;
+      const pts=[{x:p.x,y:p.y}];
+      for(const g of chasers){
+        const gp=this.guardRender.get(g.id)||g;
+        pts.push({x:gp.x,y:gp.y});
+        for(const ray of R.visionRays(state,{...g,x:gp.x,y:gp.y},24))pts.push({x:ray.x,y:ray.y});
+      }
+      const pad=cfg.threatFramePad||26,margin=cfg.threatMargin||14;
+      let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
+      minX-=pad;maxX+=pad;minY-=pad;maxY+=pad;
+      const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
+      const availW=this.W-margin*2,availH=this.H-(this.hudBottom||0)-margin*2;
+      const fit=Math.min(availW/bw,availH/bh);
+      return {x:(minX+maxX)/2,y:(minY+maxY)/2,zoom:Math.max(cfg.threatMinZoom||.34,Math.min(this.baseZoom||1,fit))};
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
@@ -144,17 +176,13 @@
       const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
       let focusX=cinematic?power.x:renderPlayer.x,focusWorldY=cinematic?2880:renderPlayer.y;
-      if(state.status==='failed'){
-        const info=state.failInfo||{};
-        const guard=info.guardId?state.guards.find(g=>g.id===info.guardId):null;
-        const gx=guard?guard.x:(Number.isFinite(info.guardX)?info.guardX:null);
-        const gy=guard?guard.y:(Number.isFinite(info.guardY)?info.guardY:null);
-        if(gx!=null){focusX=(renderPlayer.x+gx)/2;focusWorldY=(renderPlayer.y+gy)/2;}
-        // 失败定格：镜头直接对准玩家与发现者的中点，保证双方与视野锥都在卡片上方可见。
-        this.camera.x=focusX;this.camera.y=focusWorldY;
-      }else{
+      const threat=!cinematic&&state.status!=='failed'?this.threatFrame(state,renderPlayer):null;
+      if(threat){focusX=threat.x;focusWorldY=threat.y;}
+      if(state.status!=='failed'){
         this.camera.x+=(focusX-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
         this.camera.y+=(focusWorldY-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+        const targetZoom=threat?threat.zoom:this.baseZoom||this.camera.zoom;
+        this.camera.zoom+=(targetZoom-this.camera.zoom)*Math.min(1,delta*5);
       }
       this.clampCamera(state);
       if(this.shake>0){this.shake=Math.max(0,this.shake-delta*22);}
@@ -178,7 +206,7 @@
       if(state.won)this.drawVictoryCinematic(ctx,state);
       if(!state.won&&state.status!=='failed')this.drawObjectiveArrow(ctx,state);
       if(state.status==='failed')this.drawFailMarkers(ctx,state);
-      else this.drawTutorialMarker(ctx,state);
+      else{this.drawTutorialMarker(ctx,state);this.drawScreenEdgeFade(ctx);}
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
     }
@@ -531,6 +559,14 @@
           ctx.fillStyle='#ffe5e7';ctx.fillText(cover.taunt,labelX,by+1,tw);ctx.restore();
         }
       }
+    }
+    drawScreenEdgeFade(ctx){
+      // 视野锥贴到屏幕边缘时用柔和暗边过渡，避免出现被硬裁切的扇形切口。
+      const d=C.camera.edgeFade||24,t='rgba(4,10,16,0)',c='rgba(4,10,16,.5)';
+      let g=ctx.createLinearGradient(0,0,0,d);g.addColorStop(0,c);g.addColorStop(1,t);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,d);
+      g=ctx.createLinearGradient(0,this.H-d,0,this.H);g.addColorStop(0,t);g.addColorStop(1,c);ctx.fillStyle=g;ctx.fillRect(0,this.H-d,this.W,d);
+      g=ctx.createLinearGradient(0,0,d,0);g.addColorStop(0,c);g.addColorStop(1,t);ctx.fillStyle=g;ctx.fillRect(0,0,d,this.H);
+      g=ctx.createLinearGradient(this.W-d,0,this.W,0);g.addColorStop(0,t);g.addColorStop(1,c);ctx.fillStyle=g;ctx.fillRect(this.W-d,0,d,this.H);
     }
     drawFailMarkers(ctx,state){
       const info=state.failInfo||{},p=this.worldToScreen(state.player.x,state.player.y);

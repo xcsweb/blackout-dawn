@@ -113,17 +113,34 @@ h2{margin:8px 0 0;font-size:27px;letter-spacing:9px;color:var(--amber);text-shad
 .fail-screen h2{font-size:23px;margin:1px 0 9px}
 .fail-screen .eyebrow{margin-bottom:4px}
 .fail-cause{text-align:left;margin:0 0 8px;padding:8px 10px;border:1px solid #ff7b7644;border-radius:11px;background:#2a121b66}
-.fail-lead{margin:0;color:#ffe1e2;font-size:12.5px;font-weight:900;line-height:1.45}
-.fail-detail{margin:4px 0 0;color:#ffc9cd;font-size:10.5px;line-height:1.5}
-.fail-hint{margin:5px 0 0;color:#a8bcc2;font-size:9.5px;line-height:1.45}
-.fail-screen .arcade-result-stats{grid-template-columns:repeat(3,1fr)!important;gap:6px!important;margin:8px 0 4px}
-.fail-screen .arcade-result-stats>div:last-child{grid-column:auto}
+.fail-lead{margin:0;color:#ffe1e2;font-size:13px;font-weight:900;line-height:1.45}
+.fail-detail{margin:4px 0 0;color:#ffc9cd;font-size:11.5px;line-height:1.55}
+.fail-hint{margin:5px 0 0;color:#a8bcc2;font-size:11px;line-height:1.5}
+.fail-screen .arcade-result-stats{grid-template-columns:repeat(6,1fr)!important;gap:6px!important;margin:8px 0 4px}
+.fail-screen .arcade-result-stats>div{grid-column:span 2!important}
+.fail-screen .arcade-result-stats>div:nth-child(n+4){grid-column:span 3!important}
 .fail-screen .arcade-result-stats b{font-size:18px!important}
 .fail-screen .arcade-result-stats div{padding:6px 3px}
-.fail-screen .arcade-result-stats span{font-size:8px;margin-top:1px}
+.fail-screen .arcade-result-stats span{font-size:8.5px;margin-top:1px}
 .fail-screen .best-time{min-height:14px;font-size:9px}
-.fail-actions{display:flex;gap:8px;margin-top:7px}
+.fail-actions{display:flex;gap:8px;margin-top:7px;position:sticky;bottom:0;z-index:2;padding-top:6px;background:linear-gradient(180deg,#09151f00,#09151fe8 36%)}
 .fail-actions .primary-button,.fail-actions .secondary-button{flex:1;min-height:44px;margin-top:0}
 .fail-screen .text-button{min-height:34px;margin-top:3px}
 .fail-screen .new-record{padding:3px 8px;margin:3px 0;font-size:10px}
 @media(max-height:700px){.menu-content{padding-top:calc(36px + var(--safe-top))}h1{font-size:43px}.menu-story{margin:15px 0 12px;line-height:1.65}.mission-line{margin-bottom:14px}#btn-continue:not(.hidden){margin-top:auto}#btn-continue.hidden+#btn-start{margin-top:auto}.menu-foot{display:none}.joystick{width:112px;height:112px;bottom:20px}.joystick-knob{left:36px;top:36px}.action-cluster{bottom:20px;gap:9px}.round-button{width:64px;height:64px}.control-hint{display:none}.objective-card{padding:8px 11px}.toast{top:166px}.modal-card{padding:16px 17px 12px}.modal-card h2{font-size:25px;margin-bottom:10px}.modal-card .eyebrow{margin-bottom:6px}.arcade-result-stats{gap:8px!important;margin:10px 0!important}.arcade-result-stats div{padding:8px 4px}.arcade-result-stats b{font-size:20px!important}.arcade-result-stats span{margin-top:2px}.danger-card .guard-taunt{margin:7px 0;padding:8px 10px;font-size:11px}.danger-card .new-record{padding:4px 9px}.danger-card .best-time{min-height:15px}.danger-card .primary-button,.danger-card .text-button{margin-top:6px}.help-list{gap:5px}.help-list p{padding:7px 9px}.segment-summary{top:158px;padding:8px 10px}.segment-summary>p{display:none}.fail-screen .modal-card{max-height:66vh}.fail-actions .primary-button,.fail-actions .secondary-button{margin-top:0}}
+@media(max-height:700px){
+  .fail-screen .modal-card{max-height:64vh;padding:10px 14px 8px}
+  .fail-screen h2{font-size:21px;margin:0 0 6px}
+  .fail-screen .eyebrow{font-size:8px;margin-bottom:2px}
+  .fail-cause{padding:6px 9px;margin-bottom:6px}
+  .fail-lead{font-size:12px}
+  .fail-detail{font-size:11px;line-height:1.45}
+  .fail-hint{display:none}
+  .fail-screen .arcade-result-stats{gap:5px!important;margin:5px 0 3px}
+  .fail-screen .arcade-result-stats div{padding:4px 2px}
+  .fail-screen .arcade-result-stats b{font-size:16px!important}
+  .fail-screen .best-time{font-size:8.5px;min-height:12px}
+  .fail-actions{padding-top:5px;margin-top:5px}
+  .fail-actions .primary-button,.fail-actions .secondary-button{min-height:42px}
+  .fail-screen .text-button{min-height:28px;margin-top:1px}
+}
