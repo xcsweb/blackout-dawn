@@ -38,7 +38,7 @@
       this.controlBounds=[];
       if(!globalThis.document)return;
       const canvasRect=this.canvas.getBoundingClientRect();
-      for(const selector of ['#joystick','#btn-emp','#btn-interact','.action-cluster']){
+      for(const selector of ['#joystick','#btn-emp','#btn-interact','.action-cluster','.interact-cluster']){
         const el=document.querySelector(selector);
         if(!el||el.classList.contains('hidden'))continue;
         const rect=el.getBoundingClientRect();
@@ -397,7 +397,11 @@
       if(this.world){
         const focus=this.focusY||this.H*.42,zoom=this.camera.zoom||1;
         if(this._prewarmAt==null||Math.abs(state.player.y-this._prewarmAt)>C.stream.chunkHeight*.5)this.prewarm(state);
-        if(!this.controlBounds.length)this.measureControls();
+        const interactEl=globalThis.document&&globalThis.document.querySelector('#btn-interact');
+        const interactVisible=!!(interactEl&&!interactEl.classList.contains('hidden'));
+        if(!this.controlBounds.length||interactVisible!==this._interactVisible){
+          this._interactVisible=interactVisible;this.measureControls();
+        }
         const top=this.camera.y-focus/zoom-80,bottom=this.camera.y+(this.H-focus)/zoom+80;
         const first=Math.floor(top/C.stream.chunkHeight),last=Math.floor(bottom/C.stream.chunkHeight);
         for(let index=first;index<=last;index++){
@@ -642,6 +646,7 @@
       const failed=state.status==='failed';
       this.terminalLabels=[];
       const placedLabelRects=[];
+      const controlRects=this.controlBounds.map(rect=>({left:rect.left-8,right:rect.right+8,top:rect.top-8,bottom:rect.bottom+8}));
       const objectiveId=RCurrent(state).id;
       const sortedNodes=[...list].sort((a,b)=>{
         const priority=t=>t.id===objectiveId?0:t.kind==='power'?1:1;
@@ -656,8 +661,13 @@
         const hudBottom=hud?hud.getBoundingClientRect().bottom:110;
         // 屏幕外实体的标签不强行绘制，避免从地图边缘钻入顶部 HUD。
         if(labelScreen.x<-30||labelScreen.x>this.W+30||labelScreen.y<hudBottom+34||labelScreen.y>this.H-120)continue;
-        // 交互图标和标题不压到摇杆/EMP；落进操作区就整块跳过，下一帧靠近后再显示。
-        if(this.inControlZone(labelScreen.x,labelScreen.y,48))continue;
+        // 图标本体、序号标记和标题一起避让摇杆/EMP/交互按钮：任一落进操作区就整块不画。
+        const iconRadius=Math.max(30,46*(this.camera.zoom||1));
+        const iconRect={left:labelScreen.x-iconRadius,right:labelScreen.x+iconRadius,
+          top:labelScreen.y-iconRadius,bottom:labelScreen.y+iconRadius};
+        const iconBlocked=controlRects.some(rect=>iconRect.right>rect.left&&iconRect.left<rect.right&&
+          iconRect.bottom>rect.top&&iconRect.top<rect.bottom);
+        if(iconBlocked||labelScreen.y+iconRadius>this.H-10)continue;
         const seqIndex=state.sequence?state.sequence.order.indexOf(t.id):-1;
         const current=!state.sequence||seqIndex===state.sequence.index;
         const color=done?'#72f6d2':t.kind==='power'?'#ff6570':current?'#ffd36a':'#78909a';
@@ -683,11 +693,7 @@
         const screen=this.worldToScreen(t.x,t.y);
         const clampedScreenX=Math.max(margin+maxTextWidth/2,Math.min(this.W-margin-maxTextWidth/2,screen.x));
         const labelX=this.camera.x+(clampedScreenX-this.W/2)/this.camera.zoom;
-        const controls=['#joystick','#btn-emp','#btn-interact'].map(selector=>{
-          const el=globalThis.document&&globalThis.document.querySelector(selector);
-          if(!el||el.classList.contains('hidden'))return null;
-          const r=el.getBoundingClientRect();return {left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
-        }).filter(Boolean);
+        const controls=controlRects;
         const placeLabel=offset=>{
           const top=screen.y+offset-18,bottom=screen.y+offset+(subtitle?27:5);
           const rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top,bottom};

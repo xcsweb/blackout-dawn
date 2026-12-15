@@ -10,10 +10,11 @@
   const WORLD_W=C.world.w;
   const PLAY_LEFT=64,PLAY_RIGHT=1136;
 
-  // 8 个平面组合循环：任意连续 8 段恰好覆盖 8 个不同的入口/中段/电源模块组合。
+  // 12 个平面组合循环：任意连续 12 段恰好覆盖 12 个不同的入口/中段/电源模块组合。
   const PLAN_CYCLE=[
     [0,0,0],[1,2,1],[2,1,2],[3,3,0],
-    [0,2,2],[1,0,1],[2,3,0],[3,1,2]
+    [0,2,2],[1,0,1],[2,3,0],[3,1,2],
+    [2,2,1],[0,1,0],[3,2,2],[1,3,1]
   ];
   const LANDMARKS=['双数据库','稳压阵列','数据井','冷却回路','伺服层','黑匣室','隔离舱','维护梯','信标井','残响舱'];
 
@@ -76,7 +77,7 @@
     options=options||{};
     const seed=String(options.seed||'run-local');
     const sectorCache=new Map();
-    const planOrder=shuffle(rngFor(`${seed}:plan-order`),[0,1,2,3,4,5,6,7]);
+    const planOrder=shuffle(rngFor(`${seed}:plan-order`),[0,1,2,3,4,5,6,7,8,9,10,11]);
     const stats={sectorBuilds:0,chunkBuilds:0,rectsBuilds:0,cacheHits:0};
     let focusSector=0;
 
@@ -437,8 +438,9 @@
 
       const zones=L.ZONE_NAMES.map((name,index)=>({id:index+1,name,top:y0+index*CHUNK,bottom:y0+(index+1)*CHUNK}));
       signs.push({text:`DEPTH ${String(s+1).padStart(2,'0')}`,x:600,y:y0+150});
-      signs.push({text:pick(rng,LANDMARKS),x:pick(rng,[420,600,780]),y:y0+pick(rng,[860,900,940])});
-      signs.push({text:pick(rng,LANDMARKS),x:pick(rng,[420,600,780]),y:y0+pick(rng,[1640,1680,1720])});
+      const landmarks=shuffle(rng,LANDMARKS);
+      signs.push({text:landmarks[0],x:pick(rng,[420,600,780]),y:y0+pick(rng,[860,900,940])});
+      signs.push({text:landmarks[1],x:pick(rng,[420,600,780]),y:y0+pick(rng,[1640,1680,1720])});
 
       const chunkWalls=splitIntoChunks(walls,s,y0);
       const layoutKey=hashString(walls.map(wall=>[wall.x,wall.y,wall.w,wall.h,wall.kind].join(',')).sort().join('|')).toString(36);

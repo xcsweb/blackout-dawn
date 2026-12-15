@@ -476,7 +476,7 @@
       generateWorld:seed=>G.createWorld({seed}),
       sectorLevel:value=>state?state.world.sectorLevel(value):null,
       audioController:audio,
-      version:'infinite-canvas-dev24'
+      version:'infinite-canvas-dev25'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
