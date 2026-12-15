@@ -64,7 +64,6 @@
     {id:'g5',x:600,y:2490,angle:Math.PI/2,route:[[430,2490],[810,2490],[810,2835],[390,2835],[390,2490]],speed:104}
   ];
   const pods=[];
-  for(let row=0;row<3;row++) for(let col=0;col<6;col++) pods.push({id:`pod-${row}-${col}`,x:170+col*172,y:2924+row*42,row,open:false});
   const lights=[
     {x:600,y:180,r:280,color:'114,238,220'}, {x:600,y:1240,r:300,color:'80,210,255'},
     {x:260,y:1810,r:230,color:'80,210,255'}, {x:940,y:2020,r:230,color:'80,210,255'},
