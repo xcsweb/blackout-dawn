@@ -257,10 +257,10 @@
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
       this.drawOuterFloor(ctx);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
-      this.drawSceneLabels(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
       this.drawPods(ctx,state);
       this.drawDoors(ctx,state);
+      this.drawSceneLabels(ctx,state);
       this.drawTerminals(ctx,state);
       this.drawHides(ctx,state);
       this.drawNoise(ctx,state);
@@ -297,15 +297,30 @@
       for(let y=startY;y<bottom;y+=48){ctx.moveTo(left,y);ctx.lineTo(right,y);}
       ctx.stroke();ctx.restore();
     }
-    drawSceneLabels(ctx){
-      // 场景地标文字按屏幕像素反向补偿，低缩放时仍保持至少 sceneLabelMinPx 的可读大小。
+    drawSceneLabels(ctx,state){
+      // 场景地标文字按屏幕像素反向补偿，并避开玩家、终端标签和底部操作区。
+      if(!state||state.status==='failed')return;
       const cfg=C.camera||{},minPx=cfg.sceneLabelMinPx||10;
-      const size=Math.max(18,minPx/(this.camera.zoom||1));
+      const zoom=this.camera.zoom||1,size=Math.max(18,minPx/zoom);
+      const player=this.playerRender||state.player,ps=this.worldToScreen(player.x,player.y);
+      const nodes=[...(state.level||L).terminals,...((state.level&&state.level.stabilizers)||[])];
+      const labels=[['CHECKPOINT // ACCESS',600,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2980]];
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(144,205,211,.15)';
-      ctx.fillText('CHECKPOINT // ACCESS',600,1320);
-      ctx.fillText('DUAL DATABASE',600,2230);
-      ctx.fillText('MAIN POWER CORE',600,2980);
+      ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(176,226,233,.8)';
+      for(const [text,x,y] of labels){
+        const s=this.worldToScreen(x,y);
+        // 落进 HUD 或底部操作区的地标文字直接不画。
+        if(s.y<this.hudBottom+6||s.y>this.playBottom-6)continue;
+        // 避让玩家与终端标签所在位置。
+        if(Math.hypot(s.x-ps.x,s.y-ps.y)<70)continue;
+        let blocked=false;
+        for(const node of nodes){
+          const ns=this.worldToScreen(node.x,node.y);
+          if(Math.hypot(ns.x-s.x,ns.y-s.y)<80){blocked=true;break;}
+        }
+        if(blocked)continue;
+        ctx.fillText(text,x,y);
+      }
       ctx.restore();
     }
     drawFallbackFloor(ctx){ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}}
@@ -648,14 +663,21 @@
       lctx.save();lctx.translate(W/2+sx,focus+sy);lctx.scale(z,z);lctx.translate(-this.camera.x,-this.camera.y);
       paint(lctx);
       lctx.restore();
-      // 锥体越过屏幕边缘时在内侧约 coneEdgeFade 像素做透明度渐隐，避免硬切口。
+      // 渐隐边界对齐可视游玩区：上=HUD 下沿、下=操作区上沿、左右=画布边。
       const fade=Math.max(1,(C.camera&&C.camera.coneEdgeFade)||28);
+      const failed=state.status==='failed';
+      // 取整避免边界行因抗锯齿残留半透明像素。
+      const top=Math.max(0,Math.min(H,failed?0:Math.ceil(this.hudBottom||0)));
+      const bottom=Math.max(top+1,Math.min(H,failed?H:Math.floor(this.playBottom||H)));
       lctx.save();lctx.globalCompositeOperation='destination-out';
       const ramp=(x0,y0,x1,y1)=>{const gr=lctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');lctx.fillStyle=gr;};
-      ramp(0,0,0,fade);lctx.fillRect(0,0,W,fade);
-      ramp(0,H,0,H-fade);lctx.fillRect(0,H-fade,W,fade);
-      ramp(0,0,fade,0);lctx.fillRect(0,0,fade,H);
-      ramp(W,0,W-fade,0);lctx.fillRect(W-fade,0,fade,H);
+      if(top>0)lctx.fillRect(0,0,W,top);
+      if(bottom<H)lctx.fillRect(0,bottom,W,H-bottom);
+      const span=bottom-top;
+      ramp(0,top,0,top+fade);lctx.fillRect(0,top,W,Math.min(fade,span));
+      ramp(0,bottom,0,bottom-fade);lctx.fillRect(0,Math.max(top,bottom-fade),W,Math.min(fade,span));
+      ramp(0,0,fade,0);lctx.fillRect(0,top,fade,span);
+      ramp(W,0,W-fade,0);lctx.fillRect(W-fade,top,fade,span);
       lctx.restore();
       ctx.save();ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.drawImage(layer,0,0,W,H);ctx.restore();
     }
