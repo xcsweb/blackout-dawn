@@ -318,8 +318,8 @@
     syncDeepest(next);saveProgress();
     renderer.lastState=null;renderer.guardRender.clear();renderer.particles=[];renderer.floatingTexts=[];renderer.shake=0;
     renderer.buildTerrain(state);
-    renderer.camera.x=oldCamera.x;renderer.camera.y=oldCamera.y-shift;renderer.clampCamera(state);
     renderer.playerRender={x:state.player.x,y:state.player.y};
+    renderer.camera.x=oldCamera.x;renderer.camera.y=oldCamera.y-shift;renderer.clampCamera(state);
     hide('round-clear');hide('segment-summary');show('hud');last=performance.now();acc=0;lastSaveAt=last;
     toast(direction==='next'?`深度 ${String(next).padStart(2,'0')} · 通道已开启`:`返回深度 ${String(next).padStart(2,'0')}`,1600,'intro');
     updateHud(true);
@@ -597,7 +597,7 @@
       generate:G.generateFloor,
       loadFloorForTest:(floor,seed,options)=>enterFloor(floor,Object.assign({seed,runSeed:state&&state.runSeed||'test-run'},options||{})),
       audioController:audio,
-      version:'dev18'
+      version:'dev21'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }

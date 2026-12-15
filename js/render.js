@@ -34,6 +34,22 @@
       const fit=this.W/Math.max(1,span*2);
       return Math.max(cfg.minZoom||.5,Math.min(cfg.maxZoom||1,fit));
     }
+    playArea(hudBottom){
+      // 可视游玩区域：HUD 下沿到摇杆/EMP 所在底部操作区之间，玩家固定在其中点。
+      const cfg=C.camera||{};
+      let controlTop=0;
+      if(globalThis.document){
+        for(const selector of ['.joystick','.action-cluster']){
+          const el=globalThis.document.querySelector(selector);
+          if(!el||el.classList.contains('hidden'))continue;
+          const rect=el.getBoundingClientRect();
+          if(rect.height>0&&rect.top>hudBottom+40)controlTop=controlTop?Math.min(controlTop,rect.top):rect.top;
+        }
+      }
+      if(!controlTop||controlTop<=hudBottom+80)controlTop=this.H*(cfg.playBottomRatio||.8);
+      const pad=cfg.playAreaPad||8;
+      return {bottom:controlTop-pad,center:(hudBottom+controlTop)/2};
+    }
     focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.camera.zoom=this.baseZoom||this.fitZoom();this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
     interpolatePosition(entity,alpha){
       const x=Number.isFinite(entity.prevX)?entity.prevX:entity.x,y=Number.isFinite(entity.prevY)?entity.prevY:entity.y;
@@ -116,12 +132,19 @@
       }else{
         // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
         z=this.camera.zoom||this.baseZoom||1;
-        focusY=this.H*(C.camera.focusRatio||.42);
-        if(hudBottom>0)focusY=Math.max(focusY,hudBottom+(C.camera.hudGap||110));
+        const area=this.playArea(hudBottom);
+        this.playBottom=area.bottom;
+        focusY=area.center;
       }
       focusY=failed?Math.max(hudBottom+20,Math.min(this.H*.6,focusY)):Math.max(this.H*.3,Math.min(this.H*.62,focusY));
       this.focusY=focusY;this.hudBottom=hudBottom;
       if(failed)return;
+      if(C.camera.centerLock!==false&&state&&!state.won){
+        // 常态镜头锁定玩家：不再为锥体或包围盒做任何横向/纵向平移。
+        const anchor=this.playerRender||state.player;
+        this.camera.x=anchor.x;this.camera.y=anchor.y;
+        return;
+      }
       const halfW=this.W/(2*z),bottom=(this.H-focusY)/z;
       const bounds=this.worldBounds||{top:0,bottom:C.world.h};
       // 顶部允许镜头多走一点，让世界顶端停在 HUD 下沿而不是屏幕顶端，避免玩家贴墙时被 HUD 盖住。
@@ -135,49 +158,42 @@
       this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
     }
     threatFrame(state,p){
-      // 玩家 + 附近守卫锥体整体取景：巡逻锥体贴到屏幕边缘时优先平移镜头，确实放不下才缩小。
+      // 玩家锁定中心后，只用缩放把视野内守卫本体与锥体纳入画面，不再平移镜头找包围盒。
       const cfg=C.camera||{};
       const z=this.camera.zoom||this.baseZoom||1,focus=this.focusY||this.H*(cfg.focusRatio||.42);
       const viewPad=cfg.patrolViewPad||12;
       const view={
-        left:this.camera.x-this.W/(2*z)-viewPad,right:this.camera.x+this.W/(2*z)+viewPad,
-        top:this.camera.y-focus/z-viewPad,bottom:this.camera.y+(this.H-focus)/z+viewPad
+        left:p.x-this.W/(2*z)-viewPad,right:p.x+this.W/(2*z)+viewPad,
+        top:p.y-focus/z-viewPad,bottom:p.y+(this.H-focus)/z+viewPad
       };
-      const pts=[{x:p.x,y:p.y}];
-      let hasChaser=false;
+      const bodyPad=cfg.centerBodyPad||24;
+      let minX=p.x,maxX=p.x,minY=p.y,maxY=p.y,count=0,hasChaser=false,hasSeen=false;
       for(const g of state.guards){
         if(g.mode==='offline'||g.stun>0)continue;
         const isChaser=g.mode==='chase';
-        if(!isChaser&&!this.visible(g.x,g.y,360))continue;
+        const seen=R.canSee(state,g);
         const gp=this.guardRender.get(g.id)||g;
         const rays=R.visionRays(state,{...g,x:gp.x,y:gp.y},C.guard.visionRays);
-        let minX=gp.x,maxX=gp.x,minY=gp.y,maxY=gp.y;
-        for(const ray of rays){minX=Math.min(minX,ray.x);maxX=Math.max(maxX,ray.x);minY=Math.min(minY,ray.y);maxY=Math.max(maxY,ray.y);}
-        if(!isChaser){
-          const visible=maxX>view.left&&minX<view.right&&maxY>view.top&&minY<view.bottom;
-          // 视口里出现的巡逻锥体整体纳入取景；锥体完整在画面内后仍保留，避免镜头在边缘反复进退。
-          if(!visible)continue;
-        }
-        hasChaser=hasChaser||isChaser;
-        pts.push({x:gp.x,y:gp.y});
-        for(const ray of rays)pts.push({x:ray.x,y:ray.y});
+        let gMinX=gp.x-bodyPad,gMaxX=gp.x+bodyPad,gMinY=gp.y-bodyPad,gMaxY=gp.y+bodyPad;
+        for(const ray of rays){gMinX=Math.min(gMinX,ray.x);gMaxX=Math.max(gMaxX,ray.x);gMinY=Math.min(gMinY,ray.y);gMaxY=Math.max(gMaxY,ray.y);}
+        const intersects=gMaxX>view.left&&gMinX<view.right&&gMaxY>view.top&&gMinY<view.bottom;
+        // 能看见玩家的守卫必须纳入取景；其余只纳入画面中已出现的锥体，避免为屏外巡逻锥持续缩小。
+        if(!seen&&!intersects)continue;
+        count++;hasChaser=hasChaser||isChaser;hasSeen=hasSeen||seen;
+        minX=Math.min(minX,gMinX);maxX=Math.max(maxX,gMaxX);
+        minY=Math.min(minY,gMinY);maxY=Math.max(maxY,gMaxY);
       }
-      if(pts.length===1)return null;
-      const pad=hasChaser?(cfg.threatFramePad||26):(cfg.patrolFramePad||22),margin=cfg.threatMargin||14;
-      let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-      for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
-      minX-=pad;maxX+=pad;minY-=pad;maxY+=pad;
-      const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
-      const availW=this.W-margin*2,availH=this.H-(this.hudBottom||0)-margin*2;
-      const fit=Math.min(availW/bw,availH/bh);
-      const minZoom=hasChaser?(cfg.threatMinZoom||.34):(cfg.patrolMinZoom||.46);
+      if(!count)return null;
+      const margin=cfg.centerMargin||12;
+      const top=this.hudBottom||0,bottom=this.playBottom||this.H;
+      const halfW=Math.max(1,this.W/2-margin);
+      const topAvail=Math.max(24,focus-top-margin),bottomAvail=Math.max(24,bottom-focus-margin);
+      // 四向分别按玩家到包围盒边缘的距离计算上限，取最紧的一侧，保证玩家仍居中。
+      const fit=Math.min(halfW/Math.max(1,p.x-minX),halfW/Math.max(1,maxX-p.x),
+        topAvail/Math.max(1,p.y-minY),bottomAvail/Math.max(1,maxY-p.y));
+      const minZoom=hasChaser?(cfg.centerChaseMinZoom||.45):(cfg.centerMinZoom||.48);
       const zoom=Math.max(minZoom,Math.min(this.baseZoom||1,fit));
-      // 把整体包围盒放到 HUD 与屏幕下沿之间的可用区域中心，而不是固定到玩家焦点。
-      let screenFocus=this.H*(cfg.focusRatio||.42);
-      if(this.hudBottom>0)screenFocus=Math.max(screenFocus,this.hudBottom+(cfg.hudGap||110));
-      screenFocus=Math.max(this.H*.3,Math.min(this.H*.62,screenFocus));
-      const centerY=(minY+maxY)/2-(((this.hudBottom||0)+this.H)/2-screenFocus)/zoom;
-      return {x:(minX+maxX)/2,y:centerY,zoom};
+      return {zoom,hasChaser,seen:hasSeen};
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
@@ -209,8 +225,6 @@
       // 区域编号和地面标识
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 92px Arial';ctx.fillStyle='rgba(130,225,225,.035)';
       ctx.fillText('01',600,420);ctx.fillText('02',600,1530);ctx.fillText('03',600,2420);
-      ctx.font='700 18px "Microsoft YaHei",sans-serif';ctx.fillStyle='rgba(144,205,211,.15)';
-      ctx.fillText('CHECKPOINT // ACCESS',600,1320);ctx.fillText('DUAL DATABASE',600,2230);ctx.fillText('MAIN POWER CORE',600,2980);
       this.terrain=canvas;
     }
     draw(state,dt,alpha){
@@ -224,12 +238,15 @@
       const renderPlayer=this.updateRenderTransform(state,delta,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
       const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
-      let focusX=cinematic?power.x:renderPlayer.x,focusWorldY=cinematic?2880:renderPlayer.y;
       const threat=!cinematic&&state.status!=='failed'?this.threatFrame(state,renderPlayer):null;
-      if(threat){focusX=threat.x;focusWorldY=threat.y;}
       if(state.status!=='failed'){
-        this.camera.x+=(focusX-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
-        this.camera.y+=(focusWorldY-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+        if(cinematic){
+          this.camera.x+=(power.x-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
+          this.camera.y+=(2880-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+        }else{
+          // 玩家固定在可视区域中心，镜头不做任何取景平移。
+          this.camera.x=renderPlayer.x;this.camera.y=renderPlayer.y;
+        }
         const targetZoom=threat?threat.zoom:this.baseZoom||this.camera.zoom;
         this.camera.zoom+=(targetZoom-this.camera.zoom)*Math.min(1,delta*5);
       }
@@ -238,14 +255,17 @@
       ctx.save();
       const sx=this.shake?(Math.random()-.5)*this.shake:0,sy=this.shake?(Math.random()-.5)*this.shake:0;
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
+      this.drawOuterFloor(ctx);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
       this.drawPods(ctx,state);
       this.drawDoors(ctx,state);
+      this.drawSceneLabels(ctx,state);
       this.drawTerminals(ctx,state);
       this.drawHides(ctx,state);
       this.drawNoise(ctx,state);
       this.drawChips(ctx,state);
+      this.drawVisionCones(ctx,state,sx,sy);
       this.drawGuards(ctx,state);
       this.drawPlayer(ctx,state);
       this.drawParticles(ctx,delta);
@@ -262,6 +282,46 @@
       }
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
+    }
+    drawOuterFloor(ctx){
+      // 镜头锁定玩家后会在地图上下边界外露出画面，用同风格地板延伸填满，避免出现黑边。
+      const z=this.camera.zoom||1,focus=this.focusY||this.H*.42;
+      const top=this.camera.y-focus/z-40,bottom=this.camera.y+(this.H-focus)/z+40;
+      const left=this.camera.x-this.W/(2*z)-60,right=this.camera.x+this.W/(2*z)+60;
+      ctx.save();
+      ctx.fillStyle='#0b1a23';ctx.fillRect(left,top,right-left,bottom-top);
+      ctx.strokeStyle='rgba(103,205,211,.08)';ctx.lineWidth=1;ctx.beginPath();
+      const startX=80+48*Math.floor((left-80)/48);
+      for(let x=startX;x<right;x+=48){ctx.moveTo(x,top);ctx.lineTo(x,bottom);}
+      const startY=64+48*Math.floor((top-64)/48);
+      for(let y=startY;y<bottom;y+=48){ctx.moveTo(left,y);ctx.lineTo(right,y);}
+      ctx.stroke();ctx.restore();
+    }
+    drawSceneLabels(ctx,state){
+      // 场景地标文字按屏幕像素反向补偿，并避开玩家、终端标签和底部操作区。
+      if(!state||state.status==='failed')return;
+      const cfg=C.camera||{},minPx=cfg.sceneLabelMinPx||10;
+      const zoom=this.camera.zoom||1,size=Math.max(18,minPx/zoom);
+      const player=this.playerRender||state.player,ps=this.worldToScreen(player.x,player.y);
+      const nodes=[...(state.level||L).terminals,...((state.level&&state.level.stabilizers)||[])];
+      const labels=[['CHECKPOINT // ACCESS',600,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2980]];
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(176,226,233,.8)';
+      for(const [text,x,y] of labels){
+        const s=this.worldToScreen(x,y);
+        // 落进 HUD 或底部操作区的地标文字直接不画。
+        if(s.y<this.hudBottom+6||s.y>this.playBottom-6)continue;
+        // 避让玩家与终端标签所在位置。
+        if(Math.hypot(s.x-ps.x,s.y-ps.y)<70)continue;
+        let blocked=false;
+        for(const node of nodes){
+          const ns=this.worldToScreen(node.x,node.y);
+          if(Math.hypot(ns.x-s.x,ns.y-s.y)<80){blocked=true;break;}
+        }
+        if(blocked)continue;
+        ctx.fillText(text,x,y);
+      }
+      ctx.restore();
     }
     drawFallbackFloor(ctx){ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}}
     drawWarningLighting(ctx,power){
@@ -559,6 +619,68 @@
         if(subtitle){ctx.font='700 12px sans-serif';ctx.fillStyle=done?'#9dffe0':'#c5a0a8';ctx.fillText(subtitle,labelX,t.y+labelOffset+22);}
       }
     }
+    drawGuardCone(ctx,state,g,gx,gy,color,highlighted,dim){
+      const rays=R.visionRays(state,{...g,x:gx,y:gy},C.guard.visionRays);
+      const range=C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1);
+      const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);
+      grad.addColorStop(0,hexA(color,highlighted?.28:dim?.035:.17));
+      grad.addColorStop(1,hexA(color,highlighted?.05:dim?.008:.025));
+      ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);
+      for(const ray of rays)ctx.lineTo(ray.x,ray.y);
+      ctx.closePath();ctx.fill();
+      ctx.strokeStyle=hexA(color,highlighted?.62:dim?.09:.24);ctx.lineWidth=highlighted?2.4:1.5;ctx.stroke();
+      // 墙体截断处加一道低亮边，让玩家能分辨“视野到墙为止”，而不是扇形消失。
+      ctx.strokeStyle=hexA(color,highlighted?.7:dim?.14:.38);ctx.lineWidth=1;
+      for(let i=1;i<rays.length;i++){
+        const a=rays[i-1],b=rays[i];
+        if(a.distance<range-1||b.distance<range-1){
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    drawVisionCones(ctx,state,sx,sy){
+      const W=this.W,H=this.H,z=this.camera.zoom||1,focus=this.focusY||H*.42;
+      const failInfo=state.status==='failed'?state.failInfo:null;
+      const paint=target=>{
+        for(const g of state.guards){
+          // 首层教学期间尚未激活的守卫不绘制视野。
+          if(g.activateAt!=null&&g.mode==='offline'&&!state.powerOff)continue;
+          if(!this.visible(g.x,g.y,360))continue;
+          if(g.mode==='offline'||g.stun>0)continue;
+          const gp=this.guardRender.get(g.id)||{x:g.x,y:g.y};
+          const highlighted=!!failInfo&&failInfo.guardId===g.id;
+          const dim=!!failInfo&&!highlighted;
+          const color=g.mode==='chase'?'#ff4654':'#ff8068';
+          this.drawGuardCone(target,state,g,gp.x,gp.y,color,highlighted,dim);
+        }
+      };
+      if(!globalThis.document||!globalThis.document.createElement){paint(ctx);return;}
+      let layer=this.coneLayer;
+      if(!layer){layer=this.coneLayer=globalThis.document.createElement('canvas');this.coneLayerCtx=layer.getContext('2d');}
+      if(layer.width!==W||layer.height!==H){layer.width=W;layer.height=H;}
+      const lctx=this.coneLayerCtx;
+      lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,W,H);
+      lctx.save();lctx.translate(W/2+sx,focus+sy);lctx.scale(z,z);lctx.translate(-this.camera.x,-this.camera.y);
+      paint(lctx);
+      lctx.restore();
+      // 渐隐边界对齐可视游玩区：上=HUD 下沿、下=操作区上沿、左右=画布边。
+      const fade=Math.max(1,(C.camera&&C.camera.coneEdgeFade)||28);
+      const failed=state.status==='failed';
+      // 取整避免边界行因抗锯齿残留半透明像素。
+      const top=Math.max(0,Math.min(H,failed?0:Math.ceil(this.hudBottom||0)));
+      const bottom=Math.max(top+1,Math.min(H,failed?H:Math.floor(this.playBottom||H)));
+      lctx.save();lctx.globalCompositeOperation='destination-out';
+      const ramp=(x0,y0,x1,y1)=>{const gr=lctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');lctx.fillStyle=gr;};
+      if(top>0)lctx.fillRect(0,0,W,top);
+      if(bottom<H)lctx.fillRect(0,bottom,W,H-bottom);
+      const span=bottom-top;
+      ramp(0,top,0,top+fade);lctx.fillRect(0,top,W,Math.min(fade,span));
+      ramp(0,bottom,0,bottom-fade);lctx.fillRect(0,Math.max(top,bottom-fade),W,Math.min(fade,span));
+      ramp(0,0,fade,0);lctx.fillRect(0,top,fade,span);
+      ramp(W,0,W-fade,0);lctx.fillRect(W-fade,top,fade,span);
+      lctx.restore();
+      ctx.save();ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.drawImage(layer,0,0,W,H);ctx.restore();
+    }
     drawGuards(ctx,state){
       const cover=state.cover||{};
       const failInfo=state.status==='failed'?state.failInfo:null;
@@ -571,23 +693,6 @@
         const gp=this.guardRender.get(g.id)||{x:g.x,y:g.y},gx=gp.x,gy=gp.y;
         const off=g.mode==='offline',stunned=g.stun>0;
         const color=off?'#42545c':stunned?'#62d9ff':g.mode==='chase'?'#ff4654':'#ff8068';
-        if(!off&&!stunned){
-          const rays=R.visionRays(state,{...g,x:gx,y:gy},C.guard.visionRays);
-          const range=C.guard.vision*(g.mode==='chase'?(C.guard.chaseVision||1):1);
-          const grad=ctx.createRadialGradient(gx,gy,20,gx,gy,range);grad.addColorStop(0,hexA(color,highlighted?.28:dim?.035:.17));grad.addColorStop(1,hexA(color,highlighted?.05:dim?.008:.025));
-          ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(gx,gy);
-          for(let i=0;i<rays.length;i++){const ray=rays[i];if(i===0)ctx.lineTo(ray.x,ray.y);else ctx.lineTo(ray.x,ray.y);}
-          ctx.closePath();ctx.fill();
-          ctx.strokeStyle=hexA(color,highlighted?.62:dim?.09:.24);ctx.lineWidth=highlighted?2.4:1.5;ctx.stroke();
-          // 墙体截断处加一道低亮边，让玩家能分辨“视野到墙为止”，而不是扇形消失。
-          ctx.strokeStyle=hexA(color,highlighted?.7:dim?.14:.38);ctx.lineWidth=1;
-          for(let i=1;i<rays.length;i++){
-            const a=rays[i-1],b=rays[i];
-            if(a.distance<range-1||b.distance<range-1){
-              ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-            }
-          }
-        }
         if(g.haste>0&&!dim){ctx.save();ctx.strokeStyle='#ff7868';ctx.lineWidth=3;ctx.shadowColor='#ff4d5d';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(gx,gy,27+Math.sin(this.time*10)*2,0,TAU);ctx.stroke();ctx.restore();}
         if(!dim&&g.contestTarget){ctx.save();ctx.fillStyle='#ffd36a';ctx.font='1000 12px "Microsoft YaHei"';ctx.textAlign='center';ctx.fillText('争夺芯片',gx,gy-52);ctx.restore();}
         ctx.save();ctx.translate(gx,gy);ctx.rotate(g.angle+Math.PI/2);
