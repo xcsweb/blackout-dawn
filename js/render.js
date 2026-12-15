@@ -212,11 +212,18 @@
       const canvas=globalThis.document.createElement('canvas');canvas.width=C.world.w;canvas.height=state.continuous?3300:C.world.h;
       const ctx=canvas.getContext('2d');
       const bg=ctx.createLinearGradient(0,0,0,C.world.h);bg.addColorStop(0,'#07131c');bg.addColorStop(.5,'#0a1821');bg.addColorStop(1,'#071118');ctx.fillStyle=bg;ctx.fillRect(0,0,C.world.w,C.world.h);
-      // 设施地板分区
-      for(const zone of level.zones){ctx.fillStyle=zone.id===3?'#111820':'#0d1c25';ctx.fillRect(64,zone.top,1072,zone.bottom-zone.top);}
+      const deck=C.deck||{},grid=C.world.grid||48;
+      // 三段地面统一为纵向渐变，消除旧分区之间的暗缝。
+      const floorGrad=ctx.createLinearGradient(0,deck.top||64,0,deck.bottom||3036);
+      for(const [at,color] of (deck.gradient||[[0,'#0d1c25']]))floorGrad.addColorStop(at,color);
+      ctx.fillStyle=floorGrad;ctx.fillRect(deck.left||64,deck.top||64,(deck.right||1136)-(deck.left||64),(deck.bottom||3036)-(deck.top||64));
+      // 跨段网格相位随楼层补偿，进入下一段时横向网格不与上一段错位。
+      const floor=state.floor||1,spacing=(C.continuous&&C.continuous.segmentSpacing)||3090;
+      this.gridOriginY=(deck.gridOrigin||64)-(((floor-1)*spacing)%grid);
       ctx.strokeStyle='rgba(103,205,211,.055)';ctx.lineWidth=1;
-      for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}
-      for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}
+      for(let x=80;x<1140;x+=grid){ctx.beginPath();ctx.moveTo(x,deck.top||64);ctx.lineTo(x,deck.bottom||3036);ctx.stroke();}
+      const gridStart=this.gridOriginY+grid*Math.ceil(((deck.top||64)-this.gridOriginY)/grid);
+      for(let y=gridStart;y<(deck.bottom||3036);y+=grid){ctx.beginPath();ctx.moveTo(deck.left||64,y);ctx.lineTo(deck.right||1136,y);ctx.stroke();}
       // 主通道强化线
       ctx.strokeStyle='rgba(106,222,222,.11)';ctx.lineWidth=3;ctx.setLineDash([16,20]);
       ctx.beginPath();ctx.moveTo(600,260);ctx.lineTo(600,1270);ctx.moveTo(600,1460);ctx.lineTo(600,2280);ctx.moveTo(600,2380);ctx.lineTo(600,2820);ctx.stroke();ctx.setLineDash([]);
@@ -225,7 +232,55 @@
       // 区域编号和地面标识
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 92px Arial';ctx.fillStyle='rgba(130,225,225,.035)';
       ctx.fillText('01',600,420);ctx.fillText('02',600,1530);ctx.fillText('03',600,2420);
+      this.drawDeckTerrain(ctx,state);
       this.terrain=canvas;
+    }
+    drawDeckTerrain(ctx,state){
+      const deck=C.deck||{};
+      // 门槛板
+      const th=deck.threshold;
+      if(th){
+        ctx.fillStyle=th.fill;ctx.fillRect(th.x,th.y,th.w,th.h);
+        ctx.strokeStyle=th.stroke;ctx.lineWidth=2;ctx.strokeRect(th.x+1,th.y+1,th.w-2,th.h-2);
+      }
+      // 线缆槽，在门槛处断开
+      const cable=deck.cable;
+      if(cable){
+        for(const span of [cable.left,cable.right]){
+          if(!span)continue;
+          ctx.fillStyle=cable.fill;ctx.fillRect(span[0],cable.y,span[1]-span[0],cable.h);
+          ctx.strokeStyle=cable.edge;ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(span[0],cable.y+.5);ctx.lineTo(span[1],cable.y+.5);ctx.moveTo(span[0],cable.y+cable.h-.5);ctx.lineTo(span[1],cable.y+cable.h-.5);ctx.stroke();
+        }
+      }
+      // 井道进深：静态烘焙到下一段，断电后由动态青色箭头覆盖延伸。
+      const shaft=deck.shaft;
+      if(shaft){
+        const bottom=state.continuous?(shaft.continuousBottom||3280):(deck.bottom||3036);
+        ctx.save();ctx.beginPath();ctx.rect(shaft.x,shaft.y,shaft.w,bottom-shaft.y);ctx.clip();
+        ctx.fillStyle=shaft.fill;ctx.fillRect(shaft.x,shaft.y,shaft.w,bottom-shaft.y);
+        ctx.strokeStyle=shaft.gridColor;ctx.lineWidth=1;
+        for(let x=shaft.x;x<=shaft.x+shaft.w;x+=shaft.grid){ctx.beginPath();ctx.moveTo(x,shaft.y);ctx.lineTo(x,bottom);ctx.stroke();}
+        for(let y=shaft.y;y<bottom;y+=shaft.grid){ctx.beginPath();ctx.moveTo(shaft.x,y);ctx.lineTo(shaft.x+shaft.w,y);ctx.stroke();}
+        ctx.restore();
+        ctx.strokeStyle=shaft.edge;ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(shaft.x+1,shaft.y);ctx.lineTo(shaft.x+1,bottom);ctx.moveTo(shaft.x+shaft.w-1,shaft.y);ctx.lineTo(shaft.x+shaft.w-1,bottom);ctx.stroke();
+      }
+      // 检修灯池
+      const lamps=deck.lamps;
+      if(lamps&&lamps.points){
+        for(const [lx,ly] of lamps.points){
+          const g=ctx.createRadialGradient(lx,ly,4,lx,ly,lamps.r||150);
+          g.addColorStop(0,`rgba(${lamps.color||'80,210,255'},${lamps.alpha||.055})`);g.addColorStop(1,`rgba(${lamps.color||'80,210,255'},0)`);
+          ctx.fillStyle=g;circle(ctx,lx,ly,lamps.r||150);ctx.fill();
+        }
+      }
+      // 南向箭头（断电后由动态箭头覆盖）
+      const arrows=deck.arrows;
+      if(arrows){
+        const ys=arrows.ys||[],alphas=arrows.alphas||[],half=arrows.half||40,depth=arrows.depth||14;
+        ys.forEach((y,i)=>{ctx.fillStyle=`rgba(126,228,255,${alphas[i]??.2})`;ctx.beginPath();ctx.moveTo((arrows.x||600)-half,y);ctx.lineTo((arrows.x||600)+half,y);ctx.lineTo(arrows.x||600,y+depth);ctx.closePath();ctx.fill();});
+      }
     }
     draw(state,dt,alpha){
       const delta=Number.isFinite(dt)?dt:0;
@@ -258,8 +313,8 @@
       this.drawOuterFloor(ctx);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
-      this.drawPods(ctx,state);
       this.drawDoors(ctx,state);
+      this.drawCryoPanel(ctx,state);
       this.drawSceneLabels(ctx,state);
       this.drawTerminals(ctx,state);
       this.drawHides(ctx,state);
@@ -291,10 +346,11 @@
       ctx.save();
       ctx.fillStyle='#0b1a23';ctx.fillRect(left,top,right-left,bottom-top);
       ctx.strokeStyle='rgba(103,205,211,.08)';ctx.lineWidth=1;ctx.beginPath();
-      const startX=80+48*Math.floor((left-80)/48);
-      for(let x=startX;x<right;x+=48){ctx.moveTo(x,top);ctx.lineTo(x,bottom);}
-      const startY=64+48*Math.floor((top-64)/48);
-      for(let y=startY;y<bottom;y+=48){ctx.moveTo(left,y);ctx.lineTo(right,y);}
+      const grid=C.world.grid||48,origin=Number.isFinite(this.gridOriginY)?this.gridOriginY:64;
+      const startX=80+grid*Math.floor((left-80)/grid);
+      for(let x=startX;x<right;x+=grid){ctx.moveTo(x,top);ctx.lineTo(x,bottom);}
+      const startY=origin+grid*Math.floor((top-origin)/grid);
+      for(let y=startY;y<bottom;y+=grid){ctx.moveTo(left,y);ctx.lineTo(right,y);}
       ctx.stroke();ctx.restore();
     }
     drawSceneLabels(ctx,state){
@@ -304,26 +360,33 @@
       const zoom=this.camera.zoom||1,size=Math.max(18,minPx/zoom);
       const player=this.playerRender||state.player,ps=this.worldToScreen(player.x,player.y);
       const nodes=[...(state.level||L).terminals,...((state.level&&state.level.stabilizers)||[])];
-      const labels=[['CHECKPOINT // ACCESS',600,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2980]];
+      const labels=[['CHECKPOINT // ACCESS',600,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2560]];
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(176,226,233,.8)';
       for(const [text,x,y] of labels){
-        const s=this.worldToScreen(x,y);
-        // 落进 HUD 或底部操作区的地标文字直接不画。
+        const s=this.worldToScreen(x,y),halfW=ctx.measureText(text).width*zoom/2;
+        // 落进 HUD、底部操作区或左右出屏的地标文字直接不画。
         if(s.y<this.hudBottom+6||s.y>this.playBottom-6)continue;
+        if(s.x-halfW<4||s.x+halfW>this.W-4)continue;
         // 避让玩家与终端标签所在位置。
         if(Math.hypot(s.x-ps.x,s.y-ps.y)<70)continue;
         let blocked=false;
         for(const node of nodes){
           const ns=this.worldToScreen(node.x,node.y);
-          if(Math.hypot(ns.x-s.x,ns.y-s.y)<80){blocked=true;break;}
+          if(Math.hypot(ns.x-s.x,ns.y-s.y)<60){blocked=true;break;}
         }
         if(blocked)continue;
         ctx.fillText(text,x,y);
       }
       ctx.restore();
     }
-    drawFallbackFloor(ctx){ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}}
+    drawFallbackFloor(ctx){
+      const grid=C.world.grid||48,origin=Number.isFinite(this.gridOriginY)?this.gridOriginY:64;
+      ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';
+      for(let x=80;x<1140;x+=grid){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}
+      const start=origin+grid*Math.ceil((64-origin)/grid);
+      for(let y=start;y<3036;y+=grid){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}
+    }
     drawWarningLighting(ctx,power){
       this.lightingMode='warning';
       const x=power.x,y=power.y,pulse=.105+Math.sin(this.time*2.4)*.025;
@@ -384,19 +447,26 @@
         ctx.restore();
       }
     }
-    drawPods(ctx,state){
-      for(const pod of state.pods){if(!this.visible(pod.x,pod.y,100))continue;
-        const cinematic=this.getPodCinematic(pod.row);
-        const open=state.powerOff&&cinematic.open;
-        const waking=open&&cinematic.waking;
-        ctx.save();ctx.translate(pod.x,pod.y);
-        if(open){ctx.shadowColor='#65ffce';ctx.shadowBlur=16;}
-        ctx.fillStyle=open?'#173c39':'#182731';ctx.strokeStyle=open?'#76ffcf':'#3c5964';ctx.lineWidth=2;
-        rr(ctx,-48,-17,96,34,15);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-        if(waking){ctx.fillStyle='#b9ffe6';circle(ctx,-13,-2,6);ctx.fill();ctx.beginPath();ctx.arc(-13,10,10,Math.PI,0);ctx.fill();}
-        ctx.fillStyle=open?'#9dffdb':'#ff6872';circle(ctx,34,0,4);ctx.fill();
-        if(open){ctx.strokeStyle='#a8ffe3';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(25,0);ctx.stroke();}
-        ctx.restore();
+    drawCryoPanel(ctx,state){
+      const deck=C.deck||{},cfg=deck.cryo||{},th=deck.threshold;
+      const gridW=cfg.cols*(cfg.cell+(cfg.gap||0))-(cfg.gap||0),gridH=cfg.rows*(cfg.cell+(cfg.gap||0))-(cfg.gap||0);
+      const x0=cfg.x-gridW/2,y0=cfg.y-gridH/2;
+      const since=state.powerOff?((Number.isFinite(state.powerOffAt)?Math.max(0,state.time-state.powerOffAt):999)):-1;
+      if(state.powerOff&&th){
+        ctx.save();ctx.strokeStyle=th.openStroke;ctx.lineWidth=2;rr(ctx,th.x+1,th.y+1,th.w-2,th.h-2,4);ctx.stroke();ctx.restore();
+      }
+      for(let row=0;row<cfg.rows;row++){
+        const open=since>=(cfg.start||.35)+row*(cfg.rowGap||.42);
+        for(let col=0;col<cfg.cols;col++){
+          const x=x0+col*(cfg.cell+(cfg.gap||0)),y=y0+row*(cfg.cell+(cfg.gap||0));
+          ctx.fillStyle=open?'#17483e':'rgba(255,101,112,.14)';
+          ctx.strokeStyle=open?'#76ffcf':'rgba(255,101,112,.5)';ctx.lineWidth=1;
+          rr(ctx,x,y,cfg.cell,cfg.cell,2);ctx.fill();ctx.stroke();
+          if(!open){
+            ctx.fillStyle=`rgba(255,104,114,${.45+Math.sin(this.time*4+row+col)*.15})`;
+            circle(ctx,x+cfg.cell/2,y+cfg.cell/2,1.4);ctx.fill();
+          }
+        }
       }
     }
     drawDoors(ctx,state){
@@ -406,8 +476,11 @@
       for(const w of walls){
         if(doorIds.includes(w.id))continue;
         if(w.kind==='gate'){
-          ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
-          ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
+          if(w.id==='south-rail')this.drawSplitGate(ctx,w);
+          else{
+            ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
+            ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
+          }
         }else if(w.kind==='wall'){
           ctx.fillStyle='#101e27';ctx.fillRect(w.x,w.y,w.w,w.h);ctx.strokeStyle='#314954';ctx.lineWidth=2;ctx.strokeRect(w.x,w.y,w.w,w.h);
         }else{
@@ -423,15 +496,31 @@
         this.drawMainDoor(ctx,d,id,open);
       }
     }
+    drawSplitGate(ctx,w){
+      const gate=(C.deck&&C.deck.gate)||{};
+      const paint=(x,width)=>{
+        if(width<=0)return;
+        ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,x,w.y,width,w.h,8);ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let sx=x+30;sx<x+width;sx+=42){ctx.beginPath();ctx.moveTo(sx,w.y+8);ctx.lineTo(sx,w.y+w.h-8);ctx.stroke();}
+      };
+      paint(gate.leftStart??20,(gate.leftEnd??494)-(gate.leftStart??20));
+      paint(gate.rightStart??706,(gate.rightEnd??1180)-(gate.rightStart??706));
+      // 端柱落在缺口两侧，碰撞仍由原 south-rail 负责，不改变可通行范围。
+      ctx.fillStyle=gate.postFill||'#253c47';ctx.strokeStyle='#3f5f6a';ctx.lineWidth=2;
+      const postW=gate.postW||10,postH=gate.postH||32;
+      for(const px of [(gate.leftEnd??494)-8,(gate.rightStart??706)-2]){
+        rr(ctx,px,w.y-2,postW,postH,3);ctx.fill();ctx.stroke();
+      }
+    }
     drawConnectors(ctx,state){
       const open=state.powerOff,cx=600;
       this.connectorStates={southOpen:open,northReturn:state.floor>1};
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
       // 南侧连接井：断电后原 rail 不再绘制，这里强调真实可通行的 200px 缺口。
       if(open){
-        ctx.fillStyle='rgba(98,255,207,.07)';ctx.fillRect(500,2860,200,420);
+        ctx.fillStyle='rgba(98,255,207,.07)';ctx.fillRect(500,2932,200,420);
         ctx.strokeStyle='rgba(114,246,210,.5)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
-        ctx.beginPath();ctx.moveTo(500,2888);ctx.lineTo(500,3270);ctx.moveTo(700,2888);ctx.lineTo(700,3270);ctx.stroke();ctx.setLineDash([]);
+        ctx.beginPath();ctx.moveTo(500,2932);ctx.lineTo(500,3270);ctx.moveTo(700,2932);ctx.lineTo(700,3270);ctx.stroke();ctx.setLineDash([]);
         for(const y of [2940,3020,3100,3180]){
           ctx.fillStyle=`rgba(114,246,210,${.45+Math.sin(this.time*3+y)*.15})`;
           ctx.beginPath();ctx.moveTo(cx-12,y);ctx.lineTo(cx+12,y);ctx.lineTo(cx,y+16);ctx.closePath();ctx.fill();
