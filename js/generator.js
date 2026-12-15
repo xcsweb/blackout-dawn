@@ -1,42 +1,22 @@
 (function(root,factory){
-  if(typeof module==='object'&&module.exports) module.exports=factory(require('./config.js'),require('./level.js'),require('./rules.js'));
-  else root.BlackoutGenerator=factory(root.BlackoutConfig,root.BlackoutLevel,root.BlackoutRules);
-})(typeof globalThis!=='undefined'?globalThis:this,function(C,L,R){
+  if(typeof module==='object'&&module.exports) module.exports=factory(require('./config.js'),require('./level.js'));
+  else root.BlackoutGenerator=factory(root.BlackoutConfig,root.BlackoutLevel);
+})(typeof globalThis!=='undefined'?globalThis:this,function(C,L){
   'use strict';
 
-  // 候选点都位于三区域的可行走槽位；最终仍由 A* 与碰撞采样兜底。
-  const ACCESS_SLOTS=[
-    [600,1270],[450,1270],[760,1270],[960,1260],[240,1260]
-  ];
-  const TERMINAL_A_SLOTS=[
-    [260,1810],[150,1810],[330,1940],[250,2190],[145,1980]
-  ];
-  const TERMINAL_B_SLOTS=[
-    [940,2020],[1040,1790],[940,1760],[1040,2200],[1040,1980]
-  ];
-  const POWER_SLOTS=[[600,2700],[535,2745],[665,2745]];
-  const STABILIZER_SLOTS=[[600,2075],[470,1900],[735,2110],[475,2160],[735,1790],[340,1940],[870,1940]];
-  const SEQUENCE_ORDERS=[['a','c','b'],['a','b','c'],['b','c','a'],['b','a','c'],['c','a','b'],['c','b','a']];
-  const CHIP_SLOTS=[[330,1730],[880,1730],[470,1980],[740,2200],[900,2310],[310,2310],[520,2140],[690,2140],[430,2260],[770,1810]];
+  const CHUNK=C.stream.chunkHeight;
+  const SECTOR=C.stream.sectorHeight;
+  const CHUNKS_PER_SECTOR=Math.round(SECTOR/CHUNK);
+  const WORLD_W=C.world.w;
+  const PLAY_LEFT=64,PLAY_RIGHT=1136;
 
-  // 额外掩体墙与其南侧躲藏区；和固定墙重叠时直接跳过。
-  const COVER_SLOTS=[
-    {x:150,y:760,w:150,h:40},{x:900,y:760,w:150,h:40},
-    {x:420,y:1030,w:150,h:40},{x:660,y:1030,w:150,h:40},
-    {x:120,y:1530,w:150,h:40},{x:930,y:1510,w:140,h:40},
-    {x:120,y:1900,w:140,h:40},{x:960,y:1900,w:140,h:40},
-    {x:300,y:2220,w:130,h:36},{x:780,y:2220,w:130,h:36},
-    {x:300,y:2540,w:130,h:40},{x:770,y:2540,w:130,h:40}
+  // 12 个平面组合循环：任意连续 12 段恰好覆盖 12 个不同的入口/中段/电源模块组合。
+  const PLAN_CYCLE=[
+    [0,0,0],[1,2,1],[2,1,2],[3,3,0],
+    [0,2,2],[1,0,1],[2,3,0],[3,1,2],
+    [2,2,1],[0,1,0],[3,2,2],[1,3,1]
   ];
-  const EXTRA_ROUTES=[
-    [[180,600],[360,600],[360,840],[180,840]],
-    [[840,600],[1020,600],[1020,840],[840,840]],
-    [[180,1450],[360,1450],[360,1580],[180,1580]],
-    [[840,1450],[1020,1450],[1020,1580],[840,1580]],
-    [[150,2380],[360,2380],[360,2520],[150,2520]],
-    [[840,2380],[1050,2380],[1050,2520],[840,2520]],
-    [[480,2390],[720,2390],[720,2550],[480,2550]]
-  ];
+  const LANDMARKS=['双数据库','稳压阵列','数据井','冷却回路','伺服层','黑匣室','隔离舱','维护梯','信标井','残响舱'];
 
   function hashString(text){
     let h=2166136261>>>0;
@@ -52,7 +32,6 @@
       return ((t^t>>>14)>>>0)/4294967296;
     };
   }
-  function pick(rng,list){return list[Math.floor(rng()*list.length)%list.length];}
   function shuffle(rng,list){
     const result=[...list];
     for(let i=result.length-1;i>0;i--){
@@ -61,357 +40,531 @@
     }
     return result;
   }
+  function pick(rng,list){return list[Math.floor(rng()*list.length)%list.length];}
   function overlaps(a,b,pad){
     pad=pad||0;
     return a.x-pad<b.x+b.w&&a.x+a.w+pad>b.x&&a.y-pad<b.y+b.h&&a.y+a.h+pad>b.y;
   }
-  function signature(level){
-    return JSON.stringify({
-      t:level.terminals.map(t=>[t.id,t.x,t.y]),
-      w:level.walls.filter(w=>String(w.id).startsWith('gen-')).map(w=>[w.id,w.x,w.y,w.w,w.h]),
-      g:level.guards.map(g=>[g.id,g.route]),
-      h:level.hides.filter(h=>String(h.id).startsWith('gen-hide-')).map(h=>[h.id,h.x,h.y]),
-      c:(level.stabilizers||[]).map(c=>[c.id,c.x,c.y]),
-      chips:(level.chips||[]).map(c=>[c.id,c.x,c.y]),
-      m:level.mechanics||null
-    });
+  function circleHits(x,y,r,rect){
+    const nx=Math.max(rect.x,Math.min(x,rect.x+rect.w));
+    const ny=Math.max(rect.y,Math.min(y,rect.y+rect.h));
+    return (x-nx)*(x-nx)+(y-ny)*(y-ny)<r*r;
+  }
+  function pointSegment(px,py,ax,ay,bx,by){
+    const dx=bx-ax,dy=by-ay,len=dx*dx+dy*dy;
+    let t=len?((px-ax)*dx+(py-ay)*dy)/len:0;
+    t=Math.max(0,Math.min(1,t));
+    return Math.hypot(px-(ax+dx*t),py-(ay+dy*t));
   }
 
-  function applyTargets(level,rng,floor){
-    const access=pick(rng,ACCESS_SLOTS),a=pick(rng,TERMINAL_A_SLOTS),b=pick(rng,TERMINAL_B_SLOTS);
-    // 电源按楼层在中央/左侧/右侧轮换；同层不同种子保持一致，便于玩家学习核心区。
-    const power=POWER_SLOTS[(Math.max(1,floor)-1)%POWER_SLOTS.length];
-    const positions={access,a,b,power};
-    for(const t of level.terminals){
-      const p=positions[t.id];if(p){t.x=p[0];t.y=p[1];}
-    }
-    const byId=Object.fromEntries(level.terminals.map(t=>[t.id,t]));
-    const cps={access:byId.access,a:byId.a,b:byId.b};
-    for(const cp of level.checkpoints){
-      if(cp.id==='access'){cp.x=cps.access.x;cp.y=cps.access.y;}
-      if(cp.id==='terminal-a'){cp.x=cps.a.x;cp.y=cps.a.y;}
-      if(cp.id==='terminal-b'){cp.x=cps.b.x;cp.y=cps.b.y;}
-    }
-    level.lights[1].x=byId.access.x;level.lights[1].y=byId.access.y;
-    level.lights[2].x=byId.a.x;level.lights[2].y=byId.a.y;
-    level.lights[3].x=byId.b.x;level.lights[3].y=byId.b.y;
-    level.lights[4].x=byId.power.x;level.lights[4].y=byId.power.y;
-    level.pathAnchors.access=[byId.access.x,byId.access.y];
-    level.pathAnchors.terminalA=[byId.a.x,byId.a.y];
-    level.pathAnchors.terminalB=[byId.b.x,byId.b.y];
-    level.pathAnchors.power=[byId.power.x,byId.power.y];
-  }
-
-  function applyCovers(level,rng){
-    const slots=shuffle(rng,COVER_SLOTS.map((s,i)=>({...s,i})));
-    let added=0;
-    for(const s of slots){
-      if(added>=3+Math.floor(rng()*3))break;
-      const wall={x:s.x,y:s.y,w:s.w,h:s.h};
-      const hideRect={x:s.x,y:s.y+s.h+4,w:s.w,h:52};
-      if(level.walls.some(w=>overlaps(wall,w,26)||overlaps(hideRect,w,10)))continue;
-      if(level.hides.some(h=>overlaps(hideRect,{x:h.x,y:h.y,w:h.w,h:h.h},8)))continue;
-      if(level.checkpoints.some(c=>Math.hypot(c.x-(s.x+s.w/2),c.y-(s.y+s.h/2))<120))continue;
-      if(level.terminals.some(t=>Math.hypot(t.x-(s.x+s.w/2),t.y-(s.y+s.h/2))<125))continue;
-      if((level.stabilizers||[]).some(t=>Math.hypot(t.x-(s.x+s.w/2),t.y-(s.y+s.h/2))<125))continue;
-      const id=`gen-cover-${s.i}`;
-      level.walls.push({id,x:s.x,y:s.y,w:s.w,h:s.h,kind:'cover'});
-      const hide={id:`gen-hide-${s.i}`,x:s.x,y:s.y+s.h+4,w:s.w,h:52};
-      level.hides.push(hide);added++;
-    }
-    return added;
-  }
-
-  function applySequence(level,rng,floor){
-    if(floor<2){level.stabilizers=[];level.mechanics=null;return;}
-    const candidates=shuffle(rng,STABILIZER_SLOTS.map((p,i)=>({x:p[0],y:p[1],i})));
-    const terminals=level.terminals.filter(t=>t.kind==='terminal');
-    let chosen=null;
-    for(const p of candidates){
-      if(!R.walkableAt(R.start({level}),p.x,p.y,C.player.radius))continue;
-      if(terminals.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<150))continue;
-      chosen=p;break;
-    }
-    if(!chosen)chosen={x:600,y:2075};
-    const stabilizer={...L.createStabilizer(),x:chosen.x,y:chosen.y};
-    level.stabilizers=[stabilizer];
-    const order=floor===2?['a','c','b']:SEQUENCE_ORDERS[Math.floor(rng()*SEQUENCE_ORDERS.length)];
-    level.mechanics={type:'sequence',order:[...order],noiseRadius:C.stabilizer.noiseRadius,pulseInterval:C.stabilizer.pulseInterval};
-    level.checkpoints=level.checkpoints.filter(c=>c.id!=='stabilizer-c');
-    const cp={id:'stabilizer-c',x:stabilizer.x,y:stabilizer.y+48,stage:2};
-    if(!R.walkableAt(R.start({level}),cp.x,cp.y,C.player.radius)){cp.x=stabilizer.x;cp.y=stabilizer.y;}
-    level.checkpoints.push(cp);
-    level.pathAnchors.stabilizerC=[stabilizer.x,stabilizer.y];
-    if(level.lights[5])level.lights[5].x=stabilizer.x,level.lights[5].y=stabilizer.y;
-    else level.lights.push({x:stabilizer.x,y:stabilizer.y,r:190,color:'255,211,106'});
-  }
-
-  function applyChips(level,rng){
-    const candidates=shuffle(rng,CHIP_SLOTS.map((p,i)=>({x:p[0],y:p[1],i})));
-    const targets=[...level.terminals,...(level.stabilizers||[])];
-    const probe=R.start({level});probe.access=true;
-    function legal(p){
-      if(!R.walkableAt(probe,p.x,p.y,C.player.radius))return false;
-      if(level.hides.some(h=>p.x>h.x-22&&p.x<h.x+h.w+22&&p.y>h.y-22&&p.y<h.y+h.h+22))return false;
-      if(level.checkpoints.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<70))return false;
-      return !!R.findPath(probe,p.x,p.y);
-    }
-    function place(p,strict){
-      if(chosen.length>=2||!legal(p))return false;
-      if(strict&&targets.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<150))return false;
-      const spacing=strict?260:110;
-      if(chosen.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<spacing))return false;
-      chosen.push({id:`chip-${chosen.length+1}`,kind:'chip',type:chosen.length===0?'score':(rng()<.5?'emp':'haste'),x:p.x,y:p.y,r:15});
-      return true;
-    }
-    const chosen=[];
-    for(const p of candidates)if(!place(p,true)&&chosen.length>=2)break;
-    // 严格风险间距不足时只放宽目标/芯片间距，不放弃可达、碰撞和掩体约束。
-    for(const p of candidates)place(p,false);
-    if(chosen.length<2){
-      for(let y=1480;y<=2320&&chosen.length<2;y+=80){
-        for(let x=140;x<=1060&&chosen.length<2;x+=80)place({x,y},false);
+  // 只保留分区内的几何：墙必须完整落在某个块里，避免窗口查询漏掉跨块碰撞体。
+  function splitIntoChunks(walls,sector,y0){
+    const chunks=Array.from({length:CHUNKS_PER_SECTOR},()=>[]);
+    for(const wall of walls){
+      const top=Math.max(y0,wall.y),bottom=Math.min(y0+SECTOR,wall.y+wall.h);
+      if(bottom<=top)continue;
+      for(let local=0;local<CHUNKS_PER_SECTOR;local++){
+        const cTop=y0+local*CHUNK,cBottom=cTop+CHUNK;
+        const a=Math.max(top,cTop),b=Math.min(bottom,cBottom);
+        if(b<=a)continue;
+        chunks[local].push({...wall,id:`${wall.id}@${sector}.${local}`,y:a,h:b-a,chunkIndex:sector*CHUNKS_PER_SECTOR+local,sector});
       }
     }
-    if(chosen.length===2&&chosen.every(c=>c.type==='score'))chosen[1].type=rng()<.5?'emp':'haste';
-    level.chips=chosen;
+    return chunks;
   }
 
-  function applyGuards(level,floor,rng){
-    const speedScale=1+Math.min(C.arcade.maxSpeedBonus,Math.max(0,floor-1)*.035);
-    level.guards.forEach((g,i)=>{g.id=`g${i+1}`;g.speed=(g.speed||96)*speedScale;});
-    const targetCount=Math.min(C.arcade.maxGuards,5+Math.floor((Math.max(1,floor)-1)/2));
-    let extra=0;
-    for(let i=0;i<EXTRA_ROUTES.length&&level.guards.length<targetCount;i++){
-      if(rng()<.35&&floor<4)continue;
-      const route=EXTRA_ROUTES[(i+Math.floor(rng()*EXTRA_ROUTES.length))%EXTRA_ROUTES.length];
-      if(level.guards.some(g=>JSON.stringify(g.route)===JSON.stringify(route)))continue;
-      const candidate={id:`g${level.guards.length+1}`,x:route[0][0],y:route[0][1],angle:0,
-        route:route.map(p=>[p[0],p[1]]),speed:92*speedScale};
-      // 额外路线必须在当前掩体组合下仍然合法。
-      const probe={...candidate};
-      const temp=[...level.guards,candidate];
-      const before=level.guards;level.guards=temp;
-      const routeErrors=validate(level).filter(e=>e.startsWith(`${candidate.id} `));
-      level.guards=before;
-      if(routeErrors.length)continue;
-      level.guards.push(probe);
-      extra++;
-    }
-    return extra;
-  }
-
-  function validationState(level,access,terminals,stabilizers){
-    const s=R.start({level});
-    s.access=!!access;s.terminals=terminals||{a:false,b:false};s.stabilizers={c:!!(stabilizers&&stabilizers.c)};
-    return s;
-  }
-  function pathExists(state,from,to){
-    state.player.x=from[0];state.player.y=from[1];
-    const path=R.findPath(state,to[0],to[1]);
-    return !!(path&&path.length>1);
-  }
-  function validate(level){
-    const errors=[];
-    const allNodes={a:true,b:true};
-    const open=validationState(level,true,allNodes,{c:true});
-    for(const t of [...level.terminals,...(level.stabilizers||[])]){
-      if(!R.walkableAt(open,t.x,t.y,C.player.radius))errors.push(`terminal ${t.id} blocked`);
-    }
-    for(const cp of level.checkpoints){
-      if(!R.walkableAt(open,cp.x,cp.y,C.player.radius))errors.push(`checkpoint ${cp.id} blocked`);
-    }
-    for(const h of level.hides){
-      if(!R.walkableAt(open,h.x+h.w/2,h.y+h.h/2,C.player.radius))errors.push(`hide ${h.id} blocked`);
-    }
-    if(!Array.isArray(level.chips)||level.chips.length!==2)errors.push('exactly two data chips required');
-    for(const chip of level.chips||[]){
-      if(!R.walkableAt(open,chip.x,chip.y,C.player.radius))errors.push(`chip ${chip.id} blocked`);
-      if(level.hides.some(h=>chip.x>h.x-22&&chip.x<h.x+h.w+22&&chip.y>h.y-22&&chip.y<h.y+h.h+22))errors.push(`chip ${chip.id} overlaps hide`);
-      if(level.checkpoints.some(c=>Math.hypot(c.x-chip.x,c.y-chip.y)<70))errors.push(`chip ${chip.id} overlaps checkpoint`);
-    }
-    const chipState=validationState(level,true,{a:false,b:false},{c:false});
-    for(const chip of level.chips||[]){
-      if(!pathExists(chipState,level.pathAnchors.access,[chip.x,chip.y]))errors.push(`no access-stage path to chip ${chip.id}`);
-    }
-    const order=level.mechanics&&level.mechanics.type==='sequence'?level.mechanics.order:null;
-    if(order){
-      if(order.length!==3||new Set(order).size!==3||order.some(id=>!['a','b','c'].includes(id)))errors.push('invalid sequence order');
-      if(!level.stabilizers||level.stabilizers.length!==1)errors.push('sequence stabilizer missing');
-    }
-    const seq=[['spawn','access',false,{a:false,b:false},false]];
-    if(order){
-      const done={a:false,b:false};let c=false;
-      for(const id of order){
-        const from=!done.a&&!done.b&&!c?'access':seq[seq.length-1][1];
-        const anchor=id==='a'?'terminalA':id==='b'?'terminalB':'stabilizerC';
-        seq.push([from,anchor,true,{...done},c]);
-        if(id==='c')c=true;else done[id]=true;
-      }
-      seq.push([order[order.length-1]==='a'?'terminalA':order[order.length-1]==='b'?'terminalB':'stabilizerC','power',true,{a:true,b:true},true]);
-    }else{
-      seq.push(['access','terminalA',true,{a:false,b:false},false]);
-      seq.push(['terminalA','terminalB',true,{a:false,b:false},false]);
-      seq.push(['terminalB','power',true,{a:true,b:true},false]);
-    }
-    for(const [from,to,access,terms,c] of seq){
-      const s=validationState(level,access,terms,{c});
-      if(s.sequence){s.terminals={...terms};s.stabilizers={c};R.syncSequenceIndex(s);}
-      if(!pathExists(s,level.pathAnchors[from],level.pathAnchors[to]))errors.push(`no path ${from}->${to}`);
-    }
-    for(const g of level.guards){
-      if(!R.walkableAt(open,g.x,g.y,C.guard.radius)){errors.push(`${g.id} spawn blocked`);continue;}
-      for(let i=0;i<g.route.length;i++){
-        const a=g.route[i],b=g.route[(i+1)%g.route.length];
-        const ax=Array.isArray(a)?a[0]:a.x,ay=Array.isArray(a)?a[1]:a.y;
-        const bx=Array.isArray(b)?b[0]:b.x,by=Array.isArray(b)?b[1]:b.y;
-        const steps=Math.ceil(Math.hypot(bx-ax,by-ay)/6);
-        for(let k=0;k<=steps;k++){
-          const x=ax+(bx-ax)*k/steps,y=ay+(by-ay)*k/steps;
-          if(!R.walkableAt(open,x,y,C.guard.radius)){errors.push(`${g.id} route segment ${i} blocked`);break;}
-        }
-      }
-    }
-    return errors;
-  }
-
-  // 用真实碰撞、加减速、门锁和自动读条跑完整任务链；隔离守卫伤害，只验证地图可通关性。
-  function simulateMission(level){
-    const state=R.start({level});
-    state.guards.forEach(g=>{g.mode='offline';g.stun=9999;});
-    const legs=[];
-    const result={ok:false,errors:[],legs};
-    const objectives=[{id:'access',done:()=>state.access,target:level.terminals.find(t=>t.id==='access')}];
-    for(const chip of level.chips||[])objectives.push({id:chip.id,kind:'chip',done:()=>!!state.chips[chip.id],target:chip});
-    const addNode=id=>{
-      const target=id==='c'?(level.stabilizers||[]).find(t=>t.id==='c'):level.terminals.find(t=>t.id===id);
-      objectives.push({id,done:()=>id==='c'?state.stabilizers.c:state.terminals[id],target});
-    };
-    if(state.sequence)state.sequence.order.forEach(addNode);
-    else {addNode('a');addNode('b');}
-    objectives.push({id:'power',done:()=>state.powerOff,target:level.terminals.find(t=>t.id==='power')});
-    function tick(input){
-      R.step(state,input||{},1/30);
-      return state.status!=='failed';
-    }
-    for(const objective of objectives){
-      const target=objective.target;
-      if(!target){result.errors.push(`missing objective ${objective.id}`);return result;}
-      let path=null,repath=0,lastX=state.player.x,lastY=state.player.y,stuckSeconds=0;
-      let moved=false,braking=false;
-      // 每段最多 40 秒游戏时间；正常完整任务通常只需十几秒。
-      for(let i=0;i<1200;i++){
-        const p=state.player,d=Math.hypot(target.x-p.x,target.y-p.y),speed=Math.hypot(p.vx,p.vy);
-        if(braking||d<=58){
-          braking=true;
-          if(!tick({})){result.errors.push(`mission failed while stopping ${objective.id}`);return result;}
-          if(speed<8){
-            if(d<=72){moved=true;break;}
-            braking=false;path=null;
-          }
-          continue;
-        }
-        if(i%6===0||!path){path=R.findPath(state,target.x,target.y);repath=0;}
-        if(!path||path.length<2){result.errors.push(`mission no path ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}`);return result;}
-        let waypoint=path[path.length-1];
-        for(const node of path){if(Math.hypot(node.x-p.x,node.y-p.y)>28){waypoint=node;break;}}
-        const dx=waypoint.x-p.x,dy=waypoint.y-p.y,length=Math.max(1,Math.hypot(dx,dy));
-        if(!tick({x:dx/length,y:dy/length})){result.errors.push(`mission failed while moving ${objective.id}`);return result;}
-        repath++;
-        if(i%60===0){
-          const traveled=Math.hypot(p.x-lastX,p.y-lastY);
-          if(traveled<3&&i>0)stuckSeconds+=2;else stuckSeconds=0;
-          if(stuckSeconds>=4){result.errors.push(`mission stuck ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}`);return result;}
-          lastX=p.x;lastY=p.y;
-        }
-      }
-      if(!moved){result.errors.push(`mission move timeout ${objective.id}`);return result;}
-      state.player.vx=0;state.player.vy=0;
-      const duration=objective.kind==='chip' ? .3 : (target.duration||2.2);
-      let completed=false;
-      for(let i=0;i<Math.ceil((duration+3)*30);i++){
-        tick({});
-        if(objective.done()){completed=true;break;}
-        if(state.status==='failed')break;
-      }
-      if(!completed){
-        const near=R.nearbyInteraction(state),p=state.player;
-        result.errors.push(`mission interaction ${objective.id} at ${p.x.toFixed(0)},${p.y.toFixed(0)}, near=${near&&near.id}, progress=${state.interaction.progress.toFixed(2)}`);
-        return result;
-      }
-      legs.push({id:objective.id,time:Number(state.time.toFixed(2))});
-    }
-    result.ok=state.powerOff&&state.won&&state.status==='won';
-    if(!result.ok)result.errors.push('mission did not reach won state');
-    return result;
-  }
-
-  function finalize(level,floor,seed,runSeed,meta){
-    level.floor=floor;level.seed=seed;level.runSeed=runSeed;
-    level.id=`floor-${floor}-${hashString(String(seed)).toString(36)}`;
-    level.generation={...meta,signature:signature(level)};
-    level.pathAnchors.spawn=[level.spawn.x,level.spawn.y];
-    return level;
-  }
-
-  // 首层教学只改克隆出的关卡实例：前 N 秒只上场 3 名守卫，并用首个守卫做一次视线演示。
-  function applyTutorial(level){
-    const cfg=C.tutorial;
-    if(!cfg||cfg.enabled===false)return;
-    const demo=level.guards[cfg.demoGuardIndex]||level.guards[0];
-    level.tutorial={duration:cfg.durationSeconds,activeGuards:cfg.activeGuards,hintAt:cfg.hintAt,
-      demoGuardId:demo?demo.id:null,demoBlindSeconds:cfg.demoBlindSeconds};
-    const defer=new Set(Array.isArray(cfg.deferIndexes)?cfg.deferIndexes:[]);
-    if(!defer.size)for(let i=cfg.activeGuards;i<level.guards.length;i++)defer.add(i);
-    level.guards.forEach((g,i)=>{
-      if(defer.has(i))g.activateAt=cfg.durationSeconds;
-      if(g===demo)g.demo=true;
-    });
-  }
-
-  function generateFloor(options){
+  function createWorld(options){
     options=options||{};
-    const floor=Math.max(1,Math.floor(options.floor||1));
-    const runSeed=options.runSeed||'run-local';
-    const seed=options.seed||`${runSeed}:${floor}`;
-    if(floor===1&&!options.force){
-      const first=L.cloneLevel(L.createFixedLevel());
-      applyCovers(first,rngFor(`${seed}:covers`));
-      applyChips(first,rngFor(`${seed}:chips`));
-      applyTutorial(first);
-      return finalize(first,1,seed,runSeed,{attempts:0,fallback:false,fixed:true,errors:[],missionValidated:true});
-    }
-    const errorsByAttempt=[];
-    const maxAttempts=Number.isInteger(options.maxAttempts)?Math.max(0,options.maxAttempts):12;
-    for(let attempt=1;attempt<=maxAttempts;attempt++){
-      const level=L.cloneLevel(L.createFixedLevel());
-      const rng=rngFor(`${seed}:${attempt}`);
-      applyTargets(level,rng,floor);
-      applySequence(level,rng,floor);
-      applyCovers(level,rng);
-      applyChips(level,rng);
-      applyGuards(level,floor,rng);
-      const errors=validate(level);
-      let missionTime=null;
-      if(!errors.length){
-        const mission=simulateMission(level);
-        if(mission.ok){
-          missionTime=mission.legs.length?mission.legs[mission.legs.length-1].time:null;
-          return finalize(level,floor,seed,runSeed,{attempts:attempt,fallback:false,fixed:false,errors:[],missionValidated:true,missionTime});
-        }
-        errors.push(...mission.errors);
+    const seed=String(options.seed||'run-local');
+    const sectorCache=new Map();
+    const planOrder=shuffle(rngFor(`${seed}:plan-order`),[0,1,2,3,4,5,6,7,8,9,10,11]);
+    const stats={sectorBuilds:0,chunkBuilds:0,rectsBuilds:0,cacheHits:0};
+    let focusSector=0;
+
+    function buildSector(s){
+      stats.sectorBuilds++;
+      const y0=s*SECTOR;
+      const rng=rngFor(`${seed}:sector:${s}`);
+      const tutorial=s===0;
+      const offset=hashString(`${seed}:plan-offset`)%PLAN_CYCLE.length;
+      const planIndex=planOrder[(s+offset)%PLAN_CYCLE.length];
+      const [entryStyle,midStyle,powerStyle]=PLAN_CYCLE[planIndex];
+      const mirror=tutorial?false:rng()<.5;
+      const walls=[],hides=[],terminals=[],guards=[],chips=[],lights=[],signs=[],nodes=[];
+      let wallSeq=0,hideSeq=0;
+
+      const mirrorRect=rect=>({...rect,x:WORLD_W-rect.x-rect.w});
+      const mx=x=>mirror?WORLD_W-x:x;
+      const point=(x,y)=>({x:mx(x),y});
+
+      function addWall(x,y,w,h,kind,extra){
+        const rect=mirrorRect({x,y,w,h});
+        walls.push({id:`s${s}-w${wallSeq++}`,x:rect.x,y:rect.y,w:rect.w,h:rect.h,kind:kind||'wall',...(extra||{})});
+        return rect;
       }
-      errorsByAttempt.push({attempt,errors:errors.slice(0,8)});
+      function cover(x,y,w,h){
+        const rect=addWall(x,y,w,h,'cover');
+        hides.push({id:`s${s}-hide-${hideSeq++}`,x:rect.x,y:rect.y+h+4,w:rect.w,h:52});
+        return rect;
+      }
+      function tryCover(x,y,w,h){
+        const rect=mirrorRect({x,y,w,h});
+        if(walls.some(wall=>overlaps(rect,wall,20)))return false;
+        if(hides.some(hide=>overlaps(rect,hide,8)))return false;
+        addWall(x,y,w,h,'cover');
+        hides.push({id:`s${s}-hide-${hideSeq++}`,x:rect.x,y:rect.y+h+4,w:rect.w,h:52});
+        return true;
+      }
+      function tryPillar(x,y,w,h){
+        const rect=mirrorRect({x,y,w,h});
+        if(walls.some(wall=>overlaps(rect,wall,18)))return false;
+        if(hides.some(hide=>overlaps(rect,hide,6)))return false;
+        addWall(x,y,w,h,'pillar');
+        return true;
+      }
+      function nook(side,topY,height){
+        height=height||280;
+        if(side==='left'){
+          addWall(150,topY,246,36,'cover');
+          addWall(96,topY+height,234,36,'cover');
+        }else{
+          addWall(804,topY,246,36,'cover');
+          addWall(870,topY+height,234,36,'cover');
+        }
+      }
+
+      if(tutorial)addWall(20,0,1160,44,'gate');
+
+      // —— 入口模块：4 种房间语法 ——
+      if(entryStyle===0){
+        cover(150,y0+60,170,40);cover(880,y0+60,170,40);
+        addWall(330,y0+260,72,72,'pillar');addWall(798,y0+260,72,72,'pillar');
+        cover(150,y0+520,180,44);cover(870,y0+520,180,44);
+        cover(150,y0+720,150,40);cover(900,y0+720,150,40);
+      }else if(entryStyle===1){
+        cover(120,y0+60,200,44);cover(880,y0+60,200,44);
+        addWall(360,y0+180,36,220,'wall');addWall(804,y0+180,36,220,'wall');
+        cover(150,y0+560,180,44);cover(870,y0+560,180,44);
+        addWall(250,y0+700,70,70,'pillar');addWall(880,y0+700,70,70,'pillar');
+      }else if(entryStyle===2){
+        cover(150,y0+60,170,40);cover(880,y0+60,170,40);
+        addWall(96,y0+280,260,44,'cover');addWall(844,y0+280,260,44,'cover');
+        addWall(96,y0+420,260,36,'cover');addWall(844,y0+420,260,36,'cover');
+        cover(150,y0+600,160,44);cover(890,y0+600,160,44);
+        addWall(420,y0+680,72,72,'pillar');addWall(708,y0+680,72,72,'pillar');
+      }else{
+        cover(120,y0+60,190,44);cover(890,y0+60,190,44);
+        addWall(420,y0+140,32,220,'wall');addWall(748,y0+140,32,220,'wall');
+        addWall(420,y0+360,360,32,'wall');
+        cover(150,y0+560,180,44);cover(870,y0+560,180,44);
+        cover(300,y0+710,150,40);cover(750,y0+710,150,40);
+      }
+
+      // —— 中段模块：4 种凹室/机柜/回廊语法 ——
+      if(midStyle===0){
+        nook('left',y0+900,280);nook('right',y0+900,280);
+        addWall(560,y0+960,80,80,'pillar');addWall(560,y0+1160,80,80,'pillar');
+        cover(150,y0+1240,170,40);cover(880,y0+1240,170,40);
+      }else if(midStyle===1){
+        addWall(200,y0+940,260,60,'machine');addWall(740,y0+940,260,60,'machine');
+        addWall(200,y0+1120,260,60,'machine');addWall(740,y0+1120,260,60,'machine');
+        cover(150,y0+1300,180,44);cover(870,y0+1300,180,44);
+        addWall(560,y0+1460,80,80,'pillar');
+      }else if(midStyle===2){
+        nook('left',y0+860,260);nook('right',y0+1080,240);
+        addWall(560,y0+1080,80,80,'pillar');
+        cover(150,y0+1320,170,40);cover(880,y0+1400,170,40);
+      }else{
+        addWall(330,y0+900,32,260,'wall');addWall(838,y0+900,32,260,'wall');
+        addWall(330,y0+900,180,32,'wall');addWall(690,y0+900,180,32,'wall');
+        cover(150,y0+1220,160,40);cover(890,y0+1220,160,40);
+        addWall(560,y0+1100,80,80,'pillar');
+      }
+
+      // 稳压节点所在的下段：按中段语法变化，不再每段固定一个凹室。
+      if(!tutorial){
+        if(midStyle===0){
+          nook(rng()<.5?'left':'right',y0+1360,180);
+        }else if(midStyle===1){
+          cover(150,y0+1360,170,40);cover(880,y0+1360,170,40);
+        }else if(midStyle===2){
+          addWall(400,y0+1360,220,32,'wall');
+          addWall(580,y0+1540,220,32,'wall');
+        }else{
+          nook('left',y0+1360,180);
+          cover(880,y0+1360,170,40);
+        }
+      }else{
+        cover(150,y0+1420,170,40);
+      }
+
+      // —— 电源模块：4 种机房/核心笼/横梁语法 ——
+      if(powerStyle===0){
+        cover(170,y0+1680,180,44);cover(850,y0+1680,180,44);
+        addWall(400,y0+1840,75,220,'machine');addWall(725,y0+1840,75,220,'machine');
+        cover(170,y0+2120,150,40);cover(880,y0+2120,150,40);
+      }else if(powerStyle===1){
+        cover(150,y0+1680,180,44);cover(870,y0+1680,180,44);
+        addWall(180,y0+1820,260,80,'machine');addWall(760,y0+1820,260,80,'machine');
+        addWall(180,y0+1970,260,80,'machine');addWall(760,y0+1970,260,80,'machine');
+        cover(150,y0+2120,160,40);cover(890,y0+2120,160,40);
+      }else if(powerStyle===2){
+        cover(150,y0+1680,180,44);cover(870,y0+1680,180,44);
+        addWall(470,y0+1800,80,230,'machine');addWall(650,y0+1800,80,230,'machine');
+        addWall(470,y0+2030,80,32,'wall');addWall(650,y0+2030,80,32,'wall');
+        cover(150,y0+2120,150,40);cover(880,y0+2120,150,40);
+      }else{
+        cover(150,y0+1680,180,44);cover(870,y0+1680,180,44);
+        addWall(96,y0+1860,320,36,'cover');addWall(784,y0+1860,320,36,'cover');
+        addWall(420,y0+2010,90,130,'machine');addWall(690,y0+2010,90,130,'machine');
+        cover(150,y0+2120,150,40);cover(880,y0+2120,150,40);
+      }
+
+      // 种子化附加掩体/散柱：同一平面在不同种子下也不会完全一样。
+      const extraEntry=[[120,y0+180],[900,y0+180],[250,y0+400],[760,y0+400],[120,y0+660],[900,y0+660]];
+      const extraMid=[[120,y0+860],[880,y0+860],[380,y0+1280],[620,y0+1280],[120,y0+1580],[880,y0+1580]];
+      const extraPower=[[120,y0+1720],[880,y0+1720],[300,y0+2100],[760,y0+2100]];
+      const extraPool=shuffle(rng,[...extraEntry,...extraMid,...extraPower]);
+      let extras=0;
+      for(const [x,y] of extraPool){
+        if(extras>=2+Math.floor(rng()*2))break;
+        if(tryCover(x,y,170,40))extras++;
+      }
+      const pillarSlots=shuffle(rng,[[300,y0+240],[830,y0+240],[300,y0+1520],[830,y0+1520],[300,y0+1760],[830,y0+1760]]);
+      for(const [x,y] of pillarSlots)if(rng()<.65&&tryPillar(x,y,70,70))break;
+
+      // 清掉被后建墙体压住或中心不可站立的掩体点，保证每个保留的掩体都能真正进入。
+      for(let index=hides.length-1;index>=0;index--){
+        const hide=hides[index],cx=hide.x+hide.w/2,cy=hide.y+hide.h/2;
+        const blocked=!walkablePoint(cx,cy,walls,12)||walls.some(wall=>overlaps(hide,wall,-6));
+        if(blocked)hides.splice(index,1);
+      }
+
+      // —— 节点槽位：多候选 + 可行走扫描，不再只有固定三点 ——
+      const gate={
+        sector:s,y0,y:y0+2240,exitY:y0+2320,centerX:600,
+        segments:[{x:64,y:y0+2240,w:430,h:54,side:'left'},{x:706,y:y0+2240,w:430,h:54,side:'right'}],
+        door:{x:494,y:y0+2232,w:212,h:70}
+      };
+      addWall(64,y0+2240,430,54,'gate',{gate:true});
+      addWall(706,y0+2240,430,54,'gate',{gate:true});
+      walls.push({id:`s${s}-gate-door`,x:494,y:y0+2232,w:212,h:70,kind:'gateDoor',gateDoor:true,sector:s,gate:true});
+
+      function nodeFree(x,y,radius){
+        if(!walkablePoint(x,y,walls,radius+6))return false;
+        if(hides.some(hide=>x+radius>hide.x-4&&x-radius<hide.x+hide.w+4&&y+radius>hide.y-4&&y-radius<hide.y+hide.h+4))return false;
+        return !nodes.some(node=>Math.hypot(node.x-x,node.y-y)<node.r+radius+42);
+      }
+      function placeNode(candidates,radius,region,fallback){
+        for(const [cx,cy] of candidates){
+          const p=point(cx,cy);
+          if(nodeFree(p.x,p.y,radius))return p;
+        }
+        for(let y=region.y0;y<=region.y1;y+=24){
+          for(let x=region.x0;x<=region.x1;x+=24){
+            const p=point(x,y);
+            if(nodeFree(p.x,p.y,radius))return p;
+          }
+        }
+        return point(fallback[0],fallback[1]);
+      }
+
+      const accessPoint=placeNode(
+        shuffle(rng,[[600,y0+600],[460,y0+600],[740,y0+600],[520,y0+640],[680,y0+560],[600,y0+540]]),
+        30,{x0:180,x1:1020,y0:y0+520,y1:y0+700},[600,y0+600]);
+      const access={id:'access',kind:'access',x:accessPoint.x,y:accessPoint.y,r:30,label:'安检接入点',duration:1.4};
+      terminals.push(access);nodes.push(access);
+
+      const aPoint=placeNode(shuffle(rng,[[250,y0+1040],[230,y0+1000],[270,y0+1100],[180,y0+1060],[310,y0+1040]]),
+        29,{x0:120,x1:380,y0:y0+900,y1:y0+1200},[250,y0+1040]);
+      const bPoint=placeNode(shuffle(rng,[[950,y0+1040],[970,y0+1000],[930,y0+1100],[1020,y0+1060],[890,y0+1040]]),
+        29,{x0:820,x1:1080,y0:y0+900,y1:y0+1200},[950,y0+1040]);
+      const terminalA={id:'a',kind:'terminal',x:aPoint.x,y:aPoint.y,r:29,label:'终端 A · 数据库',duration:2.2};
+      const terminalB={id:'b',kind:'terminal',x:bPoint.x,y:bPoint.y,r:29,label:'终端 B · 数据库',duration:2.2};
+      terminals.push(terminalA,terminalB);nodes.push(terminalA,terminalB);
+
+      let stabilizer=null;
+      if(!tutorial){
+        const cPoint=placeNode(shuffle(rng,[[250,y0+1450],[950,y0+1450],[600,y0+1450],[360,y0+1480],[840,y0+1480],[220,y0+1500],[980,y0+1500]]),
+          32,{x0:150,x1:1050,y0:y0+1360,y1:y0+1580},[600,y0+1450]);
+        stabilizer={...L.createStabilizer('c',cPoint.x,cPoint.y)};
+        nodes.push(stabilizer);
+      }
+
+      const powerPoint=placeNode(shuffle(rng,[[600,y0+1930],[600,y0+1970],[520,y0+1940],[680,y0+1940],[560,y0+1990],[640,y0+1990]]),
+        38,{x0:460,x1:740,y0:y0+1860,y1:y0+2060},[600,y0+1950]);
+      const power={id:'power',kind:'power',x:powerPoint.x,y:powerPoint.y,r:38,label:'AI 总电源',duration:4};
+      terminals.push(power);nodes.push(power);
+
+      lights.push({x:access.x,y:access.y,r:300,color:'80,210,255'});
+      lights.push({x:terminalA.x,y:terminalA.y,r:230,color:'80,210,255'});
+      lights.push({x:terminalB.x,y:terminalB.y,r:230,color:'80,210,255'});
+      if(stabilizer)lights.push({x:stabilizer.x,y:stabilizer.y,r:190,color:'255,211,106'});
+      lights.push({x:power.x,y:power.y,r:330,color:'255,95,104'});
+
+      // —— 芯片：多候选 + 全段扫描兜底 ——
+      const chipTypes=['score',rng()<.5?'emp':'haste'];
+      function chipFree(x,y){
+        if(!walkablePoint(x,y,walls,15))return false;
+        if(hides.some(h=>x>h.x-24&&x<h.x+h.w+24&&y>h.y-24&&y<h.y+h.h+24))return false;
+        if(nodes.some(node=>Math.hypot(node.x-x,node.y-y)<130))return false;
+        return !chips.some(chip=>Math.hypot(chip.x-x,chip.y-y)<220);
+      }
+      const chipCandidates=[[600,y0+1080],[360,y0+1600],[840,y0+1600],[600,y0+1300],[520,y0+2060],[680,y0+2060],[600,y0+1500],[250,y0+1700],[950,y0+1700]];
+      for(const [x,y] of shuffle(rng,chipCandidates)){
+        if(chips.length>=2)break;
+        const p=point(x,y);
+        if(!chipFree(p.x,p.y))continue;
+        chips.push({id:`s${s}-chip-${chips.length+1}`,kind:'chip',type:chipTypes[chips.length]||'score',x:p.x,y:p.y,r:15});
+      }
+      if(chips.length<2){
+        for(let y=y0+900;y<y0+2160&&chips.length<2;y+=60){
+          for(let x=150;x<=1050&&chips.length<2;x+=60){
+            const p=point(x,y);
+            if(chipFree(p.x,p.y))chips.push({id:`s${s}-chip-${chips.length+1}`,kind:'chip',type:chipTypes[chips.length]||'score',x:p.x,y:p.y,r:15});
+          }
+        }
+      }
+      if(chips.length===2&&chips.every(chip=>chip.type==='score'))chips[1].type=rng()<.5?'emp':'haste';
+
+      // —— 守卫路线：模板 + 起点旋转/反向/种子偏移，生成多种巡逻序列 ——
+      const routeBases=[
+        {id:'entry-loop',group:0,pts:[[450,y0+360],[750,y0+360],[750,y0+700],[450,y0+700]]},
+        {id:'entry-sweep',group:0,pts:[[150,y0+190],[1050,y0+190]]},
+        {id:'entry-left-lane',group:0,pts:[[220,y0+90],[220,y0+760]]},
+        {id:'entry-right-lane',group:0,pts:[[980,y0+90],[980,y0+760]]},
+        {id:'mid-nook-left',group:1,pts:[[190,y0+960],[320,y0+960],[320,y0+1120],[190,y0+1120]]},
+        {id:'mid-nook-right',group:1,pts:[[880,y0+960],[1010,y0+960],[1010,y0+1120],[880,y0+1120]]},
+        {id:'mid-centre',group:1,pts:[[520,y0+880],[520,y0+1520]]},
+        {id:'mid-offset',group:1,pts:[[680,y0+880],[680,y0+1520]]},
+        {id:'mid-cross',group:1,pts:[[440,y0+1560],[760,y0+1560]]},
+        {id:'mid-left-corridor',group:1,pts:[[180,y0+900],[180,y0+1520]]},
+        {id:'mid-right-corridor',group:1,pts:[[1020,y0+900],[1020,y0+1520]]},
+        {id:'power-loop',group:2,pts:[[520,y0+2090],[680,y0+2090],[680,y0+2170],[520,y0+2170]]},
+        {id:'power-sweep',group:2,pts:[[260,y0+2180],[940,y0+2180]]},
+        {id:'power-lane',group:2,pts:[[500,y0+1780],[500,y0+2100]]},
+        {id:'power-top',group:2,pts:[[150,y0+1780],[1050,y0+1780]]}
+      ];
+      const candidateRoutes=[];
+      const seenRoutes=new Set();
+      const fallbackBases=[
+        {id:'entry-fallback',group:0,pts:[[470,y0+775],[730,y0+775]]},
+        {id:'mid-fallback',group:1,pts:[[440,y0+1560],[560,y0+1560]]},
+        {id:'power-fallback',group:2,pts:[[150,y0+1780],[1050,y0+1780]]}
+      ];
+      for(const base of fallbackBases){
+        const mapped=base.pts.map(([x,y])=>point(x,y)).map(p=>({x:p.x,y:p.y}));
+        const key=mapped.map(p=>`${Math.round(p.x)},${Math.round(p.y)}`).join('|');
+        if(seenRoutes.has(key))continue;
+        seenRoutes.add(key);
+        candidateRoutes.push({base:base.id,group:base.group,route:mapped,speed:92});
+      }
+      for(const base of routeBases){
+        const rotations=base.pts.length>2?[0,1,2]:[0];
+        for(const rotation of rotations){
+          for(const reverse of [false,true]){
+            const offsetX=pick(rng,[-30,0,30]),offsetY=pick(rng,[-40,0,40]);
+            const points=base.pts.map((_,index)=>base.pts[(index+rotation)%base.pts.length]);
+            const ordered=reverse?[...points].reverse():points;
+            const mapped=ordered.map(([x,y])=>point(x+offsetX,y+offsetY)).map(p=>({x:p.x,y:p.y}));
+            const key=mapped.map(p=>`${Math.round(p.x)},${Math.round(p.y)}`).join('|');
+            if(seenRoutes.has(key))continue;
+            seenRoutes.add(key);
+            candidateRoutes.push({base:base.id,group:base.group,route:mapped,speed:88+Math.floor(rng()*16)});
+          }
+        }
+      }
+      const routeCamps=route=>nodes.some(node=>{
+        for(let i=0;i<route.length;i++){
+          const a=route[i],b=route[(i+1)%route.length];
+          if(pointSegment(node.x,node.y,a.x,a.y,b.x,b.y)<(C.interaction.range+16))return true;
+        }
+        return false;
+      });
+      const validRoutes=candidateRoutes.filter(route=>route.route.length>=2&&
+        routeWalkable({route:route.route.map(p=>[p.x,p.y])},walls,16)&&!routeCamps(route.route));
+      // 极端平面下固定锚点可能全部被墙挡住：在对应 800px 块里扫描一条可用横向巡逻带兜底。
+      function laneRoute(group,yFrom,yTo){
+        for(let y=yFrom;y<=yTo;y+=20){
+          let start=null;
+          for(let x=100;x<=1100;x+=10){
+            const open=walkablePoint(x,y,walls,16);
+            if(open&&start==null)start=x;
+            if((!open||x>=1100)&&start!=null){
+              const end=open?x:x-10;
+              if(end-start>=140){
+                const route=[{x:start+20,y},{x:end-20,y}];
+                if(!routeCamps(route))return {base:`auto-lane-${group}`,group,route,speed:90};
+              }
+              start=null;
+            }
+            if(!open)start=null;
+          }
+        }
+        return null;
+      }
+      const laneRanges=[[0,y0+100,y0+760],[1,y0+820,y0+1580],[2,y0+1640,y0+2200]];
+      for(const [group,yFrom,yTo] of laneRanges){
+        if(validRoutes.some(route=>route.group===group))continue;
+        const lane=laneRoute(group,yFrom,yTo);
+        if(lane)validRoutes.push(lane);
+      }
+      const wanted=tutorial?5:Math.min(C.arcade.maxGuards,4+Math.ceil(s/2));
+      const byGroup=[0,1,2].map(group=>shuffle(rng,validRoutes.filter(route=>route.group===group)));
+      const chosen=[];
+      if(tutorial){const demo=validRoutes.find(route=>route.base==='entry-loop');if(demo)chosen.push(demo);}
+      for(const list of byGroup)if(list.length&&!chosen.includes(list[0]))chosen.push(list[0]);
+      for(const route of shuffle(rng,validRoutes)){
+        if(chosen.length>=wanted)break;
+        if(!chosen.includes(route))chosen.push(route);
+      }
+      const speedScale=1+Math.min(C.arcade.maxSpeedBonus,Math.max(0,s)*.035);
+      chosen.slice(0,wanted).forEach((route,index)=>{
+        guards.push({id:`g${index+1}`,x:route.route[0].x,y:route.route[0].y,angle:0,
+          route:route.route.map(p=>[p.x,p.y]),speed:route.speed*speedScale,_routeId:route.base});
+      });
+
+      const checkpoints=[
+        {id:'entry',x:mx(600),y:y0+180,stage:0},
+        {id:'access',x:access.x,y:access.y,stage:1},
+        {id:'terminal-a',x:terminalA.x,y:terminalA.y,stage:2},
+        {id:'terminal-b',x:terminalB.x,y:terminalB.y,stage:2},
+        {id:'power',x:power.x,y:power.y,stage:3}
+      ];
+      if(stabilizer)checkpoints.push({id:'stabilizer-c',x:stabilizer.x,y:stabilizer.y+44,stage:2});
+
+      const order=s>=1?(s===1?['a','c','b']:shuffle(rng,['a','b','c'])):null;
+      const mechanics=order?{type:'sequence',order:[...order],noiseRadius:C.stabilizer.noiseRadius,pulseInterval:C.stabilizer.pulseInterval}:null;
+
+      const zones=L.ZONE_NAMES.map((name,index)=>({id:index+1,name,top:y0+index*CHUNK,bottom:y0+(index+1)*CHUNK}));
+      signs.push({text:`DEPTH ${String(s+1).padStart(2,'0')}`,x:600,y:y0+150});
+      const landmarks=shuffle(rng,LANDMARKS);
+      signs.push({text:landmarks[0],x:pick(rng,[420,600,780]),y:y0+pick(rng,[860,900,940])});
+      signs.push({text:landmarks[1],x:pick(rng,[420,600,780]),y:y0+pick(rng,[1640,1680,1720])});
+
+      const chunkWalls=splitIntoChunks(walls,s,y0);
+      const layoutKey=hashString(walls.map(wall=>[wall.x,wall.y,wall.w,wall.h,wall.kind].join(',')).sort().join('|')).toString(36);
+      const data={
+        sector:s,y0,seed:`${seed}:sector:${s}`,mirror,tutorial,plan:{entry:entryStyle,mid:midStyle,power:powerStyle},slot:planIndex,
+        walls,chunks:chunkWalls,hides,terminals,stabilizer,guards,chips,lights,checkpoints,gate,
+        mechanics,order,zones,signs,spawn:{x:mx(600),y:y0+180},
+        access,terminalA,terminalB,power,layoutKey,
+        routeErrors:candidateRoutes.filter(route=>!routeWalkable({route:route.route.map(p=>[p.x,p.y])},walls,16)).length
+      };
+      data.signature=hashString(JSON.stringify({
+        l:layoutKey,t:terminals.map(t=>[t.id,t.x,t.y]),
+        h:hides.map(h=>[h.id,h.x,h.y]),g:guards.map(g=>[g.id,g.route]),
+        c:chips.map(c=>[c.id,c.type,c.x,c.y]),m:mechanics&&mechanics.order,gate:[gate.y,gate.door.x]
+      })).toString(36);
+      data.level=null;
+      return data;
     }
-    const fallback=L.cloneLevel(L.createFixedLevel());
-    if(floor>=2)applySequence(fallback,()=>0,floor);
-    applyCovers(fallback,()=>0);
-    applyChips(fallback,()=>0);
-    applyGuards(fallback,floor,()=>0);
-    const errors=validate(fallback);
-    if(errors.length)throw new Error(`Fixed fallback invalid: ${errors.join(';')}`);
-    return finalize(fallback,floor,seed,runSeed,{attempts:maxAttempts,fallback:true,fixed:true,errors:errorsByAttempt.slice(-3)});
+
+    function sectorData(s){
+      if(sectorCache.has(s)){stats.cacheHits++;return sectorCache.get(s);}
+      const data=buildSector(s);
+      sectorCache.set(s,data);
+      while(sectorCache.size>C.stream.sectorCacheCap){
+        let farthest=null,farDistance=-1;
+        for(const key of sectorCache.keys()){
+          const d=Math.abs(key-focusSector);
+          if(d>farDistance){farDistance=d;farthest=key;}
+        }
+        if(farthest==null||farthest===focusSector)break;
+        sectorCache.delete(farthest);
+      }
+      return data;
+    }
+
+    function outerWalls(i){
+      const top=i*CHUNK;
+      return [
+        {id:`outer-left-${i}`,x:20,y:top,w:44,h:CHUNK,kind:'wall',chunkIndex:i},
+        {id:`outer-right-${i}`,x:PLAY_RIGHT,y:top,w:44,h:CHUNK,kind:'wall',chunkIndex:i}
+      ];
+    }
+
+    function chunk(i){
+      stats.chunkBuilds++;
+      if(!Number.isFinite(i))i=0;
+      const s=Math.floor(i/CHUNKS_PER_SECTOR);
+      if(s<0)return {index:i,top:i*CHUNK,walls:outerWalls(i)};
+      const data=sectorData(s),local=i-s*CHUNKS_PER_SECTOR;
+      return {index:i,top:i*CHUNK,walls:[...data.chunks[local],...outerWalls(i)]};
+    }
+
+    function rectsNear(y,pad){
+      stats.rectsBuilds++;
+      const half=Math.max(0,pad||0);
+      const from=Math.floor((y-half)/CHUNK),to=Math.floor((y+half)/CHUNK);
+      const out=[];
+      for(let i=from;i<=to;i++){
+        for(const wall of chunk(i).walls)out.push(wall);
+      }
+      return out;
+    }
+
+    function sectorLevel(s){
+      const data=sectorData(s);
+      if(data.level)return data.level;
+      const level={
+        id:`depth-${s+1}`,floor:s+1,depth:s+1,sector:s,seed:data.seed,runSeed:seed,
+        plan:data.plan,layoutKey:data.layoutKey,
+        walls:data.walls,checkpoints:data.checkpoints.map(c=>({...c})),
+        terminals:data.terminals.map(t=>({...t})),
+        stabilizers:data.stabilizer?[{...data.stabilizer}]:[],
+        chips:data.chips.map(c=>({...c})),hides:data.hides.map(h=>({...h})),
+        guards:data.guards.map(g=>({...g,route:g.route.map(p=>[p[0],p[1]])})),
+        pods:[],lights:data.lights.map(l=>({...l})),
+        gate:{...data.gate,segments:data.gate.segments.map(sg=>({...sg})),door:{...data.gate.door}},
+        doors:{},spawn:{...data.spawn},zones:data.zones.map(z=>({...z})),
+        mechanics:data.mechanics?{...data.mechanics,order:[...data.mechanics.order]}:null,
+        signs:data.signs.map(sg=>({...sg})),
+        pathAnchors:{
+          spawn:[data.spawn.x,data.spawn.y],access:[data.access.x,data.access.y],
+          terminalA:[data.terminalA.x,data.terminalA.y],terminalB:[data.terminalB.x,data.terminalB.y],
+          power:[data.power.x,data.power.y]
+        }
+      };
+      if(data.stabilizer)level.pathAnchors.stabilizerC=[data.stabilizer.x,data.stabilizer.y];
+      if(data.tutorial){
+        const cfg=C.tutorial;
+        const demo=level.guards[cfg.demoGuardIndex]||level.guards[0];
+        level.tutorial={duration:cfg.durationSeconds,activeGuards:cfg.activeGuards,hintAt:cfg.hintAt,
+          demoGuardId:demo?demo.id:null,demoBlindSeconds:cfg.demoBlindSeconds};
+        const defer=new Set(Array.isArray(cfg.deferIndexes)?cfg.deferIndexes:[]);
+        level.guards.forEach((guard,index)=>{
+          if(defer.has(index))guard.activateAt=cfg.durationSeconds;
+          if(guard===demo)guard.demo=true;
+        });
+      }
+      data.level=level;
+      return level;
+    }
+
+    function signature(s){return sectorData(s).signature;}
+    function setFocus(s){focusSector=Math.max(0,Math.floor(s));}
+    function cacheSize(){return sectorCache.size;}
+
+    return {seed,chunkHeight:CHUNK,sectorHeight:SECTOR,chunksPerSector:CHUNKS_PER_SECTOR,
+      chunk,rectsNear,sectorData,sectorLevel,signature,setFocus,cacheSize,stats};
   }
 
-  return {generateFloor,validate,simulateMission,signature,hashString,rngFor};
+  function routeWalkable(route,walls,radius){
+    for(let index=0;index<route.route.length;index++){
+      const a=route.route[index],b=route.route[(index+1)%route.route.length];
+      const steps=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8));
+      for(let k=0;k<=steps;k++){
+        const x=a[0]+(b[0]-a[0])*k/steps,y=a[1]+(b[1]-a[1])*k/steps;
+        if(!walkablePoint(x,y,walls,radius))return false;
+      }
+    }
+    return true;
+  }
+  function walkablePoint(x,y,walls,radius){
+    if(x-radius<38||x+radius>1162)return false;
+    return !walls.some(wall=>circleHits(x,y,radius,wall));
+  }
+
+  return {createWorld,hashString,rngFor,walkablePoint};
 });

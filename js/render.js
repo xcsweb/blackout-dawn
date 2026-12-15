@@ -11,14 +11,18 @@
   class Renderer{
     constructor(canvas){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.W=390;this.H=844;this.dpr=1;this.time=0;
-      this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.floatingTexts=[];this.shake=0;this.terrain=null;this.terrainKey='';this.cinematicTime=0;this.worldBounds=null;
+      this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.floatingTexts=[];this.shake=0;
+      this.world=null;this.chunks=new Map();this.chunkBytes=0;this.chunkBuilds=0;
+      this.chunkPaintMs=0;this.chunkPaintMaxMs=0;this.chunkQueue=[];this.chunkQueued=new Set();
+      this.controlBounds=[];this.hudBottom=110;
+      this.cinematicTime=0;this.gridOriginY=C.deck.gridOrigin||64;
       this.renderTime=0;this.interpolation=1;this.playerRender={x:600,y:250,angle:-Math.PI/2};this.guardRender=new Map();this.lastState=null;
-      this.lightingMode='warning';this.powerCenter={x:600,y:2700};this.podRows=[0,1,2].map(()=>({open:false,waking:false}));
+      this.lightingMode='warning';this.powerCenter={x:600,y:0};
       this.resize();
     }
     resize(){
       const vw=globalThis.innerWidth||390,vh=globalThis.innerHeight||844;
-      this.W=Math.min(vw,520);this.H=vh;this.dpr=Math.min(globalThis.devicePixelRatio||1,2);
+      this.W=Math.min(vw,520);this.H=vh;this.dpr=Math.min(globalThis.devicePixelRatio||1,C.stream.maxDpr||1.5);
       const stage=globalThis.document&&globalThis.document.getElementById('stage');
       if(stage){stage.style.width=this.W+'px';stage.style.height=this.H+'px';}
       this.canvas.width=Math.round(this.W*this.dpr);this.canvas.height=Math.round(this.H*this.dpr);
@@ -27,7 +31,28 @@
       // 视野锥必须整段落在屏幕内：按画布宽度和守卫视距反推缩放，避免屏外发现。
       this.baseZoom=this.fitZoom();
       this.camera.zoom=this.baseZoom;
+      this.measureControls();
       this.clampCamera();
+    }
+    measureControls(){
+      this.controlBounds=[];
+      if(!globalThis.document)return;
+      const canvasRect=this.canvas.getBoundingClientRect();
+      for(const selector of ['#joystick','#btn-emp','#btn-interact','.action-cluster','.interact-cluster']){
+        const el=document.querySelector(selector);
+        if(!el||el.classList.contains('hidden'))continue;
+        const rect=el.getBoundingClientRect();
+        if(rect.width<=0||rect.height<=0)continue;
+        this.controlBounds.push({left:rect.left-canvasRect.left,right:rect.right-canvasRect.left,
+          top:rect.top-canvasRect.top,bottom:rect.bottom-canvasRect.top});
+      }
+    }
+    inControlZone(x,y,pad){
+      pad=pad||0;
+      return this.controlBounds.some(rect=>x+pad>rect.left&&x-pad<rect.right&&y+pad>rect.top&&y-pad<rect.bottom);
+    }
+    controlTop(){
+      return this.controlBounds.length?Math.min(...this.controlBounds.map(rect=>rect.top)):this.H*.8;
     }
     fitZoom(){
       const cfg=C.camera||{},span=C.guard.vision*(C.guard.chaseVision||1)+(cfg.visionPadding||0);
@@ -139,23 +164,14 @@
       focusY=failed?Math.max(hudBottom+20,Math.min(this.H*.6,focusY)):Math.max(this.H*.3,Math.min(this.H*.62,focusY));
       this.focusY=focusY;this.hudBottom=hudBottom;
       if(failed)return;
+      // 无限画布没有世界上下边界：常态镜头严格锁定玩家，缩放只由威胁取景给出。
       if(C.camera.centerLock!==false&&state&&!state.won){
-        // 常态镜头锁定玩家：不再为锥体或包围盒做任何横向/纵向平移。
         const anchor=this.playerRender||state.player;
         this.camera.x=anchor.x;this.camera.y=anchor.y;
         return;
       }
-      const halfW=this.W/(2*z),bottom=(this.H-focusY)/z;
-      const bounds=this.worldBounds||{top:0,bottom:C.world.h};
-      // 顶部允许镜头多走一点，让世界顶端停在 HUD 下沿而不是屏幕顶端，避免玩家贴墙时被 HUD 盖住。
-      const hudInset=Math.max(0,focusY-hudBottom)/z;
-      const minX=halfW,maxX=C.world.w-halfW;
-      this.camera.x=minX>maxX?C.world.w/2:Math.max(minX,Math.min(maxX,this.camera.x));
-      let minY=bounds.top+hudInset;
-      // 玩家在正常楼层时不要把镜头拉出世界顶端，避免 HUD 下方露出黑边。
-      if(!failed&&state&&state.player.y>=0)minY=Math.max(minY,(focusY-hudBottom)/z);
-      const maxY=bounds.bottom-bottom;
-      this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
+      const anchor=this.playerRender||state.player;
+      this.camera.x=anchor.x;this.camera.y=anchor.y;
     }
     threatFrame(state,p){
       // 玩家锁定中心后，只用缩放把视野内守卫本体与锥体纳入画面，不再平移镜头找包围盒。
@@ -205,103 +221,170 @@
       for(let i=0;i<count;i++){const a=Math.random()*TAU,s=speed*(.3+Math.random()*.7);this.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45+Math.random()*.45,max:1,color});}
       if(this.particles.length>240)this.particles.splice(0,this.particles.length-240);
     }
-    buildTerrain(state){
-      if(!globalThis.document||!globalThis.document.createElement)return;
-      const level=state.level||L;this.level=level;
-      this.worldBounds=state.continuous?{top:-800,bottom:state.powerOff?3500:3300}:{top:0,bottom:C.world.h};
-      const canvas=globalThis.document.createElement('canvas');canvas.width=C.world.w;canvas.height=state.continuous?3300:C.world.h;
-      const ctx=canvas.getContext('2d');
-      const bg=ctx.createLinearGradient(0,0,0,C.world.h);bg.addColorStop(0,'#07131c');bg.addColorStop(.5,'#0a1821');bg.addColorStop(1,'#071118');ctx.fillStyle=bg;ctx.fillRect(0,0,C.world.w,C.world.h);
-      const deck=C.deck||{},grid=C.world.grid||48;
-      // 三段地面统一为纵向渐变，消除旧分区之间的暗缝。
-      const floorGrad=ctx.createLinearGradient(0,deck.top||64,0,deck.bottom||3036);
-      for(const [at,color] of (deck.gradient||[[0,'#0d1c25']]))floorGrad.addColorStop(at,color);
-      ctx.fillStyle=floorGrad;ctx.fillRect(deck.left||64,deck.top||64,(deck.right||1136)-(deck.left||64),(deck.bottom||3036)-(deck.top||64));
-      // 跨段网格相位随楼层补偿，进入下一段时横向网格不与上一段错位。
-      const floor=state.floor||1,spacing=(C.continuous&&C.continuous.segmentSpacing)||3090;
-      this.gridOriginY=(deck.gridOrigin||64)-(((floor-1)*spacing)%grid);
-      ctx.strokeStyle='rgba(103,205,211,.055)';ctx.lineWidth=1;
-      for(let x=80;x<1140;x+=grid){ctx.beginPath();ctx.moveTo(x,deck.top||64);ctx.lineTo(x,deck.bottom||3036);ctx.stroke();}
-      const gridStart=this.gridOriginY+grid*Math.ceil(((deck.top||64)-this.gridOriginY)/grid);
-      for(let y=gridStart;y<(deck.bottom||3036);y+=grid){ctx.beginPath();ctx.moveTo(deck.left||64,y);ctx.lineTo(deck.right||1136,y);ctx.stroke();}
-      // 主通道强化线
-      ctx.strokeStyle='rgba(106,222,222,.11)';ctx.lineWidth=3;ctx.setLineDash([16,20]);
-      ctx.beginPath();ctx.moveTo(600,260);ctx.lineTo(600,1270);ctx.moveTo(600,1460);ctx.lineTo(600,2280);ctx.moveTo(600,2380);ctx.lineTo(600,2820);ctx.stroke();ctx.setLineDash([]);
-      // 总电源的红色警示灯由 drawCoreWarningLighting 动态绘制，断电后才能完全转为青色。
-      for(const light of level.lights){if(light.color==='255,95,104')continue;const g=ctx.createRadialGradient(light.x,light.y,10,light.x,light.y,light.r);g.addColorStop(0,`rgba(${light.color},.10)`);g.addColorStop(1,`rgba(${light.color},0)`);ctx.fillStyle=g;circle(ctx,light.x,light.y,light.r);ctx.fill();}
-      // 区域编号和地面标识
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 92px Arial';ctx.fillStyle='rgba(130,225,225,.035)';
-      ctx.fillText('01',600,420);ctx.fillText('02',600,1530);ctx.fillText('03',600,2420);
-      this.drawDeckTerrain(ctx,state);
-      this.terrain=canvas;
+    setWorld(world){
+      if(this.world===world)return;
+      this.world=world;this._prewarmAt=null;this.clearChunks();
     }
-    drawDeckTerrain(ctx,state){
-      const deck=C.deck||{};
-      // 门槛板
-      const th=deck.threshold;
-      if(th){
-        ctx.fillStyle=th.fill;ctx.fillRect(th.x,th.y,th.w,th.h);
-        ctx.strokeStyle=th.stroke;ctx.lineWidth=2;ctx.strokeRect(th.x+1,th.y+1,th.w-2,th.h-2);
+    clearChunks(){
+      for(const entry of this.chunks.values()){
+        entry.canvas.width=0;entry.canvas.height=0;
       }
-      // 线缆槽，在门槛处断开
-      const cable=deck.cable;
-      if(cable){
-        for(const span of [cable.left,cable.right]){
-          if(!span)continue;
-          ctx.fillStyle=cable.fill;ctx.fillRect(span[0],cable.y,span[1]-span[0],cable.h);
-          ctx.strokeStyle=cable.edge;ctx.lineWidth=1;
-          ctx.beginPath();ctx.moveTo(span[0],cable.y+.5);ctx.lineTo(span[1],cable.y+.5);ctx.moveTo(span[0],cable.y+cable.h-.5);ctx.lineTo(span[1],cable.y+cable.h-.5);ctx.stroke();
+      this.chunks.clear();this.chunkBytes=0;
+    }
+    colorAt(y){
+      const stops=(C.deck&&C.deck.gradient)||[[0,'#0d1c25']];
+      const sector=Math.max(0,Math.floor(y/C.stream.sectorHeight));
+      const t=Math.max(0,Math.min(1,(y-sector*C.stream.sectorHeight)/C.stream.sectorHeight));
+      let from=stops[0],to=stops[stops.length-1];
+      for(let i=0;i<stops.length-1;i++){
+        if(t>=stops[i][0]&&t<=stops[i+1][0]){from=stops[i];to=stops[i+1];break;}
+      }
+      const mix=(a,b,k)=>{
+        const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+        const ch=shift=>Math.round((pa>>shift&255)+((pb>>shift&255)-(pa>>shift&255))*k);
+        return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+      };
+      return mix(from[1],to[1],(t-from[0])/Math.max(.0001,to[0]-from[0]));
+    }
+    paintChunk(ctx,index,data){
+      const top=index*C.stream.chunkHeight,size=C.stream.chunkHeight,grid=C.world.grid||48;
+      const sector=Math.max(0,Math.floor(top/C.stream.sectorHeight)),local=index-sector*Math.round(C.stream.sectorHeight/C.stream.chunkHeight);
+      const bg=ctx.createLinearGradient(0,0,0,size);
+      bg.addColorStop(0,this.colorAt(top));bg.addColorStop(1,this.colorAt(top+size));
+      ctx.fillStyle=bg;ctx.fillRect(0,0,C.world.w,size);
+      const floor=ctx.createLinearGradient(0,0,0,size);
+      floor.addColorStop(0,this.colorAt(top));floor.addColorStop(1,this.colorAt(top+size));
+      ctx.fillStyle=floor;ctx.fillRect(64,0,1072,size);
+      // 网格按世界坐标对齐，跨块不会出现接缝错位。
+      ctx.strokeStyle='rgba(103,205,211,.055)';ctx.lineWidth=1;
+      for(let x=80;x<1140;x+=grid){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,size);ctx.stroke();}
+      const origin=this.gridOriginY||64;
+      const startY=origin+grid*Math.ceil((top-origin)/grid);
+      for(let y=startY;y<top+size;y+=grid){const ly=y-top;ctx.beginPath();ctx.moveTo(64,ly);ctx.lineTo(1136,ly);ctx.stroke();}
+      ctx.strokeStyle='rgba(106,222,222,.11)';ctx.lineWidth=3;ctx.setLineDash([16,20]);
+      ctx.beginPath();ctx.moveTo(600,0);ctx.lineTo(600,size);ctx.stroke();ctx.setLineDash([]);
+      if(local===0){
+        ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 96px Arial';
+        ctx.fillStyle='rgba(130,225,225,.04)';ctx.fillText(String(sector+1).padStart(2,'0'),600,180);
+      }
+      const sectorData=this.world.sectorData(sector);
+      // 烘焙检修灯池，运行时不再重复创建径向渐变。
+      for(const light of sectorData.lights||[]){
+        if(light.y+light.r<top||light.y-light.r>top+size||light.color==='255,95,104')continue;
+        const ly=light.y-top;
+        const g=ctx.createRadialGradient(light.x,ly,8,light.x,ly,light.r);
+        g.addColorStop(0,`rgba(${light.color},.10)`);g.addColorStop(1,`rgba(${light.color},0)`);
+        ctx.fillStyle=g;circle(ctx,light.x,ly,light.r);ctx.fill();
+      }
+      for(const wall of data.walls||[]){
+        if(wall.gateDoor)continue;
+        const y=wall.y-top;
+        if(y+wall.h<0||y>size)continue;
+        if(wall.kind==='gate'){
+          ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,wall.x,y,wall.w,wall.h,8);ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=wall.x+30;x<wall.x+wall.w;x+=42){ctx.beginPath();ctx.moveTo(x,y+8);ctx.lineTo(x,y+wall.h-8);ctx.stroke();}
+        }else if(wall.kind==='wall'){
+          ctx.fillStyle='#101e27';ctx.fillRect(wall.x,y,wall.w,wall.h);
+          ctx.strokeStyle='#314954';ctx.lineWidth=2;ctx.strokeRect(wall.x,y,wall.w,wall.h);
+        }else{
+          ctx.fillStyle=wall.kind==='machine'?'#1a2530':'#1b3038';
+          ctx.strokeStyle=wall.kind==='machine'?'#5a4c58':'#3b6268';ctx.lineWidth=2;
+          rr(ctx,wall.x,y,wall.w,wall.h,wall.kind==='pillar'?8:10);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#75dace22';ctx.fillRect(wall.x+10,y+8,wall.w-20,4);
         }
       }
-      // 井道进深：静态烘焙到下一段，断电后由动态青色箭头覆盖延伸。
-      const shaft=deck.shaft;
-      if(shaft){
-        const bottom=state.continuous?(shaft.continuousBottom||3280):(deck.bottom||3036);
-        ctx.save();ctx.beginPath();ctx.rect(shaft.x,shaft.y,shaft.w,bottom-shaft.y);ctx.clip();
-        ctx.fillStyle=shaft.fill;ctx.fillRect(shaft.x,shaft.y,shaft.w,bottom-shaft.y);
-        ctx.strokeStyle=shaft.gridColor;ctx.lineWidth=1;
-        for(let x=shaft.x;x<=shaft.x+shaft.w;x+=shaft.grid){ctx.beginPath();ctx.moveTo(x,shaft.y);ctx.lineTo(x,bottom);ctx.stroke();}
-        for(let y=shaft.y;y<bottom;y+=shaft.grid){ctx.beginPath();ctx.moveTo(shaft.x,y);ctx.lineTo(shaft.x+shaft.w,y);ctx.stroke();}
-        ctx.restore();
-        ctx.strokeStyle=shaft.edge;ctx.lineWidth=2;
-        ctx.beginPath();ctx.moveTo(shaft.x+1,shaft.y);ctx.lineTo(shaft.x+1,bottom);ctx.moveTo(shaft.x+shaft.w-1,shaft.y);ctx.lineTo(shaft.x+shaft.w-1,bottom);ctx.stroke();
-      }
-      // 检修灯池
-      const lamps=deck.lamps;
-      if(lamps&&lamps.points){
-        for(const [lx,ly] of lamps.points){
-          const g=ctx.createRadialGradient(lx,ly,4,lx,ly,lamps.r||150);
-          g.addColorStop(0,`rgba(${lamps.color||'80,210,255'},${lamps.alpha||.055})`);g.addColorStop(1,`rgba(${lamps.color||'80,210,255'},0)`);
-          ctx.fillStyle=g;circle(ctx,lx,ly,lamps.r||150);ctx.fill();
+      ctx.fillStyle='rgba(126,228,255,.10)';ctx.fillRect(64,0,2,size);ctx.fillRect(1134,0,2,size);
+    }
+    ensureChunk(index){
+      if(!this.world)return null;
+      const cached=this.chunks.get(index);
+      if(cached){cached.used=this.time;return cached.canvas;}
+      const data=this.world.chunk(index);
+      const canvas=globalThis.document.createElement('canvas');
+      canvas.width=C.world.w;canvas.height=C.stream.chunkHeight;
+      const paintStart=globalThis.performance?performance.now():0;
+      this.paintChunk(canvas.getContext('2d'),index,data);
+      const paintMs=globalThis.performance?performance.now()-paintStart:0;
+      this.chunkPaintMs+=paintMs;this.chunkPaintMaxMs=Math.max(this.chunkPaintMaxMs,paintMs);
+      const bytes=canvas.width*canvas.height*4;
+      this.chunks.set(index,{canvas,bytes,used:this.time});
+      this.chunkBytes+=bytes;this.chunkBuilds++;
+      return canvas;
+    }
+    evictChunks(centerIndex){
+      const cap=C.stream.chunkCacheCap||6,keep=C.stream.chunkKeepChunks||3;
+      while(this.chunks.size>cap){
+        let farthest=null,farDistance=-1;
+        for(const [index,entry] of this.chunks){
+          const distance=Math.abs(index-centerIndex);
+          if(distance>farDistance||(distance===farDistance&&entry.used<this.chunks.get(farthest).used)){farDistance=distance;farthest=index;}
         }
+        if(farthest==null)break;
+        const entry=this.chunks.get(farthest);
+        entry.canvas.width=0;entry.canvas.height=0;
+        this.chunkBytes-=entry.bytes;this.chunks.delete(farthest);
       }
-      // 南向箭头（断电后由动态箭头覆盖）
-      const arrows=deck.arrows;
-      if(arrows){
-        const ys=arrows.ys||[],alphas=arrows.alphas||[],half=arrows.half||40,depth=arrows.depth||14;
-        ys.forEach((y,i)=>{ctx.fillStyle=`rgba(126,228,255,${alphas[i]??.2})`;ctx.beginPath();ctx.moveTo((arrows.x||600)-half,y);ctx.lineTo((arrows.x||600)+half,y);ctx.lineTo(arrows.x||600,y+depth);ctx.closePath();ctx.fill();});
+      for(const [index,entry] of [...this.chunks]){
+        if(Math.abs(index-centerIndex)<=keep)continue;
+        entry.canvas.width=0;entry.canvas.height=0;
+        this.chunkBytes-=entry.bytes;this.chunks.delete(index);
       }
+    }
+    requestChunk(index,front){
+      if(!this.world||this.chunks.has(index)||this.chunkQueued.has(index))return;
+      this.chunkQueued.add(index);
+      if(front)this.chunkQueue.unshift(index);else this.chunkQueue.push(index);
+    }
+    processChunkQueue(){
+      if(!this.world||!this.chunkQueue.length)return 0;
+      const budget=C.stream.chunkBuildBudgetMs||6;
+      const started=globalThis.performance?performance.now():0;
+      let built=0;
+      while(this.chunkQueue.length&&built<1){
+        const index=this.chunkQueue.shift();
+        this.chunkQueued.delete(index);
+        if(this.chunks.has(index))continue;
+        if(Math.abs(index-Math.floor(this.camera.y/C.stream.chunkHeight))>C.stream.chunkKeepChunks+1)continue;
+        this.ensureChunk(index);built++;
+        if(globalThis.performance&&performance.now()-started>=budget)break;
+      }
+      return built;
+    }
+    visibleChunkRange(){
+      const focus=this.focusY||this.H*.42,zoom=this.camera.zoom||1;
+      const top=this.camera.y-focus/zoom-120,bottom=this.camera.y+(this.H-focus)/zoom+120;
+      return [Math.floor(top/C.stream.chunkHeight),Math.floor(bottom/C.stream.chunkHeight)];
+    }
+    prewarm(state,urgent){
+      if(!this.world||!state)return;
+      const center=Math.floor(state.player.y/C.stream.chunkHeight);
+      this._prewarmAt=state.player.y;
+      const behind=C.stream.chunkPreloadBehind||1,ahead=C.stream.chunkPreloadAhead||2;
+      if(urgent){
+        // 只在对局载入/恢复时同步烘焙当前屏面，之后所有块都走每帧预算队列。
+        const [first,last]=this.visibleChunkRange();
+        for(let index=first;index<=last;index++)this.ensureChunk(index);
+      }
+      for(let index=center-behind;index<=center+ahead;index++)this.requestChunk(index);
+      this.evictChunks(center);
+    }
+    buildTerrain(state){this.prewarm(state);}
+    memoryStats(){
+      return {chunks:this.chunks.size,chunkBytes:this.chunkBytes,chunkCapBytes:(C.stream.chunkCacheCap||6)*C.world.w*C.stream.chunkHeight*4,
+        chunkBuilds:this.chunkBuilds,paintMsAvg:this.chunkBuilds?this.chunkPaintMs/this.chunkBuilds:0,paintMsMax:this.chunkPaintMaxMs,
+        queue:this.chunkQueue.length,sectorCache:this.world?this.world.cacheSize():0};
     }
     draw(state,dt,alpha){
       const delta=Number.isFinite(dt)?dt:0;
       const ctx=this.ctx;ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.W,this.H);
       ctx.fillStyle='#040a10';ctx.fillRect(0,0,this.W,this.H);
       this.time+=delta;
-      if(state.won)this.cinematicTime+=delta;else this.cinematicTime=0;
-      this.podRows=[0,1,2].map(row=>this.getPodCinematic(row));
       const p=state.player;
       const renderPlayer=this.updateRenderTransform(state,delta,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
-      const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
-      const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
-      const threat=!cinematic&&state.status!=='failed'?this.threatFrame(state,renderPlayer):null;
+      const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:renderPlayer.y};
+      const threat=state.status!=='failed'?this.threatFrame(state,renderPlayer):null;
       if(state.status!=='failed'){
-        if(cinematic){
-          this.camera.x+=(power.x-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
-          this.camera.y+=(2880-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
-        }else{
-          // 玩家固定在可视区域中心，镜头不做任何取景平移。
-          this.camera.x=renderPlayer.x;this.camera.y=renderPlayer.y;
-        }
+        this.camera.x=renderPlayer.x;this.camera.y=renderPlayer.y;
         const targetZoom=threat?threat.zoom:this.baseZoom||this.camera.zoom;
         this.camera.zoom+=(targetZoom-this.camera.zoom)*Math.min(1,delta*5);
       }
@@ -311,10 +394,27 @@
       const sx=this.shake?(Math.random()-.5)*this.shake:0,sy=this.shake?(Math.random()-.5)*this.shake:0;
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
       this.drawOuterFloor(ctx);
-      if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
-      if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
-      this.drawDoors(ctx,state);
-      this.drawCryoPanel(ctx,state);
+      if(this.world){
+        const focus=this.focusY||this.H*.42,zoom=this.camera.zoom||1;
+        if(this._prewarmAt==null||Math.abs(state.player.y-this._prewarmAt)>C.stream.chunkHeight*.5)this.prewarm(state);
+        const interactEl=globalThis.document&&globalThis.document.querySelector('#btn-interact');
+        const interactVisible=!!(interactEl&&!interactEl.classList.contains('hidden'));
+        if(!this.controlBounds.length||interactVisible!==this._interactVisible){
+          this._interactVisible=interactVisible;this.measureControls();
+        }
+        const top=this.camera.y-focus/zoom-80,bottom=this.camera.y+(this.H-focus)/zoom+80;
+        const first=Math.floor(top/C.stream.chunkHeight),last=Math.floor(bottom/C.stream.chunkHeight);
+        for(let index=first;index<=last;index++){
+          const entry=this.chunks.get(index);
+          if(entry)ctx.drawImage(entry.canvas,0,index*C.stream.chunkHeight);
+          else this.requestChunk(index,true);
+        }
+        this.processChunkQueue();
+        this.evictChunks(Math.floor(this.camera.y/C.stream.chunkHeight));
+      }else this.drawFallbackFloor(ctx);
+      if(state.powerOff)this.drawSafeLighting(ctx,power);
+      else if(this.visible(power.x,power.y,620))this.drawWarningLighting(ctx,power);
+      this.drawGates(ctx,state);
       this.drawSceneLabels(ctx,state);
       this.drawTerminals(ctx,state);
       this.drawHides(ctx,state);
@@ -327,13 +427,12 @@
       this.drawFloatingTexts(ctx,delta);
       ctx.restore();
       if(state.powerOff){ctx.fillStyle='rgba(74,255,211,.045)';ctx.fillRect(0,0,this.W,this.H);}
-      if(state.won)this.drawVictoryCinematic(ctx,state);
-      if(!state.won&&state.status!=='failed')this.drawObjectiveArrow(ctx,state);
+      if(state.status!=='failed')this.drawObjectiveArrow(ctx,state);
       if(state.status==='failed')this.drawFailMarkers(ctx,state);
       else{
         this.drawTutorialMarker(ctx,state);
         // 常态不使用暗边压暗贴边守卫和终端；只在追捕这种极端画幅下做轻微过渡。
-        if(state.guards.some(g=>g.mode==='chase'&&g.stun<=0))this.drawScreenEdgeFade(ctx);
+        if(state.guards.some(g=>g.mode==='chase'&&g.stun<=0&&!g.dormant))this.drawScreenEdgeFade(ctx);
       }
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
@@ -360,7 +459,7 @@
       const zoom=this.camera.zoom||1,size=Math.max(18,minPx/zoom);
       const player=this.playerRender||state.player,ps=this.worldToScreen(player.x,player.y);
       const nodes=[...(state.level||L).terminals,...((state.level&&state.level.stabilizers)||[])];
-      const labels=[['CHECKPOINT // ACCESS',820,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2560]];
+      const labels=((state.level&&state.level.signs)||[]).map(sign=>[sign.text,sign.x,sign.y]);
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(176,226,233,.8)';
       for(const [text,x,y] of labels){
@@ -380,13 +479,7 @@
       }
       ctx.restore();
     }
-    drawFallbackFloor(ctx){
-      const grid=C.world.grid||48,origin=Number.isFinite(this.gridOriginY)?this.gridOriginY:64;
-      ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';
-      for(let x=80;x<1140;x+=grid){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}
-      const start=origin+grid*Math.ceil((64-origin)/grid);
-      for(let y=start;y<3036;y+=grid){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}
-    }
+    drawFallbackFloor(ctx){this.drawOuterFloor(ctx);}
     drawWarningLighting(ctx,power){
       this.lightingMode='warning';
       const x=power.x,y=power.y,pulse=.105+Math.sin(this.time*2.4)*.025;
@@ -399,8 +492,9 @@
     }
     drawSafeLighting(ctx,power){
       this.lightingMode='safe';this.powerCenter={x:power.x,y:power.y};
+      const gateY=Math.floor(power.y/C.stream.sectorHeight)*C.stream.sectorHeight+2240;
       ctx.save();ctx.globalCompositeOperation='lighter';
-      const lights=[[power.x,power.y,420],[600,2880,390],[600,2980,300]];
+      const lights=[[power.x,power.y,420],[600,gateY,390],[600,gateY+90,300]];
       for(const [x,y,r] of lights){
         const g=ctx.createRadialGradient(x,y,20,x,y,r);
         g.addColorStop(0,'rgba(110,255,220,.16)');g.addColorStop(.55,'rgba(86,255,207,.055)');g.addColorStop(1,'rgba(110,255,220,0)');
@@ -408,10 +502,14 @@
       }
       ctx.restore();
     }
-    getPodCinematic(row){
-      return {open:this.cinematicTime>.35+row*.42,waking:this.cinematicTime>1.1+row*.42};
-    }
     visible(x,y,pad=160){const s=this.worldToScreen(x,y);return s.x>-pad&&s.x<this.W+pad&&s.y>-pad&&s.y<this.H+pad;}
+    worldFont(px){return px/Math.max(.2,this.camera.zoom);}
+    safeTextPoint(x,y,pad=14){
+      const s=this.worldToScreen(x,y);
+      if(s.x<26||s.x>this.W-26||s.y<this.hudBottom+12||s.y>this.H-16)return null;
+      if(this.inControlZone(s.x,s.y,pad))return null;
+      return s;
+    }
     drawHides(ctx,state){
       const cover=state.cover||{},activeId=cover.id,status=state.player.hidden?cover.status:null;
       const palette=status==='exposed'?{rgb:'255,95,104',text:'已被目击',sub:'守卫知道你在这里'}
@@ -447,194 +545,72 @@
         ctx.restore();
       }
     }
-    drawCryoPanel(ctx,state){
-      const deck=C.deck||{},cfg=deck.cryo||{},th=deck.threshold;
-      const gridW=cfg.cols*(cfg.cell+(cfg.gap||0))-(cfg.gap||0),gridH=cfg.rows*(cfg.cell+(cfg.gap||0))-(cfg.gap||0);
-      const x0=cfg.x-gridW/2,y0=cfg.y-gridH/2;
-      const since=state.powerOff?((Number.isFinite(state.powerOffAt)?Math.max(0,state.time-state.powerOffAt):999)):-1;
-      if(state.powerOff&&th){
-        ctx.save();ctx.strokeStyle=th.openStroke;ctx.lineWidth=2;rr(ctx,th.x+1,th.y+1,th.w-2,th.h-2,4);ctx.stroke();ctx.restore();
-      }
-      for(let row=0;row<cfg.rows;row++){
-        const open=since>=(cfg.start||.35)+row*(cfg.rowGap||.42);
-        for(let col=0;col<cfg.cols;col++){
-          const x=x0+col*(cfg.cell+(cfg.gap||0)),y=y0+row*(cfg.cell+(cfg.gap||0));
-          ctx.fillStyle=open?'#17483e':'rgba(255,101,112,.14)';
-          ctx.strokeStyle=open?'#76ffcf':'rgba(255,101,112,.5)';ctx.lineWidth=1;
-          rr(ctx,x,y,cfg.cell,cfg.cell,2);ctx.fill();ctx.stroke();
-          if(!open){
-            ctx.fillStyle=`rgba(255,104,114,${.45+Math.sin(this.time*4+row+col)*.15})`;
-            circle(ctx,x+cfg.cell/2,y+cfg.cell/2,1.4);ctx.fill();
-          }
-        }
-      }
-    }
-    drawDoors(ctx,state){
-      const level=state.level||L;
-      const doorIds=[level.doors&&level.doors.a||'gate-a-door',level.doors&&level.doors.b||'gate-b-door'];
-      const walls=state.continuous?R.rects(state):level.walls;
-      for(const w of walls){
-        if(doorIds.includes(w.id))continue;
-        if(w.kind==='gate'){
-          if(w.id==='south-rail')this.drawSplitGate(ctx,w,state);
-          else{
-            ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
-            ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
-          }
-        }else if(w.kind==='wall'){
-          ctx.fillStyle='#101e27';ctx.fillRect(w.x,w.y,w.w,w.h);ctx.strokeStyle='#314954';ctx.lineWidth=2;ctx.strokeRect(w.x,w.y,w.w,w.h);
-        }else{
-          ctx.fillStyle=w.kind==='machine'?'#1a2530':'#1b3038';ctx.strokeStyle=w.kind==='machine'?'#5a4c58':'#3b6268';ctx.lineWidth=2;rr(ctx,w.x,w.y,w.w,w.h,10);ctx.fill();ctx.stroke();
-          ctx.fillStyle='#75dace22';ctx.fillRect(w.x+10,w.y+8,w.w-20,4);
-        }
-      }
-      // rail 断电后从碰撞中移除，补上两片已滑开的门扇，避免门洞看起来凭空消失。
-      if(state.continuous&&state.powerOff)this.drawSouthGateOpen(ctx);
-      if(state.continuous)this.drawConnectors(ctx,state);
-      this.doorLayouts=[];
-      const bOpen=state.sequence?state.sequence.index>=3:!!(state.terminals.a&&state.terminals.b);
-      for(const [id,open] of [['a',state.access],['b',bOpen]]){
-        const d=level.walls.find(w=>w.id===doorIds[id==='a'?0:1]);if(!d)continue;
-        this.drawMainDoor(ctx,d,id,open);
-      }
-    }
-    drawSplitGate(ctx,w,state){
-      const gate=(C.deck&&C.deck.gate)||{};
-      const gapL=gate.leftEnd??494,gapR=gate.rightStart??706;
-      const paint=(x,width)=>{
-        if(width<=0)return;
-        ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,x,w.y,width,w.h,8);ctx.fill();ctx.stroke();
-        ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let sx=x+30;sx<x+width;sx+=42){ctx.beginPath();ctx.moveTo(sx,w.y+8);ctx.lineTo(sx,w.y+w.h-8);ctx.stroke();}
-      };
-      paint(gate.leftStart??20,gapL-(gate.leftStart??20));
-      paint(gapR,(gate.rightEnd??1180)-gapR);
-      // 端柱落在缺口两侧，碰撞仍由原 south-rail 负责，不改变可通行范围。
-      ctx.fillStyle=gate.postFill||'#253c47';ctx.strokeStyle='#3f5f6a';ctx.lineWidth=2;
-      const postW=gate.postW||10,postH=gate.postH||32;
-      for(const px of [gapL-8,gapR-2]){
-        rr(ctx,px,w.y-2,postW,postH,3);ctx.fill();ctx.stroke();
-      }
-      // 断电前中央门扇必须可见，否则缺口看起来开放但实际被 rail 挡住。
-      const closed=!(state.continuous&&state.powerOff);
-      if(!closed)return;
-      const mid=(gapL+gapR)/2,top=w.y+4,h=w.h-8;
-      const leaf=(x,width)=>{
-        if(width<=0)return;
-        const grad=ctx.createLinearGradient(x,top,x,top+h);
-        grad.addColorStop(0,'#243741');grad.addColorStop(.5,'#1a2933');grad.addColorStop(1,'#101c24');
-        ctx.fillStyle=grad;ctx.strokeStyle='#6e8d98';ctx.lineWidth=2;rr(ctx,x,top,width,h,3);ctx.fill();ctx.stroke();
-        ctx.save();ctx.beginPath();rr(ctx,x,top,width,h,3);ctx.clip();
-        ctx.strokeStyle='rgba(255,176,102,.16)';ctx.lineWidth=6;
-        for(let offset=-h;offset<width+h;offset+=24){ctx.beginPath();ctx.moveTo(x+offset,top+h);ctx.lineTo(x+offset+h,top);ctx.stroke();}
-        ctx.restore();
-      };
-      leaf(gapL+3,mid-gapL-5);
-      leaf(mid+2,gapR-mid-5);
-      ctx.strokeStyle='rgba(255,176,102,.62)';ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(mid,top+3);ctx.lineTo(mid,top+h-3);ctx.stroke();
-      ctx.fillStyle='rgba(255,176,102,.85)';circle(ctx,mid,top+h/2,2.2);ctx.fill();
-    }
-    drawSouthGateOpen(ctx){
-      const gate=(C.deck&&C.deck.gate)||{};
-      const gapL=gate.leftEnd??494,gapR=gate.rightStart??706,y=2864,h=20;
-      ctx.save();ctx.fillStyle='#132029';ctx.strokeStyle='#4d707b';ctx.lineWidth=2;
-      for(const x of [gapL+1,gapR-22]){rr(ctx,x,y,21,h,3);ctx.fill();ctx.stroke();}
-      ctx.strokeStyle='rgba(114,246,210,.4)';ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.moveTo(gapL+4,y+h/2);ctx.lineTo(gapL+19,y+h/2);ctx.moveTo(gapR-19,y+h/2);ctx.lineTo(gapR-4,y+h/2);ctx.stroke();
-      ctx.restore();
-    }
-    drawConnectors(ctx,state){
-      const open=state.powerOff,cx=600;
-      this.connectorStates={southOpen:open,northReturn:state.floor>1};
-      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-      // 南侧连接井：断电后原 rail 不再绘制，这里强调真实可通行的 200px 缺口。
-      if(open){
-        ctx.fillStyle='rgba(98,255,207,.07)';ctx.fillRect(500,2932,200,420);
-        ctx.strokeStyle='rgba(114,246,210,.5)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
-        ctx.beginPath();ctx.moveTo(500,2932);ctx.lineTo(500,3270);ctx.moveTo(700,2932);ctx.lineTo(700,3270);ctx.stroke();ctx.setLineDash([]);
-        for(const y of [2940,3020,3100,3180]){
-          ctx.fillStyle=`rgba(114,246,210,${.45+Math.sin(this.time*3+y)*.15})`;
-          ctx.beginPath();ctx.moveTo(cx-12,y);ctx.lineTo(cx+12,y);ctx.lineTo(cx,y+16);ctx.closePath();ctx.fill();
-        }
-      }
-      if(state.floor>1){
-        ctx.fillStyle='rgba(98,217,255,.055)';ctx.fillRect(500,-280,200,324);
-        ctx.strokeStyle='rgba(98,217,255,.42)';ctx.lineWidth=2;ctx.setLineDash([10,12]);
-        ctx.beginPath();ctx.moveTo(500,-260);ctx.lineTo(500,180);ctx.moveTo(700,-260);ctx.lineTo(700,180);ctx.stroke();ctx.setLineDash([]);
-        ctx.font='800 12px "Microsoft YaHei",sans-serif';ctx.fillStyle='#8fdfff';ctx.fillText('返回上一深度',cx,112);
-        ctx.fillStyle='rgba(143,223,255,.7)';
-        for(const y of [-190,-110,-30]){ctx.beginPath();ctx.moveTo(cx-10,y+12);ctx.lineTo(cx+10,y+12);ctx.lineTo(cx,y-4);ctx.closePath();ctx.fill();}
-      }
-      ctx.restore();
-    }
-    drawMainDoor(ctx,d,id,open){
-      const x=d.x,y=d.y,w=d.w,h=d.h,cx=x+w/2,cy=y+h/2;
+    drawGates(ctx,state){
+      const level=state.level||L,gate=level.gate;
+      if(!gate)return;
+      const door=gate.door,open=!!state.powerOff;
       const accent=open?'#63ffd0':'#ff9b55',rgb=open?'99,255,208':'255,139,78';
-      const code=id==='a'?'A-01':'B-02',label=id==='a'?'安检闸门':'双重解锁';
-      const status=open?'通 道 开 启':id==='a'?'安 检 锁 定':'终 端 锁 定';
+      const x=door.x,y=door.y,w=door.w,h=door.h,cx=x+w/2,cy=y+h/2;
       ctx.save();
-      // 门外地面警示带与导向箭头，和普通灰蓝墙体拉开色相。
-      ctx.fillStyle=`rgba(${rgb},.075)`;ctx.fillRect(x-18,y-20,w+36,10);ctx.fillRect(x-18,y+h+10,w+36,10);
-      ctx.fillStyle=`rgba(${rgb},.55)`;
-      for(const side of [-1,1]){
-        const yy=side<0?y-15:y+h+15;
-        for(let offset=-66;offset<=66;offset+=44){
-          ctx.save();ctx.translate(cx+offset,yy);if(side>0)ctx.rotate(Math.PI);
-          ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(11,4);ctx.lineTo(5,4);ctx.lineTo(5,7);ctx.lineTo(-5,7);ctx.lineTo(-5,4);ctx.lineTo(-11,4);ctx.closePath();ctx.fill();ctx.restore();
+      ctx.fillStyle=`rgba(${rgb},.07)`;
+      ctx.fillRect(x-24,y-18,w+48,10);ctx.fillRect(x-24,y+h+8,w+48,10);
+      ctx.fillStyle='#0a151d';ctx.strokeStyle=accent;ctx.lineWidth=3;
+      rr(ctx,x-10,y-8,w+20,h+16,9);ctx.fill();ctx.stroke();
+      ctx.fillStyle=open?'rgba(43,151,125,.12)':'#081118';ctx.fillRect(x+2,y+2,w-4,h-4);
+      ctx.save();rr(ctx,x+2,y+2,w-4,h-4,5);ctx.clip();
+      if(open){
+        ctx.fillStyle='rgba(99,255,208,.10)';ctx.fillRect(x+2,y+2,w-4,h-4);
+        ctx.strokeStyle='rgba(114,246,210,.42)';ctx.lineWidth=2;ctx.setLineDash([12,12]);
+        ctx.beginPath();ctx.moveTo(x+14,y+h/2);ctx.lineTo(x+w-14,y+h/2);ctx.stroke();ctx.setLineDash([]);
+        for(const offset of [-46,0,46]){
+          ctx.fillStyle=`rgba(114,246,210,${.5+Math.sin(this.time*4+offset)*.12})`;
+          ctx.beginPath();ctx.moveTo(cx+offset-13,cy-6);ctx.lineTo(cx+offset+13,cy-6);ctx.lineTo(cx+offset,cy+14);ctx.closePath();ctx.fill();
+        }
+      }else{
+        const grad=ctx.createLinearGradient(x,y,x,y+h);
+        grad.addColorStop(0,'#3b2b2b');grad.addColorStop(.5,'#241d22');grad.addColorStop(1,'#17171d');
+        ctx.fillStyle=grad;ctx.fillRect(x+4,y+4,w-8,h-8);
+        ctx.strokeStyle='#b87350';ctx.lineWidth=2;ctx.strokeRect(x+5,y+5,w-10,h-10);
+        ctx.strokeStyle='rgba(255,173,105,.25)';ctx.lineWidth=4;
+        for(let yy=y+15;yy<y+h-8;yy+=16){ctx.beginPath();ctx.moveTo(x+12,yy);ctx.lineTo(x+w-12,yy);ctx.stroke();}
+        ctx.strokeStyle='rgba(255,155,85,.6)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(cx,y+4);ctx.lineTo(cx,y+h-4);ctx.stroke();
+        ctx.fillStyle='#0b191f';ctx.strokeStyle=accent;ctx.lineWidth=2;
+        rr(ctx,cx-15,cy-9,30,22,5);ctx.fill();ctx.stroke();
+        ctx.fillStyle=accent;rr(ctx,cx-6,cy-1,12,9,2);ctx.fill();
+        ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy-1,5,Math.PI,0);ctx.stroke();
+      }
+      ctx.restore();
+      const hudTop=this.worldToScreen(cx,y).y<this.hudBottom+6;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      if(!hudTop&&this.safeTextPoint(cx,y-22,18)){
+        ctx.font=`900 ${this.worldFont(12)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle=open?'#baffe8':'#ffe0bd';
+        ctx.fillText(open?'安 全 通 道 开 启':'安 全 闸 门',cx,y-22);
+      }
+      if(this.safeTextPoint(cx,y+h+18,20)){
+        ctx.font=`800 ${this.worldFont(11)}px "Microsoft YaHei",sans-serif`;
+        if(open){ctx.fillStyle='rgba(155,255,225,.9)';ctx.fillText('继续向南 · 深度 '+String((state.sector||0)+2).padStart(2,'0'),cx,y+h+18);}
+        else{ctx.fillStyle='rgba(255,180,140,.9)';ctx.fillText('关闭区域电源后开启',cx,y+h+18);}
+      }
+      ctx.restore();
+      // 身后闸门在推进后闭合：允许镜头看到，但碰撞与视觉都表示无法回头。
+      if((state.sector||0)>0){
+        const py=door.y-C.stream.sectorHeight;
+        if(this.visible(cx,py,320)){
+          ctx.save();
+          ctx.fillStyle='#1a2229';ctx.strokeStyle='#5b6d77';ctx.lineWidth=2;
+          rr(ctx,x+2,py+2,w-4,h-4,5);ctx.fill();ctx.stroke();
+          ctx.strokeStyle='rgba(150,180,190,.28)';ctx.lineWidth=3;
+          for(let yy=py+10;yy<py+h-6;yy+=14){ctx.beginPath();ctx.moveTo(x+10,yy);ctx.lineTo(x+w-10,yy);ctx.stroke();}
+          ctx.fillStyle='#0b151b';ctx.fillRect(cx-2,py+4,4,h-8);
+          if(this.safeTextPoint(cx,py-12,18)){
+            ctx.textAlign='center';ctx.textBaseline='middle';
+            ctx.font=`800 ${this.worldFont(11)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(190,210,216,.7)';
+            ctx.fillText('已闭合 · 继续向下',cx,py-12);
+          }
+          ctx.restore();
         }
       }
-      // 厚重外门框：四角独立立柱和顶/底横梁。
-      ctx.shadowColor=`rgba(${rgb},.55)`;ctx.shadowBlur=open?12:16;
-      ctx.fillStyle='#0a151d';ctx.strokeStyle=accent;ctx.lineWidth=3;
-      rr(ctx,x-12,y-9,w+24,h+18,10);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-      ctx.strokeStyle=`rgba(${rgb},.42)`;ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(x-6,y+9);ctx.lineTo(x-6,y+h-9);ctx.moveTo(x+w+6,y+9);ctx.lineTo(x+w+6,y+h-9);ctx.stroke();
-      // 门洞在开门后清晰可见，不再绘制整面半透明门板。
-      ctx.fillStyle=open?'rgba(43,151,125,.13)':'#081118';ctx.fillRect(x+3,y+3,w-6,h-6);
-      ctx.save();rr(ctx,x+3,y+3,w-6,h-6,5);ctx.clip();
-      const slide=open?Math.min(w*.47,82):0;
-      for(const side of [-1,1]){
-        const panelW=w/2-5,px=side<0?x+5-slide:cx+slide;
-        if(open&&((side<0&&px+panelW<x+2)||(side>0&&px>x+w-2)))continue;
-        const grad=ctx.createLinearGradient(px,y,px,y+h);
-        grad.addColorStop(0,open?'#17493f':'#3b2b2b');grad.addColorStop(.5,open?'#10372f':'#241d22');grad.addColorStop(1,open?'#0d2a27':'#17171d');
-        ctx.fillStyle=grad;ctx.fillRect(px,y+5,panelW,h-10);
-        ctx.strokeStyle=open?'#4cbf9e':'#b87350';ctx.lineWidth=2;ctx.strokeRect(px+1,y+6,panelW-2,h-12);
-        // 门板加强筋与斜向警示纹。
-        ctx.strokeStyle=open?'rgba(112,255,214,.18)':'rgba(255,173,105,.23)';ctx.lineWidth=4;
-        for(let yy=y+17;yy<y+h-8;yy+=18){ctx.beginPath();ctx.moveTo(px+9,yy);ctx.lineTo(px+panelW-9,yy);ctx.stroke();}
-        ctx.save();ctx.globalAlpha=open?0.16:0.28;ctx.strokeStyle=accent;ctx.lineWidth=7;
-        for(let offset=-h;offset<panelW+h;offset+=28){ctx.beginPath();ctx.moveTo(px+offset,y+h);ctx.lineTo(px+offset+h,y);ctx.stroke();}ctx.restore();
-      }
-      ctx.restore();
-      // 中央锁具与门缝：锁定时醒目，开启后转为绿色门禁灯。
-      ctx.fillStyle='#071017';ctx.strokeStyle=accent;ctx.lineWidth=2;
-      rr(ctx,cx-43,y-14,86,27,7);ctx.fill();ctx.stroke();
-      // 门体文字不进入 HUD 覆盖区，避免透过半透明底板出现在计分行。
-      const textInHud=wy=>this.worldToScreen(cx,wy).y<this.hudBottom+6;
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='1000 14px monospace';ctx.fillStyle=accent;
-      if(!textInHud(y))ctx.fillText(code,cx,y);
-      ctx.beginPath();ctx.arc(cx,y+20,open?8:9,0,TAU);ctx.fillStyle='#0b191f';ctx.fill();ctx.stroke();
-      if(open){
-        ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(cx-5,y+20);ctx.lineTo(cx-1,y+24);ctx.lineTo(cx+6,y+16);ctx.lineWidth=2.5;ctx.strokeStyle=accent;ctx.stroke();
-      }else{
-        ctx.fillStyle=accent;rr(ctx,cx-5,y+19,10,8,2);ctx.fill();
-        ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,y+19,4,Math.PI,0);ctx.stroke();
-      }
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      if(!textInHud(cy+1)){
-        ctx.font='1000 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=open?'#baffe8':'#ffe0bd';ctx.fillText(label,cx,cy+1);
-      }
-      if(!textInHud(y+h+25)){
-        ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle=accent;ctx.fillText(status,cx,y+h+25);
-      }
-      // 两侧门禁灯柱，远处也能用颜色判断状态。
-      for(const sx of [x-15,x+w+15]){
-        ctx.fillStyle='#071016';rr(ctx,sx-5,cy-22,10,44,5);ctx.fill();
-        ctx.fillStyle=accent;ctx.shadowColor=accent;ctx.shadowBlur=10;rr(ctx,sx-2,cy-16,4,open?12:25,2);ctx.fill();ctx.shadowBlur=0;
-      }
-      ctx.restore();
-      this.doorLayouts.push({id:d.id,label,status,open,x,y,w,h,cx,cy});
     }
     drawNoise(ctx,state){
       const pulses=state.noise&&state.noise.pulses||[];
@@ -670,6 +646,7 @@
       const failed=state.status==='failed';
       this.terminalLabels=[];
       const placedLabelRects=[];
+      const controlRects=this.controlBounds.map(rect=>({left:rect.left-8,right:rect.right+8,top:rect.top-8,bottom:rect.bottom+8}));
       const objectiveId=RCurrent(state).id;
       const sortedNodes=[...list].sort((a,b)=>{
         const priority=t=>t.id===objectiveId?0:t.kind==='power'?1:1;
@@ -684,6 +661,13 @@
         const hudBottom=hud?hud.getBoundingClientRect().bottom:110;
         // 屏幕外实体的标签不强行绘制，避免从地图边缘钻入顶部 HUD。
         if(labelScreen.x<-30||labelScreen.x>this.W+30||labelScreen.y<hudBottom+34||labelScreen.y>this.H-120)continue;
+        // 图标本体、序号标记和标题一起避让摇杆/EMP/交互按钮：任一落进操作区就整块不画。
+        const iconRadius=Math.max(30,46*(this.camera.zoom||1));
+        const iconRect={left:labelScreen.x-iconRadius,right:labelScreen.x+iconRadius,
+          top:labelScreen.y-iconRadius,bottom:labelScreen.y+iconRadius};
+        const iconBlocked=controlRects.some(rect=>iconRect.right>rect.left&&iconRect.left<rect.right&&
+          iconRect.bottom>rect.top&&iconRect.top<rect.bottom);
+        if(iconBlocked||labelScreen.y+iconRadius>this.H-10)continue;
         const seqIndex=state.sequence?state.sequence.order.indexOf(t.id):-1;
         const current=!state.sequence||seqIndex===state.sequence.index;
         const color=done?'#72f6d2':t.kind==='power'?'#ff6570':current?'#ffd36a':'#78909a';
@@ -709,11 +693,7 @@
         const screen=this.worldToScreen(t.x,t.y);
         const clampedScreenX=Math.max(margin+maxTextWidth/2,Math.min(this.W-margin-maxTextWidth/2,screen.x));
         const labelX=this.camera.x+(clampedScreenX-this.W/2)/this.camera.zoom;
-        const controls=['#joystick','#btn-emp','#btn-interact'].map(selector=>{
-          const el=globalThis.document&&globalThis.document.querySelector(selector);
-          if(!el||el.classList.contains('hidden'))return null;
-          const r=el.getBoundingClientRect();return {left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8};
-        }).filter(Boolean);
+        const controls=controlRects;
         const placeLabel=offset=>{
           const top=screen.y+offset-18,bottom=screen.y+offset+(subtitle?27:5);
           const rect={left:clampedScreenX-maxTextWidth/2,right:clampedScreenX+maxTextWidth/2,top,bottom};
@@ -914,33 +894,12 @@
     drawParticles(ctx,dt){
       for(let i=this.particles.length-1;i>=0;i--){const p=this.particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;if(p.life<=0){this.particles.splice(i,1);continue;}ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;circle(ctx,p.x,p.y,3);ctx.fill();}ctx.globalAlpha=1;
     }
-    drawVictoryCinematic(ctx,state){
-      const top=108,areaH=Math.max(210,this.H*.31);
-      const g=ctx.createLinearGradient(0,top,0,top+areaH);g.addColorStop(0,'rgba(5,18,24,.1)');g.addColorStop(.55,'rgba(6,26,30,.72)');g.addColorStop(1,'rgba(4,15,21,.96)');
-      ctx.fillStyle=g;ctx.fillRect(22,top,this.W-44,areaH);
-      ctx.save();ctx.textAlign='center';ctx.font='900 12px sans-serif';ctx.fillStyle='#9dffe0';ctx.fillText('休眠舱开启 · 生命信号恢复',this.W/2,top+24);
-      const since=this.cinematicTime;
-      const cols=6,gapX=8,podW=Math.min(48,(this.W-70-gapX*(cols-1))/cols),rowGap=18;
-      const startX=(this.W-(podW*cols+gapX*(cols-1)))/2;
-      for(let row=0;row<3;row++){
-        const cinematic=this.getPodCinematic(row),open=cinematic.open,wake=cinematic.waking;
-        for(let col=0;col<cols;col++){
-          const x=startX+col*(podW+gapX),y=top+43+row*(48+rowGap),h=44;
-          ctx.fillStyle=open?'#17483e':'#152630';ctx.strokeStyle=open?'#7dffd0':'#35505b';ctx.lineWidth=1.5;
-          if(open){ctx.shadowColor='#63ffcb';ctx.shadowBlur=8;}
-          rr(ctx,x,y,podW,h,10);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-          if(wake){ctx.fillStyle='#d3ffed';circle(ctx,x+podW*.36,y+17,4.5);ctx.fill();ctx.beginPath();ctx.arc(x+podW*.36,y+29,8,Math.PI,0);ctx.fill();}
-          ctx.fillStyle=open?'#9dffdb':'#ff6570';circle(ctx,x+podW-8,y+9,2.5);ctx.fill();
-        }
-      }
-      ctx.restore();
-    }
     drawObjectiveArrow(ctx,state){
       const o=RCurrent(state),s=this.worldToScreen(o.x,o.y);
       const hud=globalThis.document&&globalThis.document.querySelector('.top-hud');
       const joy=globalThis.document&&globalThis.document.querySelector('#joystick');
       const top=Math.max(150,(hud?hud.getBoundingClientRect().bottom:100)+48);
-      const bottom=Math.max(top+70,(joy?joy.getBoundingClientRect().top:this.H-150)-82);
+      const bottom=Math.max(top+70,Math.min((joy?joy.getBoundingClientRect().top:this.H-150)-82,this.controlTop()-70));
       this.arrowLayout={top,bottom,visible:false};
       if(state.cover&&state.cover.taunt&&state.time<(state.cover.tauntUntil||0))return;
       if(s.x>55&&s.x<this.W-55&&s.y>top+18&&s.y<bottom){

@@ -81,6 +81,7 @@ h2{margin:8px 0 0;font-size:27px;letter-spacing:9px;color:var(--amber);text-shad
 .menu-content>.primary-button{margin-top:0}.menu-content>#btn-continue:not(.hidden)+#btn-start{margin-top:12px}
 .menu-foot{margin:14px 0 0;color:#617d88;font-size:9px}
 .menu-record{margin:8px 0 0;color:var(--mint);font-size:10px;font-weight:800;letter-spacing:.5px}
+.menu-notice{margin:10px 0 0;padding:8px 11px;max-width:88%;border:1px solid #ffd36a55;border-radius:9px;background:#2a2110dd;color:#ffe6a8;font-size:10px;line-height:1.55;font-weight:700}
 .modal-screen{background:rgba(2,7,12,.82);backdrop-filter:blur(8px)}
 .modal-card{width:100%;max-height:100%;overflow:auto;padding:25px 21px 18px;border:1px solid #80e6d344;border-radius:23px;background:linear-gradient(160deg,#142b36f5,#09151ff8);box-shadow:0 24px 70px #000b,inset 0 1px #ffffff12;text-align:center}
 .modal-card h2{font-size:28px;letter-spacing:2px;color:#effcf8;margin:0 0 16px}
