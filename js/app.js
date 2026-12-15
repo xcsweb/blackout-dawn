@@ -83,7 +83,7 @@
     $('btn-start').classList.toggle('secondary-button',canContinue);
     $('btn-start').classList.toggle('primary-button',!canContinue);
     if(canContinue)$('btn-continue').textContent=`继续深入 · 深度 ${depthLabel(run.depth||run.sector+1)}`;
-    $('menu-record').textContent=`最高分 ${formatScore(settings.bestScore)} · 最深 ${settings.deepest||1} 层 · 最高 ${settings.bestCombo} 连击`;
+    $('menu-record').textContent=`最高分 ${formatScore(settings.bestScore)} · 最深深度 ${settings.deepest||1} · 最高 ${settings.bestCombo} 连击`;
     const notice=$('menu-notice');
     if(notice){notice.textContent=incompatibleNotice;notice.classList.toggle('hidden',!incompatibleNotice);}
   }
@@ -122,7 +122,7 @@
     sessionToken++;testInput=null;autoDescend=false;
     renderer.cinematicTime=0;renderer.particles=[];renderer.floatingTexts=[];renderer.shake=0;
     hideScreens();show('hud');input.reset();acc=0;last=performance.now();lastHud=0;lastSaveAt=last;
-    renderer.setWorld(world);renderer.focus(state.player.x,state.player.y,true);renderer.prewarm(state);renderer.clampCamera(state);
+    renderer.setWorld(world);renderer.focus(state.player.x,state.player.y,true);renderer.prewarm(state,true);renderer.clampCamera(state);renderer.measureControls();
     saveProgress();
     if(settings.music)audio.ensure();
     const hint=$('control-hint');if(hint)hint.classList.toggle('hidden',!!localStorageGet('blackout-hint'));
@@ -162,16 +162,16 @@
     sessionToken++;testInput=null;autoDescend=false;
     renderer.cinematicTime=0;renderer.particles=[];renderer.floatingTexts=[];renderer.shake=0;
     hideScreens();show('hud');input.reset();
-    renderer.setWorld(world);renderer.focus(state.player.x,state.player.y,true);renderer.prewarm(state);renderer.clampCamera(state);
+    renderer.setWorld(world);renderer.focus(state.player.x,state.player.y,true);renderer.prewarm(state,true);renderer.clampCamera(state);renderer.measureControls();
     last=performance.now();acc=0;lastSaveAt=performance.now();updateHud(true);
     toast(`已恢复：深度 ${depthLabel(state.depth)} · ${checkpointLabel()}`,2600,'intro');
     return state;
   }
   function incompatibleReset(){
     settings.run=null;
-    incompatibleNotice='检测到旧版分段地图存档，无法映射到无限画布；已重置进行中的一局，最高纪录保留。';
+    incompatibleNotice='本局地图版本不一致，已重置进行中的一局，纪录保留。';
     save();refreshMenu();
-    return startNewRun('旧存档不兼容 · 已从深度 01 重新潜入');
+    return startNewRun('本局地图版本不一致 · 已从深度 01 重新潜入');
   }
   function startGame(useSaved){return useSaved?continueRun():startNewRun();}
 
@@ -259,7 +259,7 @@
         $('fail-round').textContent=state.depth;
         $('fail-combo').textContent=arcade?arcade.maxCombo:0;$('fail-chips').textContent=arcade?arcade.chips:0;
         $('fail-time').textContent=formatTime(arcade?arcade.totalTime:state.runTime);
-        $('fail-best').textContent=`最佳 ${formatScore(record.bestScore)} · 最深 ${settings.deepest} 层 · 最高 ${record.bestCombo} 连击`;
+        $('fail-best').textContent=`最佳 ${formatScore(record.bestScore)} · 最深深度 ${settings.deepest} · 最高 ${record.bestCombo} 连击`;
         $('fail-record').classList.toggle('hidden',!record.newRecord);
         $('fail-taunt').textContent=e.taunt?`“${e.taunt}”`:'';$('fail-taunt').classList.toggle('hidden',!e.taunt);
         show('fail-screen');input.reset();
@@ -433,10 +433,10 @@
     const canvas=$('game');renderer=new window.BlackoutRenderer(canvas);input=new window.BlackoutInput(canvas);audio=new window.BlackoutAudio(settings);bind();
     previewWorld=G.createWorld({seed:'menu-preview'});
     state=R.start({level:previewWorld.sectorLevel(0),world:previewWorld,sector:0,seed:'menu-preview'});
-    renderer.setWorld(previewWorld);renderer.focus(state.player.x,state.player.y+260,true);renderer.prewarm(state);renderer.clampCamera(state);
+    renderer.setWorld(previewWorld);renderer.focus(state.player.x,state.player.y+260,true);renderer.prewarm(state,true);renderer.clampCamera(state);
     renderer.draw(state,0);state=null;
     if(settings.run&&!canContinueRun(settings.run)){
-      incompatibleNotice='检测到旧版分段地图存档，无法映射到无限画布；已重置进行中的一局，最高纪录保留。';
+      incompatibleNotice='本局地图版本不一致，已重置进行中的一局，纪录保留。';
       settings.run=null;save();
     }
     refreshMenu();
@@ -452,7 +452,7 @@
       step:seconds=>{if(!state)return;for(let i=0;i<Math.round(seconds*30)&&state.status==='playing';i++)handleEvents(R.step(state,testInput||input.vector(),C.step));updateHud(true);},
       setTestInput:value=>{testInput=value?{x:value.x||0,y:value.y||0,interact:!!value.interact}:null;},
       autoDescendForTest:on=>{autoDescend=!!on;autoPath=null;autoRepath=0;testInput=on?{x:0,y:1}:null;},
-      teleportForTest:(x,y)=>{if(!state||!R.walkableAt(state,x,y))throw new Error('目标点不可行走');state.player.x=x;state.player.y=y;state.player.prevX=x;state.player.prevY=y;renderer.focus(x,y,true);renderer.prewarm(state);},
+      teleportForTest:(x,y)=>{if(!state||!R.walkableAt(state,x,y))throw new Error('目标点不可行走');state.player.x=x;state.player.y=y;state.player.prevX=x;state.player.prevY=y;renderer.focus(x,y,true);renderer.prewarm(state,true);},
       completeForTest:id=>{const t=[...state.level.terminals,...(state.level.stabilizers||[])].find(t=>t.id===id);if(!t)throw new Error('unknown target');const changed=R.completeInteraction(state,t);if(changed)handleEvents(state.events.splice(0));updateHud(true);return changed;},
       completeSectorForTest:autoCompleteSectorForTest,
       fastDescendForTest:count=>{
@@ -476,7 +476,7 @@
       generateWorld:seed=>G.createWorld({seed}),
       sectorLevel:value=>state?state.world.sectorLevel(value):null,
       audioController:audio,
-      version:'infinite-canvas'
+      version:'infinite-canvas-dev24'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }

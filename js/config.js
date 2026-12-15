@@ -18,7 +18,7 @@
       pathWindowHeight:2200,pathQuantize:500,pathCell:34,
       guardSleepDistance:1050,guardWakeDistance:980,
       chunkCacheCap:6,chunkKeepChunks:3,chunkPreloadAhead:2,chunkPreloadBehind:1,
-      sectorCacheCap:5,terrainScale:1},
+      sectorCacheCap:5,terrainScale:1,maxDpr:1.2,chunkBuildBudgetMs:6},
     deck:{top:0,left:64,right:1136,gridOrigin:64,
       gradient:[[0,'#0d1c25'],[.55,'#0f1b23'],[1,'#111820']]},
     chips:{empAmount:1,empOverflowScore:100,hasteMultiplier:1.25,hasteSeconds:5},

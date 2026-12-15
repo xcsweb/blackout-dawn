@@ -13,7 +13,8 @@
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.W=390;this.H=844;this.dpr=1;this.time=0;
       this.camera={x:600,y:420,zoom:1};this.focusY=null;this.particles=[];this.floatingTexts=[];this.shake=0;
       this.world=null;this.chunks=new Map();this.chunkBytes=0;this.chunkBuilds=0;
-      this.chunkPaintMs=0;this.chunkPaintMaxMs=0;
+      this.chunkPaintMs=0;this.chunkPaintMaxMs=0;this.chunkQueue=[];this.chunkQueued=new Set();
+      this.controlBounds=[];this.hudBottom=110;
       this.cinematicTime=0;this.gridOriginY=C.deck.gridOrigin||64;
       this.renderTime=0;this.interpolation=1;this.playerRender={x:600,y:250,angle:-Math.PI/2};this.guardRender=new Map();this.lastState=null;
       this.lightingMode='warning';this.powerCenter={x:600,y:0};
@@ -21,7 +22,7 @@
     }
     resize(){
       const vw=globalThis.innerWidth||390,vh=globalThis.innerHeight||844;
-      this.W=Math.min(vw,520);this.H=vh;this.dpr=Math.min(globalThis.devicePixelRatio||1,2);
+      this.W=Math.min(vw,520);this.H=vh;this.dpr=Math.min(globalThis.devicePixelRatio||1,C.stream.maxDpr||1.5);
       const stage=globalThis.document&&globalThis.document.getElementById('stage');
       if(stage){stage.style.width=this.W+'px';stage.style.height=this.H+'px';}
       this.canvas.width=Math.round(this.W*this.dpr);this.canvas.height=Math.round(this.H*this.dpr);
@@ -30,7 +31,28 @@
       // 视野锥必须整段落在屏幕内：按画布宽度和守卫视距反推缩放，避免屏外发现。
       this.baseZoom=this.fitZoom();
       this.camera.zoom=this.baseZoom;
+      this.measureControls();
       this.clampCamera();
+    }
+    measureControls(){
+      this.controlBounds=[];
+      if(!globalThis.document)return;
+      const canvasRect=this.canvas.getBoundingClientRect();
+      for(const selector of ['#joystick','#btn-emp','#btn-interact','.action-cluster']){
+        const el=document.querySelector(selector);
+        if(!el||el.classList.contains('hidden'))continue;
+        const rect=el.getBoundingClientRect();
+        if(rect.width<=0||rect.height<=0)continue;
+        this.controlBounds.push({left:rect.left-canvasRect.left,right:rect.right-canvasRect.left,
+          top:rect.top-canvasRect.top,bottom:rect.bottom-canvasRect.top});
+      }
+    }
+    inControlZone(x,y,pad){
+      pad=pad||0;
+      return this.controlBounds.some(rect=>x+pad>rect.left&&x-pad<rect.right&&y+pad>rect.top&&y-pad<rect.bottom);
+    }
+    controlTop(){
+      return this.controlBounds.length?Math.min(...this.controlBounds.map(rect=>rect.top)):this.H*.8;
     }
     fitZoom(){
       const cfg=C.camera||{},span=C.guard.vision*(C.guard.chaseVision||1)+(cfg.visionPadding||0);
@@ -308,19 +330,49 @@
         this.chunkBytes-=entry.bytes;this.chunks.delete(index);
       }
     }
-    prewarm(state){
+    requestChunk(index,front){
+      if(!this.world||this.chunks.has(index)||this.chunkQueued.has(index))return;
+      this.chunkQueued.add(index);
+      if(front)this.chunkQueue.unshift(index);else this.chunkQueue.push(index);
+    }
+    processChunkQueue(){
+      if(!this.world||!this.chunkQueue.length)return 0;
+      const budget=C.stream.chunkBuildBudgetMs||6;
+      const started=globalThis.performance?performance.now():0;
+      let built=0;
+      while(this.chunkQueue.length&&built<1){
+        const index=this.chunkQueue.shift();
+        this.chunkQueued.delete(index);
+        if(this.chunks.has(index))continue;
+        if(Math.abs(index-Math.floor(this.camera.y/C.stream.chunkHeight))>C.stream.chunkKeepChunks+1)continue;
+        this.ensureChunk(index);built++;
+        if(globalThis.performance&&performance.now()-started>=budget)break;
+      }
+      return built;
+    }
+    visibleChunkRange(){
+      const focus=this.focusY||this.H*.42,zoom=this.camera.zoom||1;
+      const top=this.camera.y-focus/zoom-120,bottom=this.camera.y+(this.H-focus)/zoom+120;
+      return [Math.floor(top/C.stream.chunkHeight),Math.floor(bottom/C.stream.chunkHeight)];
+    }
+    prewarm(state,urgent){
       if(!this.world||!state)return;
       const center=Math.floor(state.player.y/C.stream.chunkHeight);
       this._prewarmAt=state.player.y;
       const behind=C.stream.chunkPreloadBehind||1,ahead=C.stream.chunkPreloadAhead||2;
-      for(let index=center-behind;index<=center+ahead;index++)this.ensureChunk(index);
+      if(urgent){
+        // 只在对局载入/恢复时同步烘焙当前屏面，之后所有块都走每帧预算队列。
+        const [first,last]=this.visibleChunkRange();
+        for(let index=first;index<=last;index++)this.ensureChunk(index);
+      }
+      for(let index=center-behind;index<=center+ahead;index++)this.requestChunk(index);
       this.evictChunks(center);
     }
     buildTerrain(state){this.prewarm(state);}
     memoryStats(){
       return {chunks:this.chunks.size,chunkBytes:this.chunkBytes,chunkCapBytes:(C.stream.chunkCacheCap||6)*C.world.w*C.stream.chunkHeight*4,
         chunkBuilds:this.chunkBuilds,paintMsAvg:this.chunkBuilds?this.chunkPaintMs/this.chunkBuilds:0,paintMsMax:this.chunkPaintMaxMs,
-        sectorCache:this.world?this.world.cacheSize():0};
+        queue:this.chunkQueue.length,sectorCache:this.world?this.world.cacheSize():0};
     }
     draw(state,dt,alpha){
       const delta=Number.isFinite(dt)?dt:0;
@@ -345,12 +397,15 @@
       if(this.world){
         const focus=this.focusY||this.H*.42,zoom=this.camera.zoom||1;
         if(this._prewarmAt==null||Math.abs(state.player.y-this._prewarmAt)>C.stream.chunkHeight*.5)this.prewarm(state);
+        if(!this.controlBounds.length)this.measureControls();
         const top=this.camera.y-focus/zoom-80,bottom=this.camera.y+(this.H-focus)/zoom+80;
         const first=Math.floor(top/C.stream.chunkHeight),last=Math.floor(bottom/C.stream.chunkHeight);
         for(let index=first;index<=last;index++){
-          const canvas=this.ensureChunk(index);
-          if(canvas)ctx.drawImage(canvas,0,index*C.stream.chunkHeight);
+          const entry=this.chunks.get(index);
+          if(entry)ctx.drawImage(entry.canvas,0,index*C.stream.chunkHeight);
+          else this.requestChunk(index,true);
         }
+        this.processChunkQueue();
         this.evictChunks(Math.floor(this.camera.y/C.stream.chunkHeight));
       }else this.drawFallbackFloor(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);
@@ -444,6 +499,13 @@
       ctx.restore();
     }
     visible(x,y,pad=160){const s=this.worldToScreen(x,y);return s.x>-pad&&s.x<this.W+pad&&s.y>-pad&&s.y<this.H+pad;}
+    worldFont(px){return px/Math.max(.2,this.camera.zoom);}
+    safeTextPoint(x,y,pad=14){
+      const s=this.worldToScreen(x,y);
+      if(s.x<26||s.x>this.W-26||s.y<this.hudBottom+12||s.y>this.H-16)return null;
+      if(this.inControlZone(s.x,s.y,pad))return null;
+      return s;
+    }
     drawHides(ctx,state){
       const cover=state.cover||{},activeId=cover.id,status=state.player.hidden?cover.status:null;
       const palette=status==='exposed'?{rgb:'255,95,104',text:'已被目击',sub:'守卫知道你在这里'}
@@ -517,16 +579,14 @@
       ctx.restore();
       const hudTop=this.worldToScreen(cx,y).y<this.hudBottom+6;
       ctx.textAlign='center';ctx.textBaseline='middle';
-      if(!hudTop){
-        ctx.font='900 13px "Microsoft YaHei",sans-serif';ctx.fillStyle=open?'#baffe8':'#ffe0bd';
+      if(!hudTop&&this.safeTextPoint(cx,y-22,18)){
+        ctx.font=`900 ${this.worldFont(12)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle=open?'#baffe8':'#ffe0bd';
         ctx.fillText(open?'安 全 通 道 开 启':'安 全 闸 门',cx,y-22);
       }
-      if(open){
-        ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle='rgba(155,255,225,.9)';
-        ctx.fillText('继续向南 · 深度 '+String((state.sector||0)+2).padStart(2,'0'),cx,y+h+18);
-      }else{
-        ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle='rgba(255,180,140,.9)';
-        ctx.fillText('关闭区域电源后开启',cx,y+h+18);
+      if(this.safeTextPoint(cx,y+h+18,20)){
+        ctx.font=`800 ${this.worldFont(11)}px "Microsoft YaHei",sans-serif`;
+        if(open){ctx.fillStyle='rgba(155,255,225,.9)';ctx.fillText('继续向南 · 深度 '+String((state.sector||0)+2).padStart(2,'0'),cx,y+h+18);}
+        else{ctx.fillStyle='rgba(255,180,140,.9)';ctx.fillText('关闭区域电源后开启',cx,y+h+18);}
       }
       ctx.restore();
       // 身后闸门在推进后闭合：允许镜头看到，但碰撞与视觉都表示无法回头。
@@ -539,8 +599,9 @@
           ctx.strokeStyle='rgba(150,180,190,.28)';ctx.lineWidth=3;
           for(let yy=py+10;yy<py+h-6;yy+=14){ctx.beginPath();ctx.moveTo(x+10,yy);ctx.lineTo(x+w-10,yy);ctx.stroke();}
           ctx.fillStyle='#0b151b';ctx.fillRect(cx-2,py+4,4,h-8);
-          if(this.worldToScreen(cx,py).y>this.hudBottom+8){
-            ctx.textAlign='center';ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle='rgba(190,210,216,.7)';
+          if(this.safeTextPoint(cx,py-12,18)){
+            ctx.textAlign='center';ctx.textBaseline='middle';
+            ctx.font=`800 ${this.worldFont(11)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(190,210,216,.7)';
             ctx.fillText('已闭合 · 继续向下',cx,py-12);
           }
           ctx.restore();
@@ -595,6 +656,8 @@
         const hudBottom=hud?hud.getBoundingClientRect().bottom:110;
         // 屏幕外实体的标签不强行绘制，避免从地图边缘钻入顶部 HUD。
         if(labelScreen.x<-30||labelScreen.x>this.W+30||labelScreen.y<hudBottom+34||labelScreen.y>this.H-120)continue;
+        // 交互图标和标题不压到摇杆/EMP；落进操作区就整块跳过，下一帧靠近后再显示。
+        if(this.inControlZone(labelScreen.x,labelScreen.y,48))continue;
         const seqIndex=state.sequence?state.sequence.order.indexOf(t.id):-1;
         const current=!state.sequence||seqIndex===state.sequence.index;
         const color=done?'#72f6d2':t.kind==='power'?'#ff6570':current?'#ffd36a':'#78909a';
@@ -830,7 +893,7 @@
       const hud=globalThis.document&&globalThis.document.querySelector('.top-hud');
       const joy=globalThis.document&&globalThis.document.querySelector('#joystick');
       const top=Math.max(150,(hud?hud.getBoundingClientRect().bottom:100)+48);
-      const bottom=Math.max(top+70,(joy?joy.getBoundingClientRect().top:this.H-150)-82);
+      const bottom=Math.max(top+70,Math.min((joy?joy.getBoundingClientRect().top:this.H-150)-82,this.controlTop()-70));
       this.arrowLayout={top,bottom,visible:false};
       if(state.cover&&state.cover.taunt&&state.time<(state.cover.tauntUntil||0))return;
       if(s.x>55&&s.x<this.W-55&&s.y>top+18&&s.y<bottom){
