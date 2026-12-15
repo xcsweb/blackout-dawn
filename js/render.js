@@ -34,6 +34,22 @@
       const fit=this.W/Math.max(1,span*2);
       return Math.max(cfg.minZoom||.5,Math.min(cfg.maxZoom||1,fit));
     }
+    playArea(hudBottom){
+      // 可视游玩区域：HUD 下沿到摇杆/EMP 所在底部操作区之间，玩家固定在其中点。
+      const cfg=C.camera||{};
+      let controlTop=0;
+      if(globalThis.document){
+        for(const selector of ['.joystick','.action-cluster']){
+          const el=globalThis.document.querySelector(selector);
+          if(!el||el.classList.contains('hidden'))continue;
+          const rect=el.getBoundingClientRect();
+          if(rect.height>0&&rect.top>hudBottom+40)controlTop=controlTop?Math.min(controlTop,rect.top):rect.top;
+        }
+      }
+      if(!controlTop||controlTop<=hudBottom+80)controlTop=this.H*(cfg.playBottomRatio||.8);
+      const pad=cfg.playAreaPad||8;
+      return {bottom:controlTop-pad,center:(hudBottom+controlTop)/2};
+    }
     focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.camera.zoom=this.baseZoom||this.fitZoom();this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
     interpolatePosition(entity,alpha){
       const x=Number.isFinite(entity.prevX)?entity.prevX:entity.x,y=Number.isFinite(entity.prevY)?entity.prevY:entity.y;
@@ -116,12 +132,19 @@
       }else{
         // 正常游戏时缩放由 draw 里的威胁取景平滑给出，这里不再强制回到基础缩放。
         z=this.camera.zoom||this.baseZoom||1;
-        focusY=this.H*(C.camera.focusRatio||.42);
-        if(hudBottom>0)focusY=Math.max(focusY,hudBottom+(C.camera.hudGap||110));
+        const area=this.playArea(hudBottom);
+        this.playBottom=area.bottom;
+        focusY=area.center;
       }
       focusY=failed?Math.max(hudBottom+20,Math.min(this.H*.6,focusY)):Math.max(this.H*.3,Math.min(this.H*.62,focusY));
       this.focusY=focusY;this.hudBottom=hudBottom;
       if(failed)return;
+      if(C.camera.centerLock!==false&&state&&!state.won){
+        // 常态镜头锁定玩家：不再为锥体或包围盒做任何横向/纵向平移。
+        const anchor=this.playerRender||state.player;
+        this.camera.x=anchor.x;this.camera.y=anchor.y;
+        return;
+      }
       const halfW=this.W/(2*z),bottom=(this.H-focusY)/z;
       const bounds=this.worldBounds||{top:0,bottom:C.world.h};
       // 顶部允许镜头多走一点，让世界顶端停在 HUD 下沿而不是屏幕顶端，避免玩家贴墙时被 HUD 盖住。
@@ -135,49 +158,42 @@
       this.camera.y=minY>maxY?(bounds.top+bounds.bottom)/2:Math.max(minY,Math.min(maxY,this.camera.y));
     }
     threatFrame(state,p){
-      // 玩家 + 附近守卫锥体整体取景：巡逻锥体贴到屏幕边缘时优先平移镜头，确实放不下才缩小。
+      // 玩家锁定中心后，只用缩放把视野内守卫本体与锥体纳入画面，不再平移镜头找包围盒。
       const cfg=C.camera||{};
       const z=this.camera.zoom||this.baseZoom||1,focus=this.focusY||this.H*(cfg.focusRatio||.42);
       const viewPad=cfg.patrolViewPad||12;
       const view={
-        left:this.camera.x-this.W/(2*z)-viewPad,right:this.camera.x+this.W/(2*z)+viewPad,
-        top:this.camera.y-focus/z-viewPad,bottom:this.camera.y+(this.H-focus)/z+viewPad
+        left:p.x-this.W/(2*z)-viewPad,right:p.x+this.W/(2*z)+viewPad,
+        top:p.y-focus/z-viewPad,bottom:p.y+(this.H-focus)/z+viewPad
       };
-      const pts=[{x:p.x,y:p.y}];
-      let hasChaser=false;
+      const bodyPad=cfg.centerBodyPad||24;
+      let minX=p.x,maxX=p.x,minY=p.y,maxY=p.y,count=0,hasChaser=false,hasSeen=false;
       for(const g of state.guards){
         if(g.mode==='offline'||g.stun>0)continue;
         const isChaser=g.mode==='chase';
-        if(!isChaser&&!this.visible(g.x,g.y,360))continue;
+        const seen=R.canSee(state,g);
         const gp=this.guardRender.get(g.id)||g;
         const rays=R.visionRays(state,{...g,x:gp.x,y:gp.y},C.guard.visionRays);
-        let minX=gp.x,maxX=gp.x,minY=gp.y,maxY=gp.y;
-        for(const ray of rays){minX=Math.min(minX,ray.x);maxX=Math.max(maxX,ray.x);minY=Math.min(minY,ray.y);maxY=Math.max(maxY,ray.y);}
-        if(!isChaser){
-          const visible=maxX>view.left&&minX<view.right&&maxY>view.top&&minY<view.bottom;
-          // 视口里出现的巡逻锥体整体纳入取景；锥体完整在画面内后仍保留，避免镜头在边缘反复进退。
-          if(!visible)continue;
-        }
-        hasChaser=hasChaser||isChaser;
-        pts.push({x:gp.x,y:gp.y});
-        for(const ray of rays)pts.push({x:ray.x,y:ray.y});
+        let gMinX=gp.x-bodyPad,gMaxX=gp.x+bodyPad,gMinY=gp.y-bodyPad,gMaxY=gp.y+bodyPad;
+        for(const ray of rays){gMinX=Math.min(gMinX,ray.x);gMaxX=Math.max(gMaxX,ray.x);gMinY=Math.min(gMinY,ray.y);gMaxY=Math.max(gMaxY,ray.y);}
+        const intersects=gMaxX>view.left&&gMinX<view.right&&gMaxY>view.top&&gMinY<view.bottom;
+        // 能看见玩家的守卫必须纳入取景；其余只纳入画面中已出现的锥体，避免为屏外巡逻锥持续缩小。
+        if(!seen&&!intersects)continue;
+        count++;hasChaser=hasChaser||isChaser;hasSeen=hasSeen||seen;
+        minX=Math.min(minX,gMinX);maxX=Math.max(maxX,gMaxX);
+        minY=Math.min(minY,gMinY);maxY=Math.max(maxY,gMaxY);
       }
-      if(pts.length===1)return null;
-      const pad=hasChaser?(cfg.threatFramePad||26):(cfg.patrolFramePad||22),margin=cfg.threatMargin||14;
-      let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-      for(const pt of pts){minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);}
-      minX-=pad;maxX+=pad;minY-=pad;maxY+=pad;
-      const bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
-      const availW=this.W-margin*2,availH=this.H-(this.hudBottom||0)-margin*2;
-      const fit=Math.min(availW/bw,availH/bh);
-      const minZoom=hasChaser?(cfg.threatMinZoom||.34):(cfg.patrolMinZoom||.46);
+      if(!count)return null;
+      const margin=cfg.centerMargin||12;
+      const top=this.hudBottom||0,bottom=this.playBottom||this.H;
+      const halfW=Math.max(1,this.W/2-margin);
+      const topAvail=Math.max(24,focus-top-margin),bottomAvail=Math.max(24,bottom-focus-margin);
+      // 四向分别按玩家到包围盒边缘的距离计算上限，取最紧的一侧，保证玩家仍居中。
+      const fit=Math.min(halfW/Math.max(1,p.x-minX),halfW/Math.max(1,maxX-p.x),
+        topAvail/Math.max(1,p.y-minY),bottomAvail/Math.max(1,maxY-p.y));
+      const minZoom=hasChaser?(cfg.centerChaseMinZoom||.45):(cfg.centerMinZoom||.48);
       const zoom=Math.max(minZoom,Math.min(this.baseZoom||1,fit));
-      // 把整体包围盒放到 HUD 与屏幕下沿之间的可用区域中心，而不是固定到玩家焦点。
-      let screenFocus=this.H*(cfg.focusRatio||.42);
-      if(this.hudBottom>0)screenFocus=Math.max(screenFocus,this.hudBottom+(cfg.hudGap||110));
-      screenFocus=Math.max(this.H*.3,Math.min(this.H*.62,screenFocus));
-      const centerY=(minY+maxY)/2-(((this.hudBottom||0)+this.H)/2-screenFocus)/zoom;
-      return {x:(minX+maxX)/2,y:centerY,zoom};
+      return {zoom,hasChaser,seen:hasSeen};
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
@@ -224,12 +240,15 @@
       const renderPlayer=this.updateRenderTransform(state,delta,Number.isFinite(alpha)?Math.max(0,Math.min(1,alpha)):1);
       const cinematic=state.powerOff&&state.powerOffAt!=null&&!state.continuous;
       const power=(state.level||L).terminals.find(t=>t.kind==='power')||{x:600,y:2700};
-      let focusX=cinematic?power.x:renderPlayer.x,focusWorldY=cinematic?2880:renderPlayer.y;
       const threat=!cinematic&&state.status!=='failed'?this.threatFrame(state,renderPlayer):null;
-      if(threat){focusX=threat.x;focusWorldY=threat.y;}
       if(state.status!=='failed'){
-        this.camera.x+=(focusX-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
-        this.camera.y+=(focusWorldY-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+        if(cinematic){
+          this.camera.x+=(power.x-this.camera.x)*Math.min(1,delta*(C.camera.follow||7));
+          this.camera.y+=(2880-this.camera.y)*Math.min(1,delta*(C.camera.follow||7));
+        }else{
+          // 玩家固定在可视区域中心，镜头不做任何取景平移。
+          this.camera.x=renderPlayer.x;this.camera.y=renderPlayer.y;
+        }
         const targetZoom=threat?threat.zoom:this.baseZoom||this.camera.zoom;
         this.camera.zoom+=(targetZoom-this.camera.zoom)*Math.min(1,delta*5);
       }
@@ -238,6 +257,7 @@
       ctx.save();
       const sx=this.shake?(Math.random()-.5)*this.shake:0,sy=this.shake?(Math.random()-.5)*this.shake:0;
       ctx.translate(this.W/2+sx,(this.focusY||this.H*.42)+sy);ctx.scale(this.camera.zoom,this.camera.zoom);ctx.translate(-this.camera.x,-this.camera.y);
+      this.drawOuterFloor(ctx);
       if(this.terrain)ctx.drawImage(this.terrain,0,0);else this.drawFallbackFloor(ctx);
       if(state.powerOff)this.drawSafeLighting(ctx,power);else this.drawWarningLighting(ctx,power);
       this.drawPods(ctx,state);
@@ -262,6 +282,20 @@
       }
       if(state.emp.flash>0){ctx.fillStyle=`rgba(104,225,255,${state.emp.flash*.2})`;ctx.fillRect(0,0,this.W,this.H);}
       if(state.alert>65){const a=(state.alert-65)/35*(.12+.04*Math.sin(this.time*8));const g=ctx.createRadialGradient(this.W/2,this.H/2,this.H*.25,this.W/2,this.H/2,this.H*.7);g.addColorStop(0,'rgba(255,40,50,0)');g.addColorStop(1,`rgba(255,40,50,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,this.W,this.H);}
+    }
+    drawOuterFloor(ctx){
+      // 镜头锁定玩家后会在地图上下边界外露出画面，用同风格地板延伸填满，避免出现黑边。
+      const z=this.camera.zoom||1,focus=this.focusY||this.H*.42;
+      const top=this.camera.y-focus/z-40,bottom=this.camera.y+(this.H-focus)/z+40;
+      const left=this.camera.x-this.W/(2*z)-60,right=this.camera.x+this.W/(2*z)+60;
+      ctx.save();
+      ctx.fillStyle='#0b1a23';ctx.fillRect(left,top,right-left,bottom-top);
+      ctx.strokeStyle='rgba(103,205,211,.08)';ctx.lineWidth=1;ctx.beginPath();
+      const startX=80+48*Math.floor((left-80)/48);
+      for(let x=startX;x<right;x+=48){ctx.moveTo(x,top);ctx.lineTo(x,bottom);}
+      const startY=64+48*Math.floor((top-64)/48);
+      for(let y=startY;y<bottom;y+=48){ctx.moveTo(left,y);ctx.lineTo(right,y);}
+      ctx.stroke();ctx.restore();
     }
     drawFallbackFloor(ctx){ctx.fillStyle='#0b1a23';ctx.fillRect(64,64,1072,2972);ctx.strokeStyle='#6ae6dd11';for(let x=80;x<1140;x+=48){ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x,3036);ctx.stroke();}for(let y=64;y<3036;y+=48){ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1136,y);ctx.stroke();}}
     drawWarningLighting(ctx,power){

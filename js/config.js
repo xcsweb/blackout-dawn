@@ -21,6 +21,8 @@
     camera:{minZoom:.5,maxZoom:1.05,visionPadding:40,follow:10,focusRatio:.42,hudGap:110,failMinZoom:.48,failCardFallbackRatio:.55,
       failMargin:22,failTopPad:12,failFramePad:34,threatMargin:14,threatFramePad:26,threatMinZoom:.34,
       patrolViewPad:12,patrolFramePad:22,patrolMinZoom:.28,edgeFade:18,
+      centerLock:true,playBottomRatio:.8,playAreaPad:8,centerMargin:12,centerBodyPad:24,
+      centerMinZoom:.48,centerChaseMinZoom:.45,
       failShortHeight:700,failShortMinZoom:.4,failCorePad:40,failBottomGap:6},
     alertSoft:{resetMin:70,resetMax:80,graceSeconds:2.2,invulnSeconds:1,empLockSeconds:1.2,
       firstHealthCost:1,secondHealthCost:2,exposeRadius:560,exposeSearchSeconds:5.5},
