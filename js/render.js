@@ -360,7 +360,7 @@
       const zoom=this.camera.zoom||1,size=Math.max(18,minPx/zoom);
       const player=this.playerRender||state.player,ps=this.worldToScreen(player.x,player.y);
       const nodes=[...(state.level||L).terminals,...((state.level&&state.level.stabilizers)||[])];
-      const labels=[['CHECKPOINT // ACCESS',600,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2560]];
+      const labels=[['CHECKPOINT // ACCESS',820,1320],['DUAL DATABASE',600,2230],['MAIN POWER CORE',600,2560]];
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.font=`700 ${size.toFixed(2)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle='rgba(176,226,233,.8)';
       for(const [text,x,y] of labels){
@@ -373,7 +373,7 @@
         let blocked=false;
         for(const node of nodes){
           const ns=this.worldToScreen(node.x,node.y);
-          if(Math.hypot(ns.x-s.x,ns.y-s.y)<60){blocked=true;break;}
+          if(Math.hypot(ns.x-s.x,ns.y-s.y)<18){blocked=true;break;}
         }
         if(blocked)continue;
         ctx.fillText(text,x,y);
@@ -476,7 +476,7 @@
       for(const w of walls){
         if(doorIds.includes(w.id))continue;
         if(w.kind==='gate'){
-          if(w.id==='south-rail')this.drawSplitGate(ctx,w);
+          if(w.id==='south-rail')this.drawSplitGate(ctx,w,state);
           else{
             ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,w.x,w.y,w.w,w.h,8);ctx.fill();ctx.stroke();
             ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let x=w.x+30;x<w.x+w.w;x+=42){ctx.beginPath();ctx.moveTo(x,w.y+8);ctx.lineTo(x,w.y+w.h-8);ctx.stroke();}
@@ -488,6 +488,8 @@
           ctx.fillStyle='#75dace22';ctx.fillRect(w.x+10,w.y+8,w.w-20,4);
         }
       }
+      // rail 断电后从碰撞中移除，补上两片已滑开的门扇，避免门洞看起来凭空消失。
+      if(state.continuous&&state.powerOff)this.drawSouthGateOpen(ctx);
       if(state.continuous)this.drawConnectors(ctx,state);
       this.doorLayouts=[];
       const bOpen=state.sequence?state.sequence.index>=3:!!(state.terminals.a&&state.terminals.b);
@@ -496,21 +498,50 @@
         this.drawMainDoor(ctx,d,id,open);
       }
     }
-    drawSplitGate(ctx,w){
+    drawSplitGate(ctx,w,state){
       const gate=(C.deck&&C.deck.gate)||{};
+      const gapL=gate.leftEnd??494,gapR=gate.rightStart??706;
       const paint=(x,width)=>{
         if(width<=0)return;
         ctx.fillStyle='#172630';ctx.strokeStyle='#3a5661';ctx.lineWidth=3;rr(ctx,x,w.y,width,w.h,8);ctx.fill();ctx.stroke();
         ctx.strokeStyle='#6c879055';ctx.lineWidth=2;for(let sx=x+30;sx<x+width;sx+=42){ctx.beginPath();ctx.moveTo(sx,w.y+8);ctx.lineTo(sx,w.y+w.h-8);ctx.stroke();}
       };
-      paint(gate.leftStart??20,(gate.leftEnd??494)-(gate.leftStart??20));
-      paint(gate.rightStart??706,(gate.rightEnd??1180)-(gate.rightStart??706));
+      paint(gate.leftStart??20,gapL-(gate.leftStart??20));
+      paint(gapR,(gate.rightEnd??1180)-gapR);
       // 端柱落在缺口两侧，碰撞仍由原 south-rail 负责，不改变可通行范围。
       ctx.fillStyle=gate.postFill||'#253c47';ctx.strokeStyle='#3f5f6a';ctx.lineWidth=2;
       const postW=gate.postW||10,postH=gate.postH||32;
-      for(const px of [(gate.leftEnd??494)-8,(gate.rightStart??706)-2]){
+      for(const px of [gapL-8,gapR-2]){
         rr(ctx,px,w.y-2,postW,postH,3);ctx.fill();ctx.stroke();
       }
+      // 断电前中央门扇必须可见，否则缺口看起来开放但实际被 rail 挡住。
+      const closed=!(state.continuous&&state.powerOff);
+      if(!closed)return;
+      const mid=(gapL+gapR)/2,top=w.y+4,h=w.h-8;
+      const leaf=(x,width)=>{
+        if(width<=0)return;
+        const grad=ctx.createLinearGradient(x,top,x,top+h);
+        grad.addColorStop(0,'#243741');grad.addColorStop(.5,'#1a2933');grad.addColorStop(1,'#101c24');
+        ctx.fillStyle=grad;ctx.strokeStyle='#6e8d98';ctx.lineWidth=2;rr(ctx,x,top,width,h,3);ctx.fill();ctx.stroke();
+        ctx.save();ctx.beginPath();rr(ctx,x,top,width,h,3);ctx.clip();
+        ctx.strokeStyle='rgba(255,176,102,.16)';ctx.lineWidth=6;
+        for(let offset=-h;offset<width+h;offset+=24){ctx.beginPath();ctx.moveTo(x+offset,top+h);ctx.lineTo(x+offset+h,top);ctx.stroke();}
+        ctx.restore();
+      };
+      leaf(gapL+3,mid-gapL-5);
+      leaf(mid+2,gapR-mid-5);
+      ctx.strokeStyle='rgba(255,176,102,.62)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(mid,top+3);ctx.lineTo(mid,top+h-3);ctx.stroke();
+      ctx.fillStyle='rgba(255,176,102,.85)';circle(ctx,mid,top+h/2,2.2);ctx.fill();
+    }
+    drawSouthGateOpen(ctx){
+      const gate=(C.deck&&C.deck.gate)||{};
+      const gapL=gate.leftEnd??494,gapR=gate.rightStart??706,y=2864,h=20;
+      ctx.save();ctx.fillStyle='#132029';ctx.strokeStyle='#4d707b';ctx.lineWidth=2;
+      for(const x of [gapL+1,gapR-22]){rr(ctx,x,y,21,h,3);ctx.fill();ctx.stroke();}
+      ctx.strokeStyle='rgba(114,246,210,.4)';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(gapL+4,y+h/2);ctx.lineTo(gapL+19,y+h/2);ctx.moveTo(gapR-19,y+h/2);ctx.lineTo(gapR-4,y+h/2);ctx.stroke();
+      ctx.restore();
     }
     drawConnectors(ctx,state){
       const open=state.powerOff,cx=600;
@@ -579,7 +610,10 @@
       // 中央锁具与门缝：锁定时醒目，开启后转为绿色门禁灯。
       ctx.fillStyle='#071017';ctx.strokeStyle=accent;ctx.lineWidth=2;
       rr(ctx,cx-43,y-14,86,27,7);ctx.fill();ctx.stroke();
-      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='1000 14px monospace';ctx.fillStyle=accent;ctx.fillText(code,cx,y);
+      // 门体文字不进入 HUD 覆盖区，避免透过半透明底板出现在计分行。
+      const textInHud=wy=>this.worldToScreen(cx,wy).y<this.hudBottom+6;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='1000 14px monospace';ctx.fillStyle=accent;
+      if(!textInHud(y))ctx.fillText(code,cx,y);
       ctx.beginPath();ctx.arc(cx,y+20,open?8:9,0,TAU);ctx.fillStyle='#0b191f';ctx.fill();ctx.stroke();
       if(open){
         ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(cx-5,y+20);ctx.lineTo(cx-1,y+24);ctx.lineTo(cx+6,y+16);ctx.lineWidth=2.5;ctx.strokeStyle=accent;ctx.stroke();
@@ -588,8 +622,12 @@
         ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,y+19,4,Math.PI,0);ctx.stroke();
       }
       ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font='1000 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=open?'#baffe8':'#ffe0bd';ctx.fillText(label,cx,cy+1);
-      ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle=accent;ctx.fillText(status,cx,y+h+25);
+      if(!textInHud(cy+1)){
+        ctx.font='1000 16px "Microsoft YaHei",sans-serif';ctx.fillStyle=open?'#baffe8':'#ffe0bd';ctx.fillText(label,cx,cy+1);
+      }
+      if(!textInHud(y+h+25)){
+        ctx.font='800 10px "Microsoft YaHei",sans-serif';ctx.fillStyle=accent;ctx.fillText(status,cx,y+h+25);
+      }
       // 两侧门禁灯柱，远处也能用颜色判断状态。
       for(const sx of [x-15,x+w+15]){
         ctx.fillStyle='#071016';rr(ctx,sx-5,cy-22,10,44,5);ctx.fill();
