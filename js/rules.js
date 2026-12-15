@@ -12,36 +12,33 @@
   ];
 
   function currentLevel(state){return state.level||L;}
+  function gateDoorOpen(state,wall){
+    if(!wall.gateDoor)return false;
+    // 只允许当前深度断电后的闸门打开；身后的闸门在推进瞬间闭合，保证一路向下。
+    return wall.sector===state.sector&&!!state.powerOff;
+  }
+  function blockingRectsAt(state,y,pad){
+    const world=state.world;
+    if(!world)return currentLevel(state).walls||[];
+    const raw=world.rectsNear(y,pad==null?C.stream.collisionWindow:pad);
+    return raw.filter(wall=>!(wall.gateDoor&&gateDoorOpen(state,wall)));
+  }
+  function windowKey(state){
+    const y=state.player?state.player.y:0;
+    return `${Math.floor(y/(C.stream.windowQuantize||400))}|${state.sector|0}|${state.powerOff?1:0}`;
+  }
   function rects(state){
-    const level=currentLevel(state);
-    const continuous=!!state.continuous;
-    const out=level.walls.filter(w=>{
-      if(w.id===level.doors.a)return !state.access;
-      if(w.id===level.doors.b)return !allSequenceDone(state);
-      if(continuous&&w.id==='south-rail')return !state.powerOff;
-      if(continuous&&w.id==='outer-bottom')return false;
-      if(continuous&&state.floor>1&&(w.id==='outer-top'||w.id==='north-airlock'))return false;
-      return true;
-    });
-    if(continuous){
-      out.push({id:'bottom-left',x:20,y:3036,w:450,h:44,kind:'wall'});
-      out.push({id:'bottom-right',x:730,y:3036,w:450,h:44,kind:'wall'});
-      out.push({id:'shaft-left-south',x:470,y:3036,w:30,h:250,kind:'wall'});
-      out.push({id:'shaft-right-south',x:700,y:3036,w:30,h:250,kind:'wall'});
-      if(state.floor>1){
-        for(const [id,y,h] of [['outer-top',20,44],['north-airlock',160,44]]){
-          out.push({id:`${id}-left`,x:20,y,w:450,h,kind:'wall'});
-          out.push({id:`${id}-right`,x:730,y,w:450,h,kind:'wall'});
-        }
-        out.push({id:'shaft-left-north',x:470,y:-280,w:30,h:324,kind:'wall'});
-        out.push({id:'shaft-right-north',x:700,y:-280,w:30,h:324,kind:'wall'});
-      }
-    }
-    return out;
+    const world=state.world;
+    if(!world)return currentLevel(state).walls||[];
+    const key=windowKey(state);
+    const cache=state.rectCache||(state.rectCache={key:null,rects:null});
+    if(cache.key===key&&cache.rects)return cache.rects;
+    cache.key=key;cache.rects=blockingRectsAt(state,state.player?state.player.y:0,C.stream.collisionWindow);
+    return cache.rects;
   }
   function movementBounds(state){
-    if(!state.continuous)return null;
-    return {minX:38,maxX:1162,minY:-260,maxY:3280};
+    if(!state.world)return null;
+    return {minX:38,maxX:1162,minY:-40,maxY:Infinity};
   }
 
   function circleHits(x,y,r,rect){
@@ -165,7 +162,7 @@
     state.noise={pulses:[],channelId:null,elapsed:0,nextPulse:C.stabilizer.firstPulse,serial:0};
   }
 
-  function doorCacheKey(state,radius){return `${!!state.access}:${allSequenceDone(state)}:${!!state.powerOff}:${state.continuous?1:0}:${Math.round((radius||C.player.radius)*10)}`;}
+  function doorCacheKey(state,radius){return `${state.sector|0}:${!!state.powerOff}:${Math.round((radius||C.player.radius)*10)}`;}
 
   function createArcade(options){
     const saved=options.arcade||{};
@@ -194,7 +191,7 @@
 
   function addScore(state,kind,position,label){
     const a=state.arcade;
-    const lateChip=kind==='chip'&&state.continuous&&state.powerOff;
+    const lateChip=kind==='chip'&&state.infinite&&state.powerOff;
     if(!a||a.gameOver||(a.settled&&!lateChip)||(state.status!=='playing'&&state.status!=='won'))return 0;
     const base=C.arcade.base[kind]||0,multiplier=comboMultiplier(a.combo);
     const gained=Math.round(base*multiplier);
@@ -266,11 +263,11 @@
     return true;
   }
   function addScoreRaw(state,amount){
-    if(!state.arcade||state.arcade.gameOver||(state.arcade.settled&&!(state.continuous&&state.powerOff))||state.status!=='playing')return 0;
+    if(!state.arcade||state.arcade.gameOver||(state.arcade.settled&&!(state.infinite&&state.powerOff))||state.status!=='playing')return 0;
     const points=Math.max(0,Math.round(amount));
     state.arcade.score+=points;
     // 结算后 EMP 芯片满仓转成的额外分数，同样计入“结算后芯片”明细。
-    if(state.arcade.settled&&state.continuous&&state.powerOff)state.arcade.lateChipScore=(state.arcade.lateChipScore||0)+points;
+    if(state.arcade.settled&&state.infinite&&state.powerOff)state.arcade.lateChipScore=(state.arcade.lateChipScore||0)+points;
     return amount;
   }
   function collectChip(state,id){
@@ -278,37 +275,94 @@
     return claimChip(state,id,'player');
   }
 
+  function guardRuntime(g,elapsed){
+    return {...g,prevX:g.x,prevY:g.y,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,
+      mode:g.activateAt!=null&&elapsed<g.activateAt?'offline':'patrol',dormant:false,alert:0,stun:0,attackCooldown:0,
+      lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null};
+  }
+  function freshNoise(){return {pulses:[],channelId:null,elapsed:0,nextPulse:C.stabilizer.firstPulse,serial:0};}
+  function freshCover(){return {status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null};}
+
   function createState(options){
     options=options||{};
     const level=options.level||L;
-    const order=options.legacySequence?null:sequenceOrderForLevel(level);
+    const world=options.world||null;
+    const sector=Number.isFinite(options.sector)?Math.max(0,Math.floor(options.sector)):(level.sector||0);
+    const order=sequenceOrderForLevel(level);
     const arcade=createArcade(options);arcade.multiplier=comboMultiplier(arcade.combo);
     const elapsed=options.time||0;
     const tutorial=level.tutorial?{duration:level.tutorial.duration||C.tutorial.durationSeconds,
       hintAt:Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt,
       demoGuardId:level.tutorial.demoGuardId||null,demoBlindUntil:Number.isFinite(level.tutorial.demoBlindSeconds)?level.tutorial.demoBlindSeconds:C.tutorial.demoBlindSeconds,
       hintShown:elapsed>=(Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt)}:null;
+    const p=options.player||level.spawn;
     return {
       status:'playing', time:options.time||0, runTime:options.runTime||0, deaths:options.deaths||0, empUsed:options.empUsed||0,
-      continuous:!!options.continuous, segmentEnteredAt:options.time||0,
-      floor:options.floor||level.floor||1, deepestFloor:Math.max(options.floor||level.floor||1,options.deepestFloor||1),
-      seed:options.seed||level.seed||'fixed-1', runSeed:options.runSeed||options.seed||'run-1',
+      infinite:!!world, world, sector, depth:sector+1, floor:sector+1,
+      deepestFloor:Math.max(options.deepestFloor||0,sector+1,1),
+      seed:options.seed||level.seed||'run-1', runSeed:options.runSeed||options.seed||'run-1',
       level,tutorial,
       access:false, terminals:{a:false,b:false}, stabilizers:{c:false}, chips:{}, powerOff:false, won:false,
       arcade,
       sequence:order?{order,index:0,completed:{a:false,b:false,c:false},activeId:null}:null,
-      noise:{pulses:[],channelId:null,elapsed:0,nextPulse:C.stabilizer.firstPulse,serial:0},
-      pathing:{doorKey:'',grid:null,cols:0,rows:0,rebuilds:0,searches:0},
+      noise:freshNoise(),
+      pathing:{key:null,grid:null,cols:0,rows:0,gridTop:0,rebuilds:0,searches:0},
+      rectCache:{key:null,rects:null},
       phase:1, checkpoint:'entry', alert:0, detection:0, alertGrace:0, alertSpikes:0, lastSeer:null, failInfo:null,
       interaction:{id:null,progress:0,held:false}, lockReason:'',
       emp:{charges:Number.isFinite(options.empCharges)?options.empCharges:C.emp.charges,cooldown:0,lock:0,flash:0},
-      player:{x:level.spawn.x,y:level.spawn.y,prevX:level.spawn.x,prevY:level.spawn.y,vx:0,vy:0,angle:-Math.PI/2,health:3,hitCooldown:0,hidden:false,visible:false,coverState:null,
+      player:{x:p.x,y:p.y,prevX:p.x,prevY:p.y,vx:0,vy:0,angle:-Math.PI/2,health:Number.isFinite(options.health)?clamp(options.health,1,3):3,
+        hitCooldown:0,hidden:false,visible:false,coverState:null,
         haste:Number.isFinite(options.haste)?clamp(options.haste,0,C.chips.hasteSeconds):0},
-      cover:{status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null},
-      guards:level.guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(p=>({x:p[0],y:p[1]})),waypoint:1,angle:g.angle||0,
-        mode:g.activateAt!=null&&elapsed<g.activateAt?'offline':'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null})),
+      cover:freshCover(),
+      guards:level.guards.map(g=>guardRuntime(g,elapsed)),
       pods:level.pods.map(p=>({...p})), particles:[], powerOffAt:null, events:[]
     };
+  }
+
+  function applySectorRuntime(state,level,options){
+    options=options||{};
+    state.level=level;
+    state.sector=Number.isFinite(level.sector)?level.sector:state.sector;
+    state.depth=state.sector+1;state.floor=state.depth;state.seed=level.seed;
+    state.access=false;state.terminals={a:false,b:false};state.stabilizers={c:false};state.chips={};
+    state.powerOff=false;state.won=false;state.phase=1;state.powerOffAt=null;
+    const order=sequenceOrderForLevel(level);
+    state.sequence=order?{order,index:0,completed:{a:false,b:false,c:false},activeId:null}:null;
+    state.tutorial=level.tutorial?{duration:level.tutorial.duration||C.tutorial.durationSeconds,
+      hintAt:Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt,
+      demoGuardId:level.tutorial.demoGuardId||null,
+      demoBlindUntil:Number.isFinite(level.tutorial.demoBlindSeconds)?level.tutorial.demoBlindSeconds:C.tutorial.demoBlindSeconds,
+      hintShown:state.time>=(Number.isFinite(level.tutorial.hintAt)?level.tutorial.hintAt:C.tutorial.hintAt)}:null;
+    state.checkpoint=options.checkpoint||'entry';
+    state.alert=0;state.detection=0;state.alertGrace=0;state.alertSpikes=0;state.lastSeer=null;state.failInfo=null;
+    state.interaction={id:null,progress:0,held:false};state.lockReason='';
+    state.noise=freshNoise();state.cover=freshCover();
+    state.emp.lock=0;state.emp.flash=0;
+    state.guards=level.guards.map(g=>guardRuntime(g,state.time));
+    state.rectCache={key:null,rects:null};
+    state.pathing={key:null,grid:null,cols:0,rows:0,gridTop:0,rebuilds:0,searches:0};
+    state.deepestFloor=Math.max(state.deepestFloor||1,state.depth);
+    if(!options.keepPlayer){
+      const p=state.player,cp=level.checkpoints.find(c=>c.id===state.checkpoint)||level.spawn;
+      p.x=cp.x;p.y=cp.y;p.prevX=p.x;p.prevY=p.y;p.vx=0;p.vy=0;
+    }
+    if(state.world)state.world.setFocus(state.sector);
+  }
+
+  function advanceSector(state){
+    if(!state.world)return false;
+    const next=(state.sector|0)+1;
+    const level=state.world.sectorLevel(next);
+    applySectorRuntime(state,level,{keepPlayer:true});
+    const p=state.player;
+    p.prevX=p.x;p.prevY=p.y;p.hidden=false;p.visible=false;p.coverState=null;
+    if(state.arcade){
+      state.arcade.roundTime=0;state.arcade.roundChips=0;state.arcade.summary=null;
+      state.arcade.settled=false;state.arcade.lateChipScore=0;
+    }
+    emit(state,'sector-enter',{sector:next,depth:next+1});
+    return true;
   }
 
   function resetPlayerAtCheckpoint(state){
@@ -319,11 +373,12 @@
     state.interaction={id:null,progress:0,held:false};state.lockReason='';
     syncSequenceIndex(state);
     if(state.sequence)state.sequence.activeId=null;
-    resetNoise(state);
-    state.cover={status:null,id:null,sightedAt:0,lastSeen:null,toast:'',toastUntil:0,taunt:'',tauntUntil:0,tauntGuard:null};
+    state.noise=freshNoise();
+    state.cover=freshCover();
     state.emp={charges:state.emp.charges,cooldown:0,lock:0,flash:0};
-    state.guards=currentLevel(state).guards.map(g=>({...g,prevX:g.x,prevY:g.y,route:g.route.map(q=>({x:q[0],y:q[1]})),waypoint:1,
-      mode:g.activateAt!=null&&state.time<g.activateAt?'offline':'patrol',alert:0,stun:0,attackCooldown:0,lastSeen:null,sawEnterHide:false,investigate:null,investigateTime:0,investigatePath:null,pathDoorKey:null}));
+    state.guards=currentLevel(state).guards.map(g=>guardRuntime(g,state.time));
+    state.rectCache={key:null,rects:null};
+    state.pathing={key:null,grid:null,cols:0,rows:0,gridTop:0,rebuilds:0,searches:0};
   }
 
   function start(options){ return createState(options); }
@@ -356,131 +411,110 @@
   }
 
   function validArcadeBounds(data){
-    const a=data.arcade,floor=Math.max(1,data.floor||1);
-    if(!Number.isSafeInteger(floor)||floor>1000000)return false;
-    const numericFields=['score','combo','maxCombo','chips','roundChips','ghostRounds','totalTime','roundTime'];
-    if(numericFields.some(key=>!Number.isFinite(a[key])||a[key]<0))return false;
+    const a=data.arcade;
+    if(!a||typeof a!=='object')return false;
+    const depth=Math.max(1,Number.isInteger(data.depth)?data.depth:(Number.isInteger(data.sector)?data.sector+1:1));
+    if(!Number.isSafeInteger(depth)||depth>1000000)return false;
+    const numericFields=['score','combo','maxCombo','chips','roundChips','ghostRounds','totalTime','roundTime','lateChipScore'];
+    if(numericFields.some(key=>key==='lateChipScore'?(a[key]!=null&&(!Number.isFinite(a[key])||a[key]<0)):(!Number.isFinite(a[key])||a[key]<0)))return false;
     const integerFields=['score','combo','maxCombo','chips','roundChips','ghostRounds'];
     if(integerFields.some(key=>!Number.isInteger(a[key])))return false;
     const booleanFields=['ghost','seen','hit','settled','gameOver'];
     if(booleanFields.some(key=>typeof a[key]!=='boolean'))return false;
     if(a.bestAtStart!=null&&(typeof a.bestAtStart!=='object'||
       !['score','round','combo'].every(key=>Number.isFinite(a.bestAtStart[key])&&a.bestAtStart[key]>=0)))return false;
-    const completed=!!data.completed;
-    // 返回已完成浅段时，floor 是当前段；最高到达深度才约束整局累计。
-    const progressFloor=data.version>=5&&data.continuous===true
-      ? Math.max(floor,Number.isInteger(data.deepestFloor)?data.deepestFloor:floor):floor;
-    if(a.roundChips>2||a.chips>progressFloor*2)return false;
-    if(a.maxCombo>progressFloor*7||a.combo>a.maxCombo)return false;
-    if(a.ghostRounds>progressFloor-(completed?0:1))return false;
-    if(!Number.isFinite(a.totalTime)||a.totalTime<0||a.totalTime>1800*progressFloor+10)return false;
-    if(a.score>arcadeScoreCeiling(progressFloor,completed))return false;
+    if(a.roundChips>2||a.chips>depth*2)return false;
+    if(a.maxCombo>depth*7||a.combo>a.maxCombo)return false;
+    if(a.ghostRounds>depth-1)return false;
+    if(a.totalTime>1800*depth+10)return false;
+    if(a.score>arcadeScoreCeiling(depth,true))return false;
+    if(a.ghost===true&&(a.seen===true||a.hit===true))return false;
+    if(a.ghost===false&&a.seen===false&&a.hit===false)return false;
     return true;
   }
 
-  function restoreProgress(data,level){
-    if(!data||![1,2,3,4,5].includes(data.version)||typeof data.access!=='boolean')return null;
-    const a=data.terminals&&data.terminals.a,b=data.terminals&&data.terminals.b;
+  // v6：同一张无限地图上的位置 + 当前深度目标状态；旧分段存档一律判为不兼容。
+  function restoreProgress(data,level,world){
+    if(!data||data.version!==6||typeof data.seed!=='string')return null;
+    if(!level||!world)return null;
+    const sector=Number.isInteger(data.sector)&&data.sector>=0&&data.sector<=1000000?data.sector:null;
+    if(sector==null||level.sector!==sector)return null;
+    if(typeof data.signature!=='string'||world.signature(sector)!==data.signature)return null;
+    if(typeof data.access!=='boolean'||typeof data.powerOff!=='boolean')return null;
+    const a=data.terminals&&data.terminals.a,b=data.terminals&&data.terminals.b,c=!!(data.stabilizers&&data.stabilizers.c);
     if(typeof a!=='boolean'||typeof b!=='boolean')return null;
-    if(!data.access&&(a||b))return null;
-    const levelHasSequence=!!sequenceOrderForLevel(level||L);
-    const legacy=data.version>=4?!levelHasSequence:(data.version<3||data.mechanics==='legacy');
-    const continuous=data.version>=5&&data.continuous===true;
-    const continuousPowerOff=continuous&&(data.powerOff===true||data.completed===true);
-    const floorForSave=Math.max(1,Math.floor(data.floor||1));
-    if(continuous&&data.deepestFloor!=null&&
-      (!Number.isInteger(data.deepestFloor)||data.deepestFloor<floorForSave||data.deepestFloor>1000000))return null;
-    const order=!legacy&&sequenceOrderForLevel(level||L);
-    const c=!!(data.stabilizers&&data.stabilizers.c);
-    const validCheckpoints=new Set(['entry','access','terminal-a','terminal-b','stabilizer-c']);
+    if(!data.access&&(a||b||c))return null;
+    const order=sequenceOrderForLevel(level);
+    if(!!order!==!!(data.sequence&&Array.isArray(data.sequence.order)))return null;
+    if(!order&&c)return null;
+    if(order){
+      if(JSON.stringify(data.sequence.order)!==JSON.stringify(order))return null;
+      const completed=data.sequence.completed||{};
+      let pending=false;
+      for(const id of order){
+        const done=id==='c'?c:!!(id==='a'?a:b);
+        if(done&&pending)return null;
+        if(!done)pending=true;
+        if(!!completed[id]!==done)return null;
+      }
+    }
+    const validCheckpoints=new Set(level.checkpoints.map(cp=>cp.id));
     if(!validCheckpoints.has(data.checkpoint))return null;
     if(data.checkpoint==='access'&&!data.access)return null;
     if(data.checkpoint==='terminal-a'&&!a)return null;
     if(data.checkpoint==='terminal-b'&&!b)return null;
-    if(data.checkpoint==='stabilizer-c'&&(!order||!c))return null;
-    if((a||b||c)&&!data.access)return null;
-    if(!legacy&&!order&&c)return null;
-    if(data.version>=2&&level){
-      if(data.floor&&level.floor!==data.floor)return null;
-      if(data.seed&&level.seed&&data.seed!==level.seed)return null;
-    }
+    if(data.checkpoint==='stabilizer-c'&&!c)return null;
+    const allDone=order?order.every(id=>id==='c'?c:!!(id==='a'?a:b)):!!(a&&b);
+    if(data.powerOff&&(!data.access||!allDone))return null;
+    if(!data.arcade||!validArcadeBounds(data))return null;
+    if(!!data.arcade.settled!==!!data.powerOff)return null;
+    if(Number.isInteger(data.deepest)&&(data.deepest<sector+1||data.deepest>1000000))return null;
     const time=Number.isFinite(data.time)?Math.max(0,data.time):0;
-    const runTime=Number.isFinite(data.runTime)?Math.max(0,data.runTime):time;
-    const s=createState({level:level||L,floor:data.floor||1,deepestFloor:data.deepestFloor,seed:data.seed,runSeed:data.runSeed,legacySequence:legacy,
-      time:data.time,runTime:data.runTime,deaths:data.deaths,empUsed:data.empUsed,empCharges:data.empCharges,arcade:data.arcade,
-      continuous,haste:data.haste});
+    const runTime=Number.isFinite(data.runTime)?Math.max(time,data.runTime):time;
+    const s=createState({level,world,sector,seed:data.seed,runSeed:data.seed,time,runTime,
+      deaths:data.deaths,empUsed:data.empUsed,empCharges:data.empCharges,arcade:data.arcade,haste:data.haste,
+      health:data.health,deepestFloor:data.deepest});
     s.access=data.access;s.terminals={a,b};s.stabilizers={c:order?c:false};
-    const chipIds=new Set((level&&level.chips||[]).map(c=>c.id));
+    const chipIds=new Set((level.chips||[]).map(chip=>chip.id));
     s.chips={};
-    if(data.chips&&typeof data.chips==='object')for(const [id,taken] of Object.entries(data.chips))if(chipIds.has(id)&&(taken===true||taken==='ai'||taken==='player'))s.chips[id]=taken===true?'player':taken;
-    const savedChipCount=Object.values(s.chips).filter(value=>value!=='ai').length;
-    if(data.version>=4){
-      if(!data.arcade||typeof data.arcade!=='object'||!validArcadeBounds(data))return null;
-      if(!continuous&&data.completed&&!data.arcade.settled)return null;
-      if(!continuous&&!data.completed&&data.arcade.settled)return null;
-      if(continuous&&data.completed&&data.powerOff===false)return null;
-      if(continuous&&data.powerOff===true&&data.completed!==true)return null;
-      if(continuous&&data.segmentSettled===true&&!continuousPowerOff)return null;
-      if(continuous&&!continuousPowerOff&&data.arcade.settled===true)return null;
-      if(continuous&&continuousPowerOff&&data.arcade.settled!==true)return null;
-      if(data.arcade.ghost===true&&(data.arcade.seen===true||data.arcade.hit===true))return null;
-      if(s.arcade.roundChips!==savedChipCount)return null;
-      if(s.arcade.combo>s.arcade.maxCombo)return null;
-      if(s.arcade.gameOver)return null;
-      if(s.arcade.seen||s.arcade.hit){if(s.arcade.ghost)return null;}
-      else if(!s.arcade.ghost)return null;
-      if(s.arcade.chips<savedChipCount)return null;
-    }else{
-      // 旧存档没有可靠的街机累计/无痕证据，只保留当前轮已验证的芯片计数。
-      s.arcade.score=0;s.arcade.combo=0;s.arcade.multiplier=1;s.arcade.maxCombo=0;
-      s.arcade.chips=savedChipCount;s.arcade.roundChips=savedChipCount;
-      s.arcade.ghost=false;s.arcade.seen=true;s.arcade.hit=false;
-      s.arcade.roundTime=0;s.arcade.ghostRounds=0;s.arcade.totalTime=runTime;
-    }
-    if(s.sequence){
-      const savedOrder=data.sequence&&data.sequence.order;
-      if(savedOrder&&JSON.stringify(savedOrder)!==JSON.stringify(s.sequence.order))return null;
-      let seenPending=false;
-      for(const id of s.sequence.order){
-        const done=id==='c'?c:!!data.terminals[id];
-        if(done&&seenPending)return null;
-        if(!done)seenPending=true;
-        // 保存的顺序必须与实际完成集合一致，不能用索引跳过任何节点。
-        if(data.sequence&&data.sequence.completed&&!!data.sequence.completed[id]!==done)return null;
+    if(data.chips&&typeof data.chips==='object'){
+      for(const [id,taken] of Object.entries(data.chips)){
+        if(!chipIds.has(id)||(taken!==true&&taken!=='ai'&&taken!=='player'))continue;
+        s.chips[id]=taken===true?'player':taken;
       }
     }
-    const allDone=allSequenceDone(s);
-    if(data.completed&&!allDone)return null;
-    if(continuous&&continuousPowerOff&&(!data.access||!allDone))return null;
-    if(continuous&&continuousPowerOff&&!['terminal-a','terminal-b','stabilizer-c'].includes(data.checkpoint))return null;
+    const savedChipCount=Object.values(s.chips).filter(value=>value!=='ai').length;
+    if(s.arcade.roundChips!==savedChipCount)return null;
+    if(s.arcade.chips<savedChipCount)return null;
+    if(s.arcade.combo>s.arcade.maxCombo||s.arcade.gameOver)return null;
     s.phase=allDone?3:data.access?2:1;
     s.checkpoint=data.checkpoint;
     s.time=Math.min(time,30*60);s.runTime=Math.min(runTime,3600*24);
     s.arcade.roundTime=Math.min(s.arcade.roundTime,30*60);
+    s.arcade.lateChipScore=Math.min(Number.isFinite(s.arcade.lateChipScore)?s.arcade.lateChipScore:0,1000000);
+    s.arcade.summary=null;
     s.deaths=Number.isFinite(data.deaths)?Math.max(0,Math.floor(data.deaths)):0;
     s.empUsed=Number.isFinite(data.empUsed)?Math.max(0,Math.floor(data.empUsed)):0;
     s.emp.charges=Number.isFinite(data.empCharges)?clamp(Math.floor(data.empCharges),0,C.emp.charges):C.emp.charges;
-    const savedEmpCooldown=data.version>=5&&Number.isFinite(data.empCooldown)?clamp(data.empCooldown,0,C.emp.cooldown):0;
+    s.emp.cooldown=Number.isFinite(data.empCooldown)?clamp(data.empCooldown,0,C.emp.cooldown):0;
     syncSequenceIndex(s);
-    resetPlayerAtCheckpoint(s);
-    s.emp.cooldown=savedEmpCooldown;
-    if(data.completed||continuousPowerOff){
-      s.powerOff=true;s.won=!continuous&&!!data.completed;s.status=continuous?'playing':'won';s.phase=3;
+    s.powerOff=!!data.powerOff;
+    if(s.powerOff){
+      s.phase=3;
       for(const pod of s.pods)pod.open=true;
+      for(const g of s.guards){g.mode='offline';g.stun=9999;}
     }
-    if(data.completed||data.powerOff||continuousPowerOff)for(const g of s.guards){g.mode='offline';g.stun=9999;}
-    if(continuous){
-      const px=data.player&&data.player.x,py=data.player&&data.player.y;
-      if(!Number.isFinite(px)||!Number.isFinite(py)||!walkableAt(s,px,py))return null;
-      // 主设施 y>=38；南段只允许中央连接井，北段仅第 2 段起可进入。
-      const southShaft=py>3036&&py<=3280&&px>=500&&px<=700;
-      const northShaft=s.floor>1&&py<38&&py>=-260&&px>=500&&px<=700;
-      if(py>3036?!southShaft:(py<38?!northShaft:false))return null;
-      if(py>2888&&!continuousPowerOff)return null;
-      s.player.x=px;s.player.y=py;s.player.prevX=px;s.player.prevY=py;
-    }
-    s.segmentSettled=!!data.segmentSettled||(continuous&&continuousPowerOff&&data.arcade.settled===true);
-    if(data.version>=4&&data.arcade)s.arcade.settled=data.arcade.settled===true;
+    const px=data.player&&data.player.x,py=data.player&&data.player.y;
+    if(!Number.isFinite(px)||!Number.isFinite(py))return null;
+    const y0=level.gate?level.gate.y0:0;
+    if(py<y0-160||py>y0+C.stream.sectorHeight+80)return null;
+    if(!walkableAt(s,px,py))return null;
+    if(!s.powerOff&&level.gate&&py>level.gate.y-4)return null;
+    s.player.x=px;s.player.y=py;s.player.prevX=px;s.player.prevY=py;
+    s.player.hitCooldown=1.5;
+    s.deepestFloor=Math.max(s.deepestFloor||1,Number.isInteger(data.deepest)?data.deepest:sector+1);
+    s.events.length=0;
+    if(s.world)s.world.setFocus(s.sector);
     return s;
   }
 
@@ -501,7 +535,11 @@
   function currentObjective(state){
     const terminals=currentLevel(state).terminals;
     if(!state.access)return {id:'access',...terminals[0],stage:1,title:'前往安检接入点',detail:'站定后自动接入，离开范围将重新计时'};
-    if(state.powerOff&&state.continuous)return {id:'exit',x:600,y:3120,stage:3,title:'进入南侧连接通道',detail:'继续向南，深入下一段设施；无需停留或点击'};
+    if(state.powerOff){
+      const gate=currentLevel(state).gate;
+      return {id:'descend',x:gate?gate.centerX:600,y:gate?gate.exitY+60:0,stage:3,
+        title:'向下深入',detail:'安全闸门已开启，继续向南进入更深处；深度就是本局进度'};
+    }
     if(!allSequenceDone(state)){
       let id;
       if(state.sequence)id=state.sequence.order[state.sequence.index];
@@ -634,17 +672,15 @@
       else emit(state,'terminal-complete',{id:target.id});
       emit(state,'sequence-node',{id:target.id,index:state.sequence?state.sequence.index:null,complete:allSequenceDone(state)});
     }else if(target.kind==='power'){
-      if(state.powerOff||state.won||!state.access||!allSequenceDone(state))return false;
-      state.powerOff=true;state.won=!state.continuous;state.status=state.continuous?'playing':'won';state.phase=3;state.powerOffAt=state.time;
+      if(state.powerOff||!state.access||!allSequenceDone(state))return false;
+      state.powerOff=true;state.won=false;state.phase=3;state.powerOffAt=state.time;
       state.alert=0;
       for(const pod of state.pods)pod.open=true;
       for(const g of state.guards){g.mode='offline';g.stun=9999;}
       addScore(state,'power',target,'区域断电');
       settleRound(state);
-      state.status=state.continuous?'playing':'won';
       emit(state,'power-off',{});
-      emit(state,'floor-complete',{floor:state.floor,time:state.time});
-      if(!state.continuous)emit(state,'won',{time:state.time,floor:state.floor});
+      emit(state,'sector-cleared',{sector:state.sector,depth:state.depth,time:state.time});
     }else{
       return false;
     }
@@ -668,8 +704,7 @@
   }
 
   function pathForGuard(state,g,x,y){
-    const p=state.player,original={x:p.x,y:p.y};
-    try{p.x=g.x;p.y=g.y;return findPath(state,x,y,C.guard.radius);}finally{p.x=original.x;p.y=original.y;}
+    return findPathFrom(state,g.x,g.y,x,y,C.guard.radius);
   }
   function guardDoorKey(state){return doorCacheKey(state,C.guard.radius);}
 
@@ -896,7 +931,7 @@
     p.vx+=(targetVx-p.vx)*responsiveness;p.vy+=(targetVy-p.vy)*responsiveness;
     if(!moving&&Math.hypot(p.vx,p.vy)<2){p.vx=0;p.vy=0;}
     const blockers=rects(state);
-    const moved=moveBody(p,p.vx*dt,p.vy*dt,C.player.radius,blockers,state.continuous?movementBounds(state):null);
+    const moved=moveBody(p,p.vx*dt,p.vy*dt,C.player.radius,blockers,movementBounds(state));
     if(Math.abs(moved.x)<Math.abs(p.vx*dt)*.25)p.vx=0;
     if(Math.abs(moved.y)<Math.abs(p.vy*dt)*.25)p.vy=0;
     if(moving)p.angle=Math.atan2(iy,ix);
@@ -939,13 +974,27 @@
             g.contestTarget=null;g.contestPath=null;
           }
         }
-        const hunter=state.guards.find(g=>g.mode==='patrol'&&g.stun<=0&&!g.lastSeen&&!g.contestTarget&&
+        const hunter=state.guards.find(g=>g.mode==='patrol'&&g.stun<=0&&!g.dormant&&!g.lastSeen&&!g.contestTarget&&
           chips.some(c=>dist(g,c)<=C.guard.vision*1.6));
         if(hunter&&chips.length){hunter.contestTarget=chips[0].id;hunter.contestPath=null;hunter.contestRepath=0;emit(state,'hunter-contest',{guard:hunter.id,chip:chips[0].id});}
       }
     }
     for(const g of state.guards){
       if(g.mode==='offline')continue;
+      // 远处守卫休眠：不更新 AI、不做视线和寻路；玩家靠近到唤醒半径内再恢复巡逻。
+      const sleepDistance=g.mode==='chase'?C.stream.guardSleepDistance*1.25:C.stream.guardSleepDistance;
+      const wakeDistance=g.mode==='chase'?C.stream.guardWakeDistance*1.25:C.stream.guardWakeDistance;
+      const guardDistance=dist(g,p);
+      if(g.stun<=0&&guardDistance>(g.dormant?wakeDistance:sleepDistance)){
+        if(!g.dormant){
+          g.dormant=true;g.lastSeen=null;g.investigate=null;g.investigatePath=null;g.chasePath=null;g.alert=0;
+          if(g.mode==='chase'||g.mode==='search')g.mode='patrol';
+          g.waypoint=nearestRouteWaypoint(g);
+        }
+        g.prevX=g.x;g.prevY=g.y;
+        continue;
+      }
+      g.dormant=false;
       g.prevX=g.x;g.prevY=g.y;
       g.attackCooldown=Math.max(0,g.attackCooldown-dt);
       const sees=canSee(state,g);
@@ -997,9 +1046,11 @@
       emit(state,'tutorial-hint',{at:state.time,duration:state.tutorial.duration});
     }
 
-    if(state.continuous&&state.status==='playing'){
-      if(state.powerOff&&p.y>=C.continuous.crossingY){emit(state,'segment-cross',{direction:'next',from:state.floor});state.status='transition';}
-      else if(state.floor>1&&p.y<=C.continuous.returnY){emit(state,'segment-cross',{direction:'previous',from:state.floor});state.status='transition';}
+    // 无限画布：断电后继续向南穿过闸门，不换画布，直接在同一坐标轴上推进深度。
+    if(state.world&&state.powerOff&&state.level.gate&&p.y>=state.level.gate.exitY){
+      advanceSector(state);
+      events.push(...state.events.splice(0));
+      return events;
     }
     if(state.status!=='playing'){events.push(...state.events.splice(0));return events;}
 
@@ -1033,7 +1084,6 @@
     if(state.sequence&&state.sequence.activeId!==(stabilizing?nearby.id:null))state.sequence.activeId=stabilizing?nearby.id:null;
     if(completedNode)emitNoise(state,completedNode,true);
     updateNoiseClock(state,dt,stabilizing,nearby);
-    if((state.continuous?state.runTime:state.time)>30*60)fail(state,'行动超时',{cause:'timeout'});
     events.push(...state.events.splice(0));
     return events;
   }
@@ -1041,8 +1091,9 @@
   function walkableAt(state,x,y,r){
     r=r||C.player.radius;
     const b=movementBounds(state);
-    const minY=b?b.minY:38,maxY=b?b.maxY:3062;
-    return x-r>=38&&x+r<=1162&&y-r>=minY&&y+r<=maxY&&!rects(state).some(w=>circleHits(x,y,r,w));
+    const minY=b?b.minY:-40,maxY=b?b.maxY:Infinity;
+    if(x-r<38||x+r>1162||y-r<minY||y+r>maxY)return false;
+    return !blockingRectsAt(state,y,C.stream.collisionWindow).some(w=>circleHits(x,y,r,w));
   }
 
   function nearestWalkable(state,x,y,radius){
@@ -1056,71 +1107,106 @@
     return null;
   }
 
-  function findPath(state,tx,ty,radius){
+  // 寻路只覆盖玩家附近窗口：网格随玩家分位重建，远处目标先夹到窗口边缘，下一步再续算。
+  function findPathFrom(state,sx,sy,tx,ty,radius){
     radius=radius||C.player.radius;
-    const cell=34,cols=Math.ceil(C.world.w/cell),gridTop=state.continuous?-300:0;
-    const rows=Math.ceil(((state.continuous?3300:C.world.h)-gridTop)/cell);
-    const start=nearestWalkable(state,state.player.x,state.player.y,radius),goal=nearestWalkable(state,tx,ty,radius);
-    if(!start||!goal)return null;
-    const sx=clamp(Math.floor(start.x/cell),0,cols-1),sy=clamp(Math.floor((start.y-gridTop)/cell),0,rows-1);
-    const gx=clamp(Math.floor(goal.x/cell),0,cols-1),gy=clamp(Math.floor((goal.y-gridTop)/cell),0,rows-1);
-    const cacheKey=doorCacheKey(state,radius),pathing=state.pathing;
-    let blocked;
-    if(pathing&&pathing.grid&&pathing.doorKey===cacheKey&&pathing.cols===cols&&pathing.rows===rows){
-      blocked=pathing.grid;
-    }else{
-      blocked=new Uint8Array(cols*rows);
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)blocked[y*cols+x]=walkableAt(state,x*cell+cell/2,gridTop+y*cell+cell/2,radius)?0:1;
-      if(pathing){pathing.grid=blocked;pathing.doorKey=cacheKey;pathing.cols=cols;pathing.rows=rows;pathing.rebuilds++;}
+    const cell=C.stream.pathCell||34;
+    const half=(C.stream.pathWindowHeight||1900)/2;
+    const quant=C.stream.pathQuantize||500;
+    const anchorY=state.player?state.player.y:sy;
+    const anchor=Math.round(anchorY/quant)*quant;
+    const gridTop=anchor-half;
+    const cols=Math.ceil(C.world.w/cell);
+    const rows=Math.ceil((half*2)/cell);
+    const key=`${gridTop}|${state.sector|0}|${state.powerOff?1:0}`;
+    let pathing=state.pathing;
+    if(!pathing)pathing=state.pathing={key:null,grid:null,cols:0,rows:0,gridTop:0,rebuilds:0,searches:0};
+    if(pathing.key!==key||pathing.cols!==cols||pathing.rows!==rows){
+      const list=blockingRectsAt(state,anchor,half+cell);
+      const grid=new Uint8Array(cols*rows);
+      // 玩家与守卫共用一张保守网格，避免因 1px 半径差在同一缓存上出现顺序依赖。
+      const gridRadius=Math.max(radius,C.guard.radius);
+      for(let gy=0;gy<rows;gy++){
+        const cy=gridTop+gy*cell+cell/2;
+        for(let gx=0;gx<cols;gx++){
+          const cx=gx*cell+cell/2;
+          let blocked=cx-gridRadius<38||cx+gridRadius>1162||cy-gridRadius<-40;
+          if(!blocked)blocked=list.some(w=>circleHits(cx,cy,gridRadius,w));
+          grid[gy*cols+gx]=blocked?1:0;
+        }
+      }
+      pathing.key=key;pathing.grid=grid;pathing.cols=cols;pathing.rows=rows;pathing.gridTop=gridTop;pathing.rebuilds++;
     }
-    if(pathing)pathing.searches++;
+    pathing.searches++;
+    const gridTopNow=pathing.gridTop,colsNow=pathing.cols,rowsNow=pathing.rows,blocked=pathing.grid;
+    const minY=gridTopNow+cell*0.5,maxY=gridTopNow+rowsNow*cell-cell*0.5;
+    const clampX=v=>Math.max(54,Math.min(1146,v)),clampY=v=>Math.max(minY,Math.min(maxY,v));
+    const inside=(x,y)=>x>=38+radius&&x<=1162-radius&&y>=minY&&y<=maxY;
     function openCellNear(cx,cy){
-      if(!blocked[cy*cols+cx])return {x:cx,y:cy};
-      for(let radius=1;radius<=5;radius++){
+      if(cx<0||cy<0||cx>=colsNow||cy>=rowsNow)return null;
+      if(!blocked[cy*colsNow+cx])return {x:cx,y:cy};
+      for(let search=1;search<=5;search++){
         let best=null,bestDistance=Infinity;
-        for(let oy=-radius;oy<=radius;oy++)for(let ox=-radius;ox<=radius;ox++){
-          if(Math.max(Math.abs(ox),Math.abs(oy))!==radius)continue;
+        for(let oy=-search;oy<=search;oy++)for(let ox=-search;ox<=search;ox++){
+          if(Math.max(Math.abs(ox),Math.abs(oy))!==search)continue;
           const nx=cx+ox,ny=cy+oy;
-          if(nx<0||ny<0||nx>=cols||ny>=rows||blocked[ny*cols+nx])continue;
+          if(nx<0||ny<0||nx>=colsNow||ny>=rowsNow||blocked[ny*colsNow+nx])continue;
           const d=ox*ox+oy*oy;if(d<bestDistance){bestDistance=d;best={x:nx,y:ny};}
         }
         if(best)return best;
       }
       return null;
     }
-    const startCell=openCellNear(sx,sy),goalCell=openCellNear(gx,gy);
+    const startPoint=inside(sx,sy)?{x:sx,y:sy}:{x:clampX(sx),y:clampY(sy)};
+    const goalPoint=inside(tx,ty)?{x:tx,y:ty}:{x:clampX(tx),y:clampY(ty)};
+    const startCell=openCellNear(Math.floor(startPoint.x/cell),Math.floor((startPoint.y-gridTopNow)/cell));
+    const goalCell=openCellNear(Math.floor(goalPoint.x/cell),Math.floor((goalPoint.y-gridTopNow)/cell));
     if(!startCell||!goalCell)return null;
-    const startX=startCell.x,startY=startCell.y,goalX=goalCell.x,goalY=goalCell.y;
-    const open=[{x:startX,y:startY,f:0,g:0}],came=new Map(),gScore=new Map([[`${startX},${startY}`,0]]),closed=new Set();
+    const startIdx=startCell.y*colsNow+startCell.x,goalIdx=goalCell.y*colsNow+goalCell.x;
+    const total=colsNow*rowsNow;
+    const gScore=new Float32Array(total),fScore=new Float32Array(total),closed=new Uint8Array(total),came=new Int32Array(total);
+    gScore.fill(Infinity);fScore.fill(Infinity);came.fill(-1);
+    const open=[startIdx];gScore[startIdx]=0;fScore[startIdx]=Math.hypot(goalCell.x-startCell.x,goalCell.y-startCell.y);
     const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-    let found=null;
+    let found=-1;
     while(open.length){
-      let bi=0;for(let i=1;i<open.length;i++)if(open[i].f<open[bi].f)bi=i;
-      const cur=open.splice(bi,1)[0],key=`${cur.x},${cur.y}`;
-      if(cur.x===goalX&&cur.y===goalY){found=cur;break;}
-      if(closed.has(key))continue;closed.add(key);
+      let bi=0;for(let i=1;i<open.length;i++)if(fScore[open[i]]<fScore[open[bi]])bi=i;
+      const cur=open.splice(bi,1)[0];
+      if(cur===goalIdx){found=cur;break;}
+      if(closed[cur])continue;closed[cur]=1;
+      const cx=cur%colsNow,cy=(cur/colsNow)|0;
       for(const [dx,dy] of dirs){
-        const nx=cur.x+dx,ny=cur.y+dy;
-        if(nx<0||ny<0||nx>=cols||ny>=rows)continue;
-        if(blocked[ny*cols+nx])continue;
-        if(dx&&dy&&(blocked[cur.y*cols+nx]||blocked[ny*cols+cur.x]))continue;
-        const nk=`${nx},${ny}`,cost=(dx&&dy?1.414:1),ng=cur.g+cost;
-        if(ng>=(gScore.get(nk)??Infinity))continue;
-        gScore.set(nk,ng);came.set(nk,key);
-        const h=Math.hypot(goalX-nx,goalY-ny);
-        open.push({x:nx,y:ny,g:ng,f:ng+h});
+        const nx=cx+dx,ny=cy+dy;
+        if(nx<0||ny<0||nx>=colsNow||ny>=rowsNow)continue;
+        const ni=ny*colsNow+nx;
+        if(blocked[ni])continue;
+        if(dx&&dy&&(blocked[cy*colsNow+nx]||blocked[ny*colsNow+cx]))continue;
+        const step=dx&&dy?1.414:1,ng=gScore[cur]+step;
+        if(ng>=gScore[ni])continue;
+        gScore[ni]=ng;came[ni]=cur;
+        fScore[ni]=ng+Math.hypot(goalCell.x-nx,goalCell.y-ny);
+        open.push(ni);
       }
     }
-    if(!found)return null;
-    const keys=[];let key=`${goalX},${goalY}`;
-    while(key){keys.push(key);if(key===`${startX},${startY}`)break;key=came.get(key);}
-    keys.reverse();
-    const points=keys.map(k=>{const [x,y]=k.split(',').map(Number);return {x:x*cell+cell/2,y:gridTop+y*cell+cell/2};});
-    points.push({x:tx,y:ty});
+    if(found<0)return null;
+    const indexes=[];let cursor=found;
+    while(cursor!==-1){indexes.push(cursor);if(cursor===startIdx)break;cursor=came[cursor];}
+    if(indexes[indexes.length-1]!==startIdx)return null;
+    indexes.reverse();
+    const points=indexes.map(index=>{
+      const x=(index%colsNow)*cell+cell/2,y=gridTopNow+((index/colsNow)|0)*cell+cell/2;
+      return {x,y};
+    });
+    points.push(goalPoint);
     return points;
   }
 
+  function findPath(state,tx,ty,radius){
+    return findPathFrom(state,state.player.x,state.player.y,tx,ty,radius);
+  }
+
   return {createState,start,pause,resume,retry,restart,restoreProgress,step,useEmp,currentObjective,nearbyInteraction,
-    rects,moveBody,moveGuard,lineBlocked,rayRectDistance,visionDistance,visionRays,canSee,pointInHide,walkableAt,nearestWalkable,findPath,completeInteraction,fail,softAlert,
+    rects,moveBody,moveGuard,lineBlocked,rayRectDistance,visionDistance,visionRays,canSee,pointInHide,walkableAt,nearestWalkable,findPath,findPathFrom,
+    completeInteraction,fail,softAlert,advanceSector,applySectorRuntime,sequenceOrderForLevel,
     dist,C,L,syncSequenceIndex,emitNoise,collectChip,claimChip,comboMultiplier,settleRound,addScore,markSeen,markHit,moveGuard};
 });
