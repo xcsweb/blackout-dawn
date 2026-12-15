@@ -354,6 +354,21 @@
     return level;
   }
 
+  // 首层教学只改克隆出的关卡实例：前 N 秒只上场 3 名守卫，并用首个守卫做一次视线演示。
+  function applyTutorial(level){
+    const cfg=C.tutorial;
+    if(!cfg||cfg.enabled===false)return;
+    const demo=level.guards[cfg.demoGuardIndex]||level.guards[0];
+    level.tutorial={duration:cfg.durationSeconds,activeGuards:cfg.activeGuards,hintAt:cfg.hintAt,
+      demoGuardId:demo?demo.id:null,demoBlindSeconds:cfg.demoBlindSeconds};
+    const defer=new Set(Array.isArray(cfg.deferIndexes)?cfg.deferIndexes:[]);
+    if(!defer.size)for(let i=cfg.activeGuards;i<level.guards.length;i++)defer.add(i);
+    level.guards.forEach((g,i)=>{
+      if(defer.has(i))g.activateAt=cfg.durationSeconds;
+      if(g===demo)g.demo=true;
+    });
+  }
+
   function generateFloor(options){
     options=options||{};
     const floor=Math.max(1,Math.floor(options.floor||1));
@@ -363,6 +378,7 @@
       const first=L.cloneLevel(L.createFixedLevel());
       applyCovers(first,rngFor(`${seed}:covers`));
       applyChips(first,rngFor(`${seed}:chips`));
+      applyTutorial(first);
       return finalize(first,1,seed,runSeed,{attempts:0,fallback:false,fixed:true,errors:[],missionValidated:true});
     }
     const errorsByAttempt=[];

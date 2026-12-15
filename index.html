@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071018">
 <title>断电行动：人类黎明</title>
-<link rel="stylesheet" href="style.css?v=dev16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307131c'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2372f6d2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=dev18">
 </head>
 <body>
 <div id="stage">
@@ -48,6 +49,17 @@
         <small id="interact-key">站定自动交互</small>
         <i id="interact-progress"></i>
       </div>
+    </div>
+    <div id="segment-summary" class="segment-summary hidden" role="status" aria-live="polite">
+      <div class="segment-head"><small id="segment-depth">DEPTH 01 · 本段结算</small><b id="segment-total">000000</b></div>
+      <div class="segment-lines">
+        <span>本段用时 <b id="segment-time">00:00</b></span>
+        <span>时间奖励 <b id="segment-time-bonus">+0</b></span>
+        <span>无痕 <b id="segment-ghost-bonus">未达成</b></span>
+        <span>连击 <b id="segment-combo">×1.0 · 0 连</b></span>
+        <span>结算后芯片 <b id="segment-late">+0</b></span>
+      </div>
+      <p>继续向南进入下一段 · 结算后拾取的芯片仍按当前倍率计入总分，与 HUD 同步。</p>
     </div>
     <div id="toast" class="toast hidden" role="status"></div>
     <div id="control-hint" class="control-hint">右下摇杆移动 · 左侧 EMP · 靠近目标站定自动交互</div>
@@ -135,17 +147,22 @@
     </div>
   </section>
 
-  <section id="fail-screen" class="screen modal-screen hidden">
+  <section id="fail-screen" class="screen modal-screen fail-screen hidden">
     <div class="modal-card danger-card">
-      <p class="eyebrow">CONNECTION LOST</p><h2>行动失败</h2>
-      <p id="fail-reason" class="modal-copy">守卫发现了你。</p>
+      <p class="eyebrow">SIGNAL LOST · 现场复盘</p><h2>行动失败</h2>
+      <div class="fail-cause">
+        <p id="fail-reason" class="fail-lead">守卫发现了你。</p>
+        <p id="fail-detail" class="fail-detail"></p>
+        <p class="fail-hint">提示：红色锥形 = 会被发现，墙后/掩体能切断视线；被发现后先脱离视野，别在原地硬撑。</p>
+      </div>
       <p id="fail-taunt" class="guard-taunt hidden"></p>
       <div class="result-stats arcade-result-stats"><div><b id="fail-score">0</b><span>本局总分</span></div><div><b id="fail-round">1</b><span>到达轮数</span></div><div><b id="fail-combo">0</b><span>最高连击</span></div><div><b id="fail-chips">0</b><span>数据芯片</span></div><div><b id="fail-time">00:00</b><span>本局用时</span></div></div>
       <p id="fail-best" class="best-time"></p>
       <p id="fail-record" class="new-record hidden">新纪录</p>
-      <p id="checkpoint-note" class="modal-copy muted">本局已结束；刷新页面不会恢复已结束的行动。</p>
-      <button id="btn-retry" class="primary-button hidden">从检查点继续</button>
-      <button id="btn-restart-fail" class="primary-button">再来一局</button>
+      <div class="fail-actions">
+        <button id="btn-restart-fail" class="primary-button">同种子重开</button>
+        <button id="btn-new-fail" class="secondary-button">换一局</button>
+      </div>
       <button id="btn-home-fail" class="text-button">返回首页</button>
     </div>
   </section>
@@ -169,11 +186,13 @@
       <p class="eyebrow">FIELD MANUAL</p><h2>行动手册</h2>
       <div class="help-list">
         <p><b>移动</b>右下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
+        <p><b>警戒与软失败</b>被红色视野锥扫到会推高警戒。警戒满格不再直接结束整局：先扣 1 点生命，警戒回落到 70–80，1 秒无敌，并向附近守卫暴露你最后的位置，EMP 也会短暂锁定；同一段内第二次满格扣 2 点生命。生命归零才会失败，所以警戒满后要立刻脱离视线、躲到墙后。</p>
+        <p><b>首层教学</b>第 1 轮前 20 秒只有 3 名守卫上场，其中一名会从主通道横穿而过做一次视线演示。记住：红色锥形 = 会被发现，墙后和掩体 = 安全。</p>
         <p><b>掩体</b>进入掩体后看颜色：青色“隐蔽生效”表示未被持续目击；红色“已被目击”表示守卫看着你进入，仍会追来；黄色“正在搜索”表示守卫记得最后位置。趁红色状态脱离或使用 EMP，提前藏好并等守卫搜索结束才安全。</p>
-        <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们。</p>
+        <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们；刚触发警戒满格时会短暂锁定。</p>
         <p><b>交互</b>安检、终端、稳压节点和区域电源均在进入范围并站定后自动计时，无需长按；移动、惯性滑行、离开范围或受击会清零，回来重新计时。警戒过高时也会暂停接入。</p>
         <p><b>稳压顺序</b>第 2 轮起，接入后按 HUD 显示的 1→2→3 顺序完成 A/B/C 节点；只有高亮的下一节点会累计进度，错序不会完成。稳压读条会发出噪声并吸引附近守卫调查，正在追捕你的守卫不会被引开。你可以在脉冲后主动中断并提前转移，把守卫留在声源附近；移动、离开、受击或警戒过高会中断本次读条，已完成节点保留，但当前节点需要重新读条。</p>
-        <p><b>连续深入</b>第 1 段可任意顺序启动 A/B；第 2 段起按顺序完成三个节点，再关闭区域电源。断电后南侧通道开启，直接向南走进下一段，没有轮次卡、黑屏或传送；顶部 DEPTH 是内部深度与结算轮数。死亡、警戒满或超时即本局结束，不能从检查点继续；刷新页面可恢复尚未结束的一局。</p>
+        <p><b>连续深入</b>第 1 段可任意顺序启动 A/B；第 2 段起按顺序完成三个节点，再关闭区域电源。断电后南侧通道开启，直接向南走进下一段，没有轮次卡、黑屏或传送；顶部 DEPTH 是内部深度与结算轮数。断电瞬间会弹出非阻塞的本段结算面板，列出用时、时间奖励、无痕和连击；结算后继续捡芯片仍按当前倍率计入总分，面板总分会和 HUD 保持一致。生命归零或超时才会结束本局；刷新页面可恢复尚未结束的一局。</p>
         <p><b>得分与连击</b>接入、节点、断电和芯片都会加分。连续完成动作可把倍率从 ×1 提升到最高 ×3；被守卫直接看见或受击会立即清空连击，黄色搜索状态不会。快速完成有时间奖励，一段内未被看见且未受击还有无痕奖励。</p>
         <p><b>三类芯片</b>每段有 2 枚芯片：青色 D 是数据芯片，金色 E 补充 1 次 EMP（已满时转为额外分数），橙色 » 立即提供 5 秒移动加速。它们都会加分并增加连击。第 3 段起守卫会更聪明地绕墙追捕和脱困；第 5 段起猎手会主动争夺芯片，吃到后短时加速，可用 EMP 或掩体反制。最高分、最多轮数和最高连击只保存在本机。</p>
         <p><b>暂停</b>右上角可暂停；页面切到后台也会自动暂停。</p>
@@ -183,13 +202,13 @@
     </div>
   </section>
 </div>
-<script src="js/config.js?v=dev16"></script>
-<script src="js/level.js?v=dev16"></script>
-<script src="js/rules.js?v=dev16"></script>
-<script src="js/generator.js?v=dev16"></script>
-<script src="js/render.js?v=dev16"></script>
-<script src="js/input.js?v=dev16"></script>
-<script src="js/audio.js?v=dev16"></script>
-<script src="js/app.js?v=dev16"></script>
+<script src="js/config.js?v=dev18"></script>
+<script src="js/level.js?v=dev18"></script>
+<script src="js/rules.js?v=dev18"></script>
+<script src="js/generator.js?v=dev18"></script>
+<script src="js/render.js?v=dev18"></script>
+<script src="js/input.js?v=dev18"></script>
+<script src="js/audio.js?v=dev18"></script>
+<script src="js/app.js?v=dev18"></script>
 </body>
 </html>
