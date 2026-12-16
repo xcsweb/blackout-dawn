@@ -276,18 +276,18 @@
       if(e.type==='cover-search')toast('已进入掩体 · 黄色状态表示守卫正在搜索最后位置',2000,'cover');
       if(e.type==='guard-taunt'&&!e.finalHit){clearTimeout(toastTimer);hide('toast');}
       if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 数据库权限已解锁');const p=targetPosition('access');renderer.addBurst(p.x,p.y,'#72f6d2',26,150);}
-      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 稳压完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,'#ffd36a',26,150);}
+      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 破解完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,C.colors.mint,26,150);}
       if(e.type==='stabilizer-noise')sound('stabilizer-noise');
-      if(e.type==='stabilizer-complete'){sound('complete');saveProgress();toast('节点 C 稳压完成 · 噪声脉冲已扩散');const p=targetPosition('c');renderer.addBurst(p.x,p.y,'#ffd36a',32,180);}
+      if(e.type==='stabilizer-complete'){sound('complete');saveProgress();toast('节点 C 稳压完成 · 噪声脉冲已扩散');const p=targetPosition('c');renderer.addBurst(p.x,p.y,'#72f6d2',32,180);}
       if(e.type==='hit'&&e.source!=='alert'){sound('hit');renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
-      if(e.type==='score')renderer.addFloatingText(e.x!=null?e.x:state.player.x,e.y!=null?e.y:state.player.y,`+${e.points}`,e.kind==='chip'?'#72e6ff':'#ffd36a');
+      if(e.type==='score')renderer.addFloatingText(e.x!=null?e.x:state.player.x,e.y!=null?e.y:state.player.y,`+${e.points}`,e.kind==='chip'?'#72e6ff':'#bff3ff');
       if(e.type==='ghost-lost'||e.type==='combo-break')saveProgress();
       if(e.type==='chip-collected'){
         sound('complete');saveProgress();
         const label=e.chipType==='emp'?'EMP 芯片':e.chipType==='haste'?'疾速芯片':'数据芯片';
         const benefit=e.actor==='ai'?'守卫加速！':e.resource==='emp'?'EMP +1':e.resource==='overflow'?'EMP 已满 · 转化 +100 分':e.resource==='haste'?'移动加速 5 秒':`+${e.points||200} 分`;
         toast(`${label} · ${benefit}`,e.actor==='ai'?1800:2200,e.actor==='ai'?'danger':'score');
-        renderer.addBurst(e.x,e.y,e.chipType==='emp'?'#ffd36a':e.chipType==='haste'?'#ff8b68':'#72e6ff',20,140);
+        renderer.addBurst(e.x,e.y,e.chipType==='emp'?C.colors.empChip:e.chipType==='haste'?C.colors.hasteChip:C.colors.dataChip,20,140);
       }
       if(e.type==='hunter-contest')toast('猎手正在争夺芯片 · 抢先拾取或用 EMP 拦截',2000,'danger');
       if(e.type==='multiplier-up'){sound('complete');toast(`连击倍率提升至 ×${e.multiplier.toFixed(1)}`,1500,'score');}
@@ -321,13 +321,13 @@
       const haste=$('haste-value');haste.classList.toggle('hidden',!(state.player.haste>0));
       if(state.player.haste>0)haste.textContent=`疾速 ${state.player.haste.toFixed(1)}s`;
     }
-    $('objective-text').textContent=state.lockReason||o.title;
+    $('objective-text').textContent=o.title;
     $('objective-detail').textContent=state.lockReason||o.detail;
     const health=$('health');if(health.querySelectorAll('i').length!==3)health.insertAdjacentHTML('afterbegin','<i></i><i></i><i></i>');
     health.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('off',i>=state.player.health));
     $('health-text').textContent=`生命 ${state.player.health}/3`;
     $('alert-fill').style.width=state.alert+'%';
-    $('alert-fill').style.background=state.alert>65?'#ff5f68':state.alert>30?'#ffd36a':'#72f6d2';
+    $('alert-fill').style.background=state.alert>65?'#ff5f68':state.alert>30?'#ff9a5c':'#72f6d2';
     const coverLabel=state.player.coverState==='exposed'?'已被目击':state.player.coverState==='search'?'搜索最后位置':'隐蔽生效';
     $('alert-text').textContent=state.alert>75?'追捕中':state.alert>30?'被怀疑':state.player.hidden?coverLabel:'未发现';
     $('alert-text').classList.toggle('cover-safe',state.player.hidden&&state.player.coverState==='safe');
@@ -346,15 +346,22 @@
     cd.style.height=empLocked?(state.emp.lock/C.alertSoft.empLockSeconds*100)+'%':state.emp.cooldown>0?(state.emp.cooldown/C.emp.cooldown*100)+'%':'0';
     $('btn-emp').disabled=state.emp.charges<=0||state.emp.cooldown>0||empLocked;
     const near=R.nearbyInteraction(state),btn=$('btn-interact');
-    if(near&&!near.locked){
-      btn.classList.remove('hidden');btn.classList.add('automatic');
-      $('interact-label').textContent=near.kind==='power'?'正在关闭电源':near.kind==='access'?'正在接入安检':near.kind==='stabilizer'?'正在稳压节点 C':state.sequence?`正在稳压节点 ${near.id.toUpperCase()}`:'正在破解终端';
+    if(near&&near.locked){
+      // 锁定态也保留底部提示，明确告诉玩家缺哪一步。
+      btn.classList.remove('hidden');btn.classList.remove('automatic');btn.classList.add('locked');
+      $('interact-label').textContent=/锁定/.test(near.reason)?near.reason:`锁定 · ${near.reason}`;
+      $('interact-key').textContent='完成前置目标后自动解锁';
+      $('interact-progress').style.width='0%';
+      btn.setAttribute('aria-valuenow','0');
+      if(force)toast(near.reason);
+    }else if(near){
+      btn.classList.remove('hidden');btn.classList.remove('locked');btn.classList.add('automatic');
+      $('interact-label').textContent=near.kind==='power'?'正在关闭电源':near.kind==='access'?'正在接入安检':near.kind==='stabilizer'?'正在稳压节点 C':state.sequence?`正在破解终端 ${near.id.toUpperCase()}`:'正在破解终端';
       $('interact-key').textContent=near.kind==='stabilizer'||state.sequence?'自动进行 · 噪声可能吸引守卫':'自动进行 · 移动/离开重置';
       $('interact-progress').style.width=(state.interaction.progress*100)+'%';
       btn.setAttribute('aria-valuenow',String(Math.round(state.interaction.progress*100)));
     }else{
-      btn.classList.remove('automatic');btn.classList.add('hidden');btn.setAttribute('aria-valuenow','0');
-      if(near&&near.locked&&force)toast(near.reason);
+      btn.classList.remove('automatic');btn.classList.remove('locked');btn.classList.add('hidden');btn.setAttribute('aria-valuenow','0');
     }
     const moving=Math.hypot(state.player.vx,state.player.vy)>25;
     if(moving&&$('toast').dataset.kind==='intro')hide('toast');
@@ -476,7 +483,7 @@
       generateWorld:seed=>G.createWorld({seed}),
       sectorLevel:value=>state?state.world.sectorLevel(value):null,
       audioController:audio,
-      version:'infinite-canvas-dev25'
+      version:'infinite-canvas-dev29'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
