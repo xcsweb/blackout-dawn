@@ -1,0 +1,190 @@
+{
+  "spec": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSeconds": 45.5,
+    "totalFrames": 1365
+  },
+  "capture": {
+    "seed": 7,
+    "cssWidth": 405,
+    "cssHeight": 720,
+    "dpr": 2.6666666667,
+    "url": "http://127.0.0.1:8137/index.html",
+    "workDir": "/tmp/blackout-promo",
+    "settleTutorialFrames": 620
+  },
+  "music": {
+    "file": "assets/audio/passing-action.mp3",
+    "bpm": 115.98,
+    "beatPeriod": 0.51725,
+    "beatOffset": 0.105,
+    "duration": 44.67
+  },
+  "cuts": [
+    {
+      "id": "s1",
+      "segment": "open",
+      "offset": 55,
+      "frames": 127,
+      "note": "开场：出生点走廊向下走，站上安检接入点读完条；镜头锁定玩家、地形流式加载"
+    },
+    {
+      "id": "s2",
+      "segment": "cover",
+      "offset": 6,
+      "frames": 156,
+      "note": "守卫沿巡逻线走来，玩家藏在掩体后，视野锥被掩体切断，警戒保持 0"
+    },
+    {
+      "id": "s3",
+      "segment": "a0",
+      "anchor": "a0",
+      "post": 8,
+      "frames": 46,
+      "note": "终端 A 读条完成，目标卡切换到终端 B"
+    },
+    {
+      "id": "s4",
+      "segment": "b0",
+      "anchor": "b0",
+      "post": 8,
+      "frames": 47,
+      "note": "终端 B 读条完成，目标卡切换到总电源"
+    },
+    {
+      "id": "s5",
+      "segment": "spotted",
+      "anchor": "grab",
+      "post": 20,
+      "frames": 124,
+      "note": "守卫折返发现玩家并抓伤，生命 3/3 → 2/3，对局继续"
+    },
+    {
+      "id": "s6",
+      "segment": "emp",
+      "offset": 0,
+      "frames": 124,
+      "note": "追捕中释放 EMP，守卫瘫痪 4 秒，玩家向南脱身"
+    },
+    {
+      "id": "s7",
+      "segment": "power0",
+      "anchor": "power0",
+      "post": 55,
+      "frames": 124,
+      "note": "总电源读条断电，南侧闸门开启"
+    },
+    {
+      "id": "s8",
+      "segment": "descend",
+      "anchor": "sector1",
+      "post": 90,
+      "frames": 124,
+      "note": "走出闸门进入深度 02，画布连续、深度标签变化"
+    },
+    {
+      "id": "s9",
+      "segment": "access1",
+      "anchor": "access1",
+      "post": 8,
+      "frames": 31,
+      "note": "深度 02 安检接入完成"
+    },
+    {
+      "id": "s10",
+      "segment": "a1",
+      "anchor": "a1",
+      "post": 8,
+      "frames": 31,
+      "note": "深度 02 顺序链 1/3 终端 A"
+    },
+    {
+      "id": "s11",
+      "segment": "c1",
+      "anchor": "c1",
+      "post": 8,
+      "frames": 31,
+      "note": "深度 02 顺序链 2/3 稳压节点 C，噪声脉冲扩散"
+    },
+    {
+      "id": "s12",
+      "segment": "b1",
+      "frames": 31,
+      "note": "深度 02 顺序链 3/3 终端 B",
+      "offset": 0
+    },
+    {
+      "id": "s13",
+      "segment": "power1",
+      "anchor": "power1",
+      "post": 50,
+      "frames": 124,
+      "note": "深度 02 总电源断电、闸门开启"
+    },
+    {
+      "id": "s14",
+      "segment": "descend2",
+      "anchor": "sector2",
+      "post": 70,
+      "frames": 94,
+      "note": "继续向下潜入深度 03"
+    },
+    {
+      "id": "s15",
+      "segment": "endcard",
+      "offset": 0,
+      "frames": 151,
+      "endcard": true,
+      "note": "结尾卡：游戏名、标语、试玩地址、音乐署名"
+    }
+  ],
+  "captions": [
+    {
+      "start": 12,
+      "frames": 115,
+      "text": "一整张无限画布 · 镜头只跟着你往下"
+    },
+    {
+      "start": 137,
+      "frames": 146,
+      "text": "贴墙、钻掩体 · 红色视野锥会被切断"
+    },
+    {
+      "start": 292,
+      "frames": 84,
+      "text": "站定自动读条 · 接入安检、破解终端"
+    },
+    {
+      "start": 386,
+      "frames": 114,
+      "text": "被看见只扣一格血 · 不会立刻出局"
+    },
+    {
+      "start": 510,
+      "frames": 114,
+      "text": "追捕压上来？一发 EMP 让它短路"
+    },
+    {
+      "start": 634,
+      "frames": 114,
+      "text": "总电源一断 · 南侧闸门自动打开"
+    },
+    {
+      "start": 758,
+      "frames": 114,
+      "text": "不换地图 · 穿过闸门就是深度 02"
+    },
+    {
+      "start": 882,
+      "frames": 114,
+      "text": "更深一层起顺序锁定|终端 → 稳压 → 终端"
+    },
+    {
+      "start": 1006,
+      "frames": 114,
+      "text": "再断电、再开门 · 永远还有下一层"
+    }
+  ]
+}

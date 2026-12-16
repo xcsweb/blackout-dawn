@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  body { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 348px;
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .plate { position: relative; display: inline-block; max-width: 952px; padding: 24px 40px 26px;
+    background: rgba(5,14,19,.80); border: 2px solid rgba(255,211,106,.34); border-radius: 20px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35) inset; }
+  .plate::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 4px;
+    background: linear-gradient(#ffd36a, #72f6d2); border-radius: 4px; }
+  .text { color: #fff7e4; font-size: 44px; font-weight: 700; line-height: 1.42; letter-spacing: .015em;
+    text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+  <div class="plate"><div class="text" id="t"></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const raw = q.get('t') || '';
+  const el = document.getElementById('t');
+  raw.split('|').forEach((line, i) => {
+    if (i) el.appendChild(document.createElement('br'));
+    el.appendChild(document.createTextNode(line));
+  });
+</script>
+</body>
+</html>
