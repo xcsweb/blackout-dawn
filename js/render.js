@@ -82,7 +82,7 @@
     focus(x,y,snap){if(snap){this.camera.x=x;this.camera.y=y;this.camera.zoom=this.baseZoom||this.fitZoom();this.playerRender={x,y};this.guardRender.clear();this.lastState=null;}this.clampCamera();}
     interpolatePosition(entity,alpha){
       const x=Number.isFinite(entity.prevX)?entity.prevX:entity.x,y=Number.isFinite(entity.prevY)?entity.prevY:entity.y;
-      // 瞬移、检查点重置或加载新楼层时不做跨地图补间。
+      // 瞬移、重置到最近目标或加载新深度时不做跨地图补间。
       if(Math.hypot(entity.x-x,entity.y-y)>180)return {x:entity.x,y:entity.y};
       return {x:x+(entity.x-x)*alpha,y:y+(entity.y-y)*alpha};
     }
@@ -801,8 +801,8 @@
         const title=node.done?`✓ ${baseTitle} · ${doneSuffix}`:baseTitle;
         let subtitle='';
         if(node.done){
-          subtitle=t.kind==='access'?'数据库权限已解锁':t.kind==='terminal'?'终端已上线 · 进度已保存':
-            t.kind==='stabilizer'?'稳压完成 · 进度已保存':'安全模式已启用';
+          subtitle=t.kind==='access'?'数据库权限已解锁':t.kind==='terminal'?'终端已上线':
+            t.kind==='stabilizer'?'稳压完成':'安全模式已启用';
         }else if(node.current){
           subtitle=t.kind==='access'?'当前目标 · 站定自动接入':t.kind==='power'?'当前目标 · 站定自动断电':
             t.kind==='stabilizer'?'当前目标 · 稳压会发出噪声':'当前目标 · 破解会发出噪声';
