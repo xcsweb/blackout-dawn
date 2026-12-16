@@ -1,0 +1,14 @@
+{
+  "seed": 7,
+  "cssWidth": 405,
+  "cssHeight": 720,
+  "dpr": 2.6666666667,
+  "url": "http://127.0.0.1:8138/index.html",
+  "workDir": "/tmp/blackout-raw",
+  "menuFrames": 30,
+  "coverHold": 30,
+  "gateHold": 18,
+  "tailFrames": 24,
+  "music": { "file": "assets/audio/passing-action.mp3" },
+  "output": "blackout-dawn-dev29-gameplay-1080x1920.mp4"
+}
