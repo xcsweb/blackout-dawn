@@ -1,0 +1,3232 @@
+{
+ "390x600": {
+  "scenarios": {
+   "near-objective-2r": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 460,
+      "y": 600,
+      "title": "前往安检接入点"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 283.2250000169669,
+       "bottom": 310.2250000169669,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999999349605,
+         "right": 217.08000000650395,
+         "top": 336.1450000104629,
+         "bottom": 380.3050000234708
+        },
+        "screen": {
+         "x": 195,
+         "y": 358.2250000169669
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 172.91999999349605,
+       "right": 217.08000000650395,
+       "top": 336.1450000104629,
+       "bottom": 380.3050000234708,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "交互",
+      "key": "站定自动交互",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 460,
+       "y": 600,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 310,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1930,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 460,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1930,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerWorld": {
+      "x": 460,
+      "y": 480
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 133.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/near-objective-2r.png"
+   },
+   "read-arrow": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "1/3 · 终端 A",
+     "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+     "obj": {
+      "id": "a",
+      "x": 950,
+      "y": 3440,
+      "title": "1/3 · 终端 A"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 213.25,
+      "bottom": 299,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "subtitle": "当前目标 · 破解会发出噪声",
+       "left": 132.55672454833984,
+       "right": 257.44327545166016,
+       "top": 241.625,
+       "bottom": 268.625,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999932215333,
+         "right": 217.08000067784667,
+         "top": 294.54499932215333,
+         "bottom": 338.70500067784667
+        },
+        "screen": {
+         "x": 195,
+         "y": 316.625
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 172.91999932215333,
+       "right": 217.08000067784667,
+       "top": 294.54499932215333,
+       "bottom": 338.70500067784667,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "access",
+       "left": 14.855994469655405,
+       "right": 39.14399521528673,
+       "top": 64.48099225928584,
+       "bottom": 88.76899300491718,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 208.68960042026492,
+       "y": 302.9353995797351
+      }
+     ],
+     "interact": {
+      "visible": true,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 216.953125,
+       "right": 368,
+       "top": 369,
+       "bottom": 428
+      },
+      "lab": {
+       "left": 231.953125,
+       "right": 353,
+       "top": 380,
+       "bottom": 400
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 600,
+       "y": 2940,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 950,
+       "y": 3440,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 310,
+       "y": 3440,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      },
+      {
+       "id": "power",
+       "x": 640,
+       "y": 4390,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+       }
+      },
+      {
+       "id": "c",
+       "x": 220,
+       "y": 3900,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 600,
+       "y": 2940,
+       "color": "80,210,255"
+      },
+      {
+       "x": 950,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 220,
+       "y": 3900,
+       "color": "120,210,220"
+      },
+      {
+       "x": 640,
+       "y": 4390,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 316.625
+     },
+     "playerWorld": {
+      "x": 950,
+      "y": 3440
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 165.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/read-arrow.png"
+   },
+   "bottom-b": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 460,
+      "y": 600,
+      "title": "前往安检接入点"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 63.727546504593334,
+      "y": 267.1781362081717,
+      "distanceY": 293.1781362081717,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 36,
+      "text": "接入 · 36m"
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 12,
+       "right": 126.88656616210938,
+       "top": 179.98528907149972,
+       "bottom": 206.98528907149972,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": -4.1030441697149165,
+         "right": 42.19320773920778,
+         "top": 231.8371631170384,
+         "bottom": 278.1334150259611
+        },
+        "screen": {
+         "x": 19.04508178474643,
+         "y": 254.98528907149972
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": -4.1030441697149165,
+       "right": 42.19320773920778,
+       "top": 231.8371631170384,
+       "bottom": 278.1334150259611,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 460,
+       "y": 600,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1930,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 460,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1930,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerWorld": {
+      "x": 809.6579487179488,
+      "y": 690.6953205128206
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 133.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/bottom-b.png"
+   },
+   "power-lock-button": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活",
+     "obj": {
+      "id": "a",
+      "x": 230,
+      "y": 1000,
+      "title": "启动终端 A"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 292,
+      "visible": false,
+      "x": 135.30557430027216,
+      "y": 199.25,
+      "distanceY": 225.25,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 95,
+      "text": "A · 95m"
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "主电源室锁定：还需终端 A B",
+       "left": 127.00008392333984,
+       "right": 262.99991607666016,
+       "top": 254.4250010060136,
+       "bottom": 281.4250010060136,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.9199992287229,
+         "right": 217.0800007712771,
+         "top": 307.3450002347365,
+         "bottom": 351.50500177729066
+        },
+        "screen": {
+         "x": 195,
+         "y": 329.4250010060136
+        },
+        "color": "#b48cff"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "power",
+       "left": 172.9199992287229,
+       "right": 217.0800007712771,
+       "top": 307.3450002347365,
+       "bottom": 351.50500177729066,
+       "color": "#b48cff"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": true,
+      "locked": true,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 184.671875,
+       "right": 368,
+       "top": 362,
+       "bottom": 428
+      },
+      "lab": {
+       "left": 199.671875,
+       "right": 353,
+       "top": 373,
+       "bottom": 389.1875
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 600,
+       "y": 540,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 230,
+       "y": 1000,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1930,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 600,
+       "y": 540,
+       "color": "80,210,255"
+      },
+      {
+       "x": 230,
+       "y": 1000,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1930,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerWorld": {
+      "x": 600,
+      "y": 1870
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 133.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/power-lock-button.png"
+   },
+   "power-light": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "关闭区域电源",
+     "detail": "进入核心并站定，自动断电；移动或离开将重置",
+     "obj": {
+      "id": "power",
+      "x": 640,
+      "y": 1990,
+      "title": "关闭区域电源"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 195,
+      "y": 282,
+      "distanceY": 308,
+      "targetId": "power",
+      "tag": "电源",
+      "dist": 18,
+      "text": "电源 · 18m"
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "当前目标 · 站定自动断电",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 312.0250038158387,
+       "bottom": 339.0250038158387,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999902484122,
+         "right": 217.08000097515878,
+         "top": 364.94500284067993,
+         "bottom": 409.1050047909975
+        },
+        "screen": {
+         "x": 195,
+         "y": 387.0250038158387
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "power",
+       "left": 172.91999902484122,
+       "right": 217.08000097515878,
+       "top": 364.94500284067993,
+       "bottom": 409.1050047909975,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "a",
+       "left": 5.255991619994173,
+       "right": 29.54399269266884,
+       "top": -52.31901558770119,
+       "bottom": -28.031014515026524,
+       "color": "#72f6d2"
+      },
+      {
+       "id": "b",
+       "left": 322.05600561140284,
+       "right": 346.3440066840775,
+       "top": -52.31901558770119,
+       "bottom": -28.031014515026524,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 520,
+       "y": 640,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 270,
+       "y": 1100,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 930,
+       "y": 1100,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 640,
+       "y": 1990,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 520,
+       "y": 640,
+       "color": "80,210,255"
+      },
+      {
+       "x": 270,
+       "y": 1100,
+       "color": "80,210,255"
+      },
+      {
+       "x": 930,
+       "y": 1100,
+       "color": "80,210,255"
+      },
+      {
+       "x": 640,
+       "y": 1990,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerWorld": {
+      "x": 640,
+      "y": 1810
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 133.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/power-light.png"
+   },
+   "regression-cards": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "向下深入",
+     "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+     "obj": {
+      "id": "descend",
+      "x": 600,
+      "y": 4667,
+      "title": "向下深入"
+     },
+     "w": 390,
+     "h": 600,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "arrow": {
+      "top": 213.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 274.2486865892179,
+      "y": 291.3688640918974,
+      "distanceY": 317.3688640918974,
+      "targetId": "descend",
+      "tag": "闸门",
+      "dist": 142,
+      "text": "闸门 · 142m"
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 1/3 · 终端 A · 数据库 · 已破解",
+       "subtitle": "终端已上线 · 进度已保存",
+       "left": 107.89769744873047,
+       "right": 282.10230255126953,
+       "top": 319.355534148286,
+       "bottom": 346.355534148286,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 171.16263619452565,
+         "right": 218.83736380547435,
+         "top": 370.51817034281163,
+         "bottom": 418.19289795376034
+        },
+        "screen": {
+         "x": 195,
+         "y": 394.355534148286
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 404.71698113207555,
+       "right": 430.9380813180973,
+       "top": 132.50727478076,
+       "bottom": 158.7283749667818,
+       "color": "#72f6d2"
+      },
+      {
+       "id": "a",
+       "left": 171.16263619452565,
+       "right": 218.83736380547435,
+       "top": 370.51817034281163,
+       "bottom": 418.19289795376034,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 209.7791655593941,
+       "y": 379.5763685888919
+      }
+     ],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 680,
+       "y": 2960,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 3440,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 950,
+       "y": 3440,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 4370,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "c",
+       "x": 600,
+       "y": 3850,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 680,
+       "y": 2960,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 950,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 3850,
+       "color": "120,210,220"
+      },
+      {
+       "x": 600,
+       "y": 4370,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 316.625
+     },
+     "playerWorld": {
+      "x": 250,
+      "y": 3290
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 165.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x600/regression-cards.png"
+   }
+  },
+  "errors": []
+ },
+ "390x844": {
+  "scenarios": {
+   "near-objective-2r": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 740,
+      "y": 600,
+      "title": "前往安检接入点"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 395.72500001498577,
+       "bottom": 422.72500001498577,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999999425548,
+         "right": 217.08000000574452,
+         "top": 448.64500000924124,
+         "bottom": 492.8050000207303
+        },
+        "screen": {
+         "x": 195,
+         "y": 470.72500001498577
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 172.91999999425548,
+       "right": 217.08000000574452,
+       "top": 448.64500000924124,
+       "bottom": 492.8050000207303,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "交互",
+      "key": "站定自动交互",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 740,
+       "y": 600,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 310,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 520,
+       "y": 1940,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 740,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 520,
+       "y": 1940,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerWorld": {
+      "x": 740,
+      "y": 480
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/near-objective-2r.png"
+   },
+   "read-arrow": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "1/3 · 终端 A",
+     "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+     "obj": {
+      "id": "a",
+      "x": 1020,
+      "y": 3460,
+      "title": "1/3 · 终端 A"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 170.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 218.25,
+      "bottom": 543,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "subtitle": "当前目标 · 破解会发出噪声",
+       "left": 132.55672454833984,
+       "right": 257.44327545166016,
+       "top": 354.125,
+       "bottom": 381.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999921075404,
+         "right": 217.08000078924596,
+         "top": 407.04499921075404,
+         "bottom": 451.20500078924596
+        },
+        "screen": {
+         "x": 195,
+         "y": 429.125
+        },
+        "color": "#ffd36a"
+       }
+      },
+      {
+       "id": "access",
+       "text": "✓ 安检接入点 · 已接入",
+       "subtitle": "数据库权限已解锁",
+       "left": 12,
+       "right": 136.19483947753906,
+       "top": 275.5249927938411,
+       "bottom": 302.5249927938411,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 9.719993377196843,
+         "right": 53.87999495568879,
+         "top": 205.44499200459512,
+         "bottom": 249.6049935830871
+        },
+        "screen": {
+         "x": 31.799994166442815,
+         "y": 227.5249927938411
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 172.91999921075404,
+       "right": 217.08000078924596,
+       "top": 407.04499921075404,
+       "bottom": 451.20500078924596,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "access",
+       "left": 9.719993377196843,
+       "right": 53.87999495568879,
+       "top": 205.44499200459512,
+       "bottom": 249.6049935830871,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 208.6896004893325,
+       "y": 415.4353995106675
+      }
+     ],
+     "interact": {
+      "visible": true,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 216.953125,
+       "right": 368,
+       "top": 613,
+       "bottom": 672
+      },
+      "lab": {
+       "left": 231.953125,
+       "right": 353,
+       "top": 624,
+       "bottom": 644
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 680,
+       "y": 3040,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 1020,
+       "y": 3460,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 310,
+       "y": 3440,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 4330,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+       }
+      },
+      {
+       "id": "c",
+       "x": 360,
+       "y": 3880,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 680,
+       "y": 3040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 3460,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 360,
+       "y": 3880,
+       "color": "120,210,220"
+      },
+      {
+       "x": 600,
+       "y": 4330,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 429.125
+     },
+     "playerWorld": {
+      "x": 1020,
+      "y": 3460
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 170.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/read-arrow.png"
+   },
+   "bottom-b": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 680,
+      "y": 560,
+      "title": "前往安检接入点"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 127.81078926388516,
+      "y": 476.8982195057135,
+      "distanceY": 501.8982195057135,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 18
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 70.36750618283047,
+       "right": 185.25407234493986,
+       "top": 401.8982195057135,
+       "bottom": 428.8982195057135,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 103.9734254584108,
+         "right": 151.64815306935952,
+         "top": 453.06085570023913,
+         "bottom": 500.73558331118784
+        },
+        "screen": {
+         "x": 127.81078926388516,
+         "y": 476.8982195057135
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 103.9734254584108,
+       "right": 151.64815306935952,
+       "top": 453.06085570023913,
+       "bottom": 500.73558331118784,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 680,
+       "y": 560,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 310,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 640,
+       "y": 1990,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 680,
+       "y": 560,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 640,
+       "y": 1990,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerWorld": {
+      "x": 809.6579487179488,
+      "y": 436.93403846153853
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/bottom-b.png"
+   },
+   "power-lock-button": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活",
+     "obj": {
+      "id": "a",
+      "x": 250,
+      "y": 1040,
+      "title": "启动终端 A"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 536,
+      "visible": false,
+      "x": 148.95533658516007,
+      "y": 204.25,
+      "distanceY": 230.25,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 88,
+      "text": "A · 88m"
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "主电源室锁定：还需终端 A B",
+       "left": 127.00008392333984,
+       "right": 262.99991607666016,
+       "top": 366.92500108019044,
+       "bottom": 393.92500108019044,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.919999171854,
+         "right": 217.080000828146,
+         "top": 419.84500025204443,
+         "bottom": 464.00500190833645
+        },
+        "screen": {
+         "x": 195,
+         "y": 441.92500108019044
+        },
+        "color": "#b48cff"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 53.25599468366271,
+       "right": 77.54399559462333,
+       "top": -2.219015578146477,
+       "bottom": 22.06898533281413,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "b",
+       "left": 398.856007645948,
+       "right": 423.1440085569086,
+       "top": -21.419016298273455,
+       "bottom": 2.868984612687152,
+       "color": "#78909a"
+      },
+      {
+       "id": "power",
+       "left": 172.919999171854,
+       "right": 217.080000828146,
+       "top": 419.84500025204443,
+       "bottom": 464.00500190833645,
+       "color": "#b48cff"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": true,
+      "locked": true,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 184.671875,
+       "right": 368,
+       "top": 606,
+       "bottom": 672
+      },
+      "lab": {
+       "left": 199.671875,
+       "right": 353,
+       "top": 617,
+       "bottom": 633.1875
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 520,
+       "y": 640,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 970,
+       "y": 1000,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 520,
+       "y": 1940,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 520,
+       "y": 640,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 970,
+       "y": 1000,
+       "color": "80,210,255"
+      },
+      {
+       "x": 520,
+       "y": 1940,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerWorld": {
+      "x": 520,
+      "y": 1880
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/power-lock-button.png"
+   },
+   "power-light": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "关闭区域电源",
+     "detail": "进入核心并站定，自动断电；移动或离开将重置",
+     "obj": {
+      "id": "power",
+      "x": 600,
+      "y": 1970,
+      "title": "关闭区域电源"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 195,
+      "y": 499.5250035153854,
+      "distanceY": 524.5250035153854,
+      "targetId": "power",
+      "tag": "电源",
+      "dist": 18
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "当前目标 · 站定自动断电",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 424.5250035153854,
+       "bottom": 451.5250035153854,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999910162374,
+         "right": 217.08000089837626,
+         "top": 477.4450026170091,
+         "bottom": 521.6050044137617
+        },
+        "screen": {
+         "x": 195,
+         "y": 499.5250035153854
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "power",
+       "left": 172.91999910162374,
+       "right": 217.08000089837626,
+       "top": 477.4450026170091,
+       "bottom": 521.6050044137617,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "a",
+       "left": 14.855992670421458,
+       "right": 39.14399365863535,
+       "top": 40.98098485845394,
+       "bottom": 65.26898584666783,
+       "color": "#72f6d2"
+      },
+      {
+       "id": "b",
+       "left": 350.85600634136466,
+       "right": 375.1440073295785,
+       "top": 40.98098485845394,
+       "bottom": 65.26898584666783,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 520,
+       "y": 640,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 1040,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 950,
+       "y": 1040,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1970,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 520,
+       "y": 640,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 950,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1970,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerWorld": {
+      "x": 600,
+      "y": 1790
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/power-light.png"
+   },
+   "regression-cards": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "向下深入",
+     "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+     "obj": {
+      "id": "descend",
+      "x": 600,
+      "y": 4667,
+      "title": "向下深入"
+     },
+     "w": 390,
+     "h": 844,
+     "hudBottom": 170.25,
+     "playBottom": 680,
+     "arrow": {
+      "top": 218.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 233.4742158745865,
+      "y": 576,
+      "distanceY": 598,
+      "targetId": "descend",
+      "tag": "闸门",
+      "dist": 142,
+      "text": "闸门 · 142m"
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 1/3 · 终端 A · 数据库 · 已破解",
+       "subtitle": "终端已上线 · 进度已保存",
+       "left": 107.89769744873047,
+       "right": 282.10230255126953,
+       "top": 431.855534148286,
+       "bottom": 458.855534148286,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 171.16263619452565,
+         "right": 218.83736380547435,
+         "top": 483.01817034281163,
+         "bottom": 530.6928979537604
+        },
+        "screen": {
+         "x": 195,
+         "y": 506.855534148286
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 171.16263619452565,
+       "right": 218.83736380547435,
+       "top": 483.01817034281163,
+       "bottom": 530.6928979537604,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 209.7791655593941,
+       "y": 492.0763685888919
+      }
+     ],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 680,
+       "y": 2960,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 180,
+       "y": 3460,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 950,
+       "y": 3440,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 640,
+       "y": 4390,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "c",
+       "x": 360,
+       "y": 3880,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 680,
+       "y": 2960,
+       "color": "80,210,255"
+      },
+      {
+       "x": 180,
+       "y": 3460,
+       "color": "80,210,255"
+      },
+      {
+       "x": 950,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 360,
+       "y": 3880,
+       "color": "120,210,220"
+      },
+      {
+       "x": 640,
+       "y": 4390,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 429.125
+     },
+     "playerWorld": {
+      "x": 180,
+      "y": 3310
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 170.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/390x844/regression-cards.png"
+   }
+  },
+  "errors": []
+ },
+ "desktop-1280x800": {
+  "scenarios": {
+   "near-objective-2r": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 460,
+      "y": 600,
+      "title": "前往安检接入点"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 562,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 202.5567169189453,
+       "right": 317.4432830810547,
+       "top": 374.32598330836913,
+       "bottom": 401.32598330836913,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 237.68962306512518,
+         "right": 282.31037693487485,
+         "top": 427.0156063734943,
+         "bottom": 471.636360243244
+        },
+        "screen": {
+         "x": 260,
+         "y": 449.32598330836913
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 237.68962306512518,
+       "right": 282.31037693487485,
+       "top": 427.0156063734943,
+       "bottom": 471.636360243244,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "交互",
+      "key": "站定自动交互",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 460,
+       "y": 600,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 930,
+       "y": 1100,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1930,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 460,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 930,
+       "y": 1100,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1930,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerWorld": {
+      "x": 460,
+      "y": 480
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/near-objective-2r.png"
+   },
+   "read-arrow": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "1/3 · 终端 A",
+     "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+     "obj": {
+      "id": "a",
+      "x": 250,
+      "y": 3440,
+      "title": "1/3 · 终端 A"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 170.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 218.25,
+      "bottom": 499,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "subtitle": "当前目标 · 破解会发出噪声",
+       "left": 197.55672454833984,
+       "right": 322.44327545166016,
+       "top": 332.125,
+       "bottom": 359.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 237.9199956729556,
+         "right": 282.08000432704443,
+         "top": 385.04499567295557,
+         "bottom": 429.20500432704443
+        },
+        "screen": {
+         "x": 260,
+         "y": 407.125
+        },
+        "color": "#ffd36a"
+       }
+      },
+      {
+       "id": "access",
+       "text": "✓ 安检接入点 · 已接入",
+       "subtitle": "数据库权限已解锁",
+       "left": 383.80516052246094,
+       "right": 508,
+       "top": 224.72495484823224,
+       "bottom": 251.72495484823224,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 0.55,
+        "rect": {
+         "left": 454.2560380685842,
+         "right": 478.5440428283331,
+         "top": 164.58095246835782,
+         "bottom": 188.86895722810667
+        },
+        "screen": {
+         "x": 466.40004044845864,
+         "y": 176.72495484823224
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 237.9199956729556,
+       "right": 282.08000432704443,
+       "top": 385.04499567295557,
+       "bottom": 429.20500432704443,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "power",
+       "left": 454.2560380685842,
+       "right": 478.5440428283331,
+       "top": 826.9810822796901,
+       "bottom": 851.269087039439,
+       "color": "#b48cff"
+      },
+      {
+       "id": "access",
+       "left": 454.2560380685842,
+       "right": 478.5440428283331,
+       "top": 164.58095246835782,
+       "bottom": 188.86895722810667,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 273.68960268276754,
+       "y": 393.43539731723246
+      }
+     ],
+     "interact": {
+      "visible": true,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 726.953125,
+       "right": 878,
+       "top": 569,
+       "bottom": 628
+      },
+      "lab": {
+       "left": 741.953125,
+       "right": 863,
+       "top": 580,
+       "bottom": 600
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 680,
+       "y": 2960,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 3440,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 3460,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      },
+      {
+       "id": "power",
+       "x": 680,
+       "y": 4340,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+       }
+      },
+      {
+       "id": "c",
+       "x": 980,
+       "y": 3900,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "顺序锁定：请先前往节点 A（1/3）"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 680,
+       "y": 2960,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 3440,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 3460,
+       "color": "80,210,255"
+      },
+      {
+       "x": 980,
+       "y": 3900,
+       "color": "120,210,220"
+      },
+      {
+       "x": 680,
+       "y": 4340,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 407.125
+     },
+     "playerWorld": {
+      "x": 250,
+      "y": 3440
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 170.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/read-arrow.png"
+   },
+   "bottom-b": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 600,
+      "y": 600,
+      "title": "前往安检接入点"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 562,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 132.9962600619189,
+       "right": 247.88282622402826,
+       "top": 336.9979425196379,
+       "bottom": 363.9979425196379,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 163.36141270305288,
+         "right": 217.51767358289428,
+         "top": 384.9198120797172,
+         "bottom": 439.0760729595586
+        },
+        "screen": {
+         "x": 190.43954314297358,
+         "y": 411.9979425196379
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "access",
+       "left": 163.36141270305288,
+       "right": 217.51767358289428,
+       "top": 384.9198120797172,
+       "bottom": 439.0760729595586,
+       "color": "#ffd36a"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "正在破解终端 A",
+      "key": "自动进行 · 噪声可能吸引守卫",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 600,
+       "y": 600,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 310,
+       "y": 1040,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "b",
+       "x": 970,
+       "y": 1000,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1970,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 600,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 310,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 970,
+       "y": 1000,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1970,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerWorld": {
+      "x": 718.1684615384615,
+      "y": 564.5412980769231
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/bottom-b.png"
+   },
+   "power-lock-button": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活",
+     "obj": {
+      "id": "a",
+      "x": 180,
+      "y": 1060,
+      "title": "启动终端 A"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 492,
+      "visible": false,
+      "x": 147.01763245793853,
+      "y": 213.58166366289987,
+      "distanceY": 239.58166366289987,
+      "targetId": "a",
+      "tag": "A",
+      "dist": 96,
+      "text": "A · 96m"
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "主电源室锁定：还需终端 A B",
+       "left": 192.00008392333984,
+       "right": 327.99991607666016,
+       "top": 347.1958590723666,
+       "bottom": 374.1958590723666,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 236.17900804451895,
+         "right": 283.820991955481,
+         "top": 398.3748671168856,
+         "bottom": 446.0168510278476
+        },
+        "screen": {
+         "x": 260,
+         "y": 422.1958590723666
+        },
+        "color": "#b48cff"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": -12.025371178569323,
+       "right": 14.177719972459819,
+       "top": -46.61161956452438,
+       "bottom": -20.40852841349524,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "b",
+       "left": 422.96665583456263,
+       "right": 449.1697469855918,
+       "top": -46.61161956452438,
+       "bottom": -20.40852841349524,
+       "color": "#78909a"
+      },
+      {
+       "id": "power",
+       "left": 236.17900804451895,
+       "right": 283.820991955481,
+       "top": 398.3748671168856,
+       "bottom": 446.0168510278476,
+       "color": "#b48cff"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": true,
+      "locked": true,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 694.671875,
+       "right": 878,
+       "top": 562,
+       "bottom": 628
+      },
+      "lab": {
+       "left": 709.671875,
+       "right": 863,
+       "top": 573,
+       "bottom": 589.1875
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 460,
+       "y": 600,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 180,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 680,
+       "y": 1940,
+       "done": false,
+       "lock": {
+        "locked": true,
+        "reason": "主电源室锁定：还需终端 A B"
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 460,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 180,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 680,
+       "y": 1940,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerWorld": {
+      "x": 680,
+      "y": 1880
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/power-lock-button.png"
+   },
+   "power-light": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "关闭区域电源",
+     "detail": "进入核心并站定，自动断电；移动或离开将重置",
+     "obj": {
+      "id": "power",
+      "x": 600,
+      "y": 1930,
+      "title": "关闭区域电源"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 562,
+      "visible": true,
+      "x": 260,
+      "y": 477.52501965606774,
+      "distanceY": 502.52501965606774,
+      "targetId": "power",
+      "tag": "电源",
+      "dist": 18
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "subtitle": "当前目标 · 站定自动断电",
+       "left": 202.5567169189453,
+       "right": 317.4432830810547,
+       "top": 402.52501965606774,
+       "bottom": 429.52501965606774,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 237.91999497678268,
+         "right": 282.0800050232173,
+         "top": 455.4450146328504,
+         "bottom": 499.60502467928507
+        },
+        "screen": {
+         "x": 260,
+         "y": 477.52501965606774
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "power",
+       "left": 237.91999497678268,
+       "right": 282.0800050232173,
+       "top": 455.4450146328504,
+       "bottom": 499.60502467928507,
+       "color": "#ffd36a"
+      },
+      {
+       "id": "a",
+       "left": 79.85595901709871,
+       "right": 104.14396454263778,
+       "top": 38.18091970496321,
+       "bottom": 62.46892523050226,
+       "color": "#72f6d2"
+      },
+      {
+       "id": "b",
+       "left": 449.4560431013886,
+       "right": 473.7440486269276,
+       "top": 47.78092188897072,
+       "bottom": 72.06892741450977,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 600,
+       "y": 600,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 250,
+       "y": 1040,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 1020,
+       "y": 1060,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 1930,
+       "done": false,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 600,
+       "y": 600,
+       "color": "80,210,255"
+      },
+      {
+       "x": 250,
+       "y": 1040,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 1060,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 1930,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerWorld": {
+      "x": 600,
+      "y": 1750
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 138.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/power-light.png"
+   },
+   "regression-cards": {
+    "snap": {
+     "version": "infinite-canvas-dev28",
+     "title": "向下深入",
+     "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+     "obj": {
+      "id": "descend",
+      "x": 600,
+      "y": 4667,
+      "title": "向下深入"
+     },
+     "w": 520,
+     "h": 800,
+     "hudBottom": 170.25,
+     "playBottom": 636,
+     "arrow": {
+      "top": 218.25,
+      "bottom": 562,
+      "visible": false,
+      "x": 201.2444846733403,
+      "y": 532,
+      "distanceY": 554,
+      "targetId": "descend",
+      "tag": "闸门",
+      "dist": 139,
+      "text": "闸门 · 139m"
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 1/3 · 终端 A · 数据库 · 已破解",
+       "subtitle": "终端已上线 · 进度已保存",
+       "left": 172.89769744873047,
+       "right": 347.10230255126953,
+       "top": 415.0375697581717,
+       "bottom": 442.0375697581717,
+       "titlePx": 12,
+       "subPx": 10,
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 228.2168482593675,
+         "right": 291.7831517406325,
+         "top": 458.2544180175392,
+         "bottom": 521.8207214988041
+        },
+        "screen": {
+         "x": 260,
+         "y": 490.0375697581717
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "icons": [
+      {
+       "id": "a",
+       "left": 228.2168482593675,
+       "right": 291.7831517406325,
+       "top": 458.2544180175392,
+       "bottom": 521.8207214988041,
+       "color": "#72f6d2"
+      }
+     ],
+     "badges": [
+      {
+       "id": "a",
+       "x": 279.70555407919215,
+       "y": 470.33201567897953
+      }
+     ],
+     "interact": {
+      "visible": false,
+      "locked": false,
+      "label": "主电源室锁定：还需终端 A B",
+      "key": "完成前置目标后自动解锁",
+      "btn": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      },
+      "lab": {
+       "left": 0,
+       "right": 0,
+       "top": 0,
+       "bottom": 0
+      }
+     },
+     "nodes": [
+      {
+       "id": "access",
+       "x": 460,
+       "y": 3000,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "a",
+       "x": 1020,
+       "y": 3460,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "b",
+       "x": 180,
+       "y": 3460,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "power",
+       "x": 600,
+       "y": 4370,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      },
+      {
+       "id": "c",
+       "x": 600,
+       "y": 3850,
+       "done": true,
+       "lock": {
+        "locked": false,
+        "reason": ""
+       }
+      }
+     ],
+     "lights": [
+      {
+       "x": 460,
+       "y": 3000,
+       "color": "80,210,255"
+      },
+      {
+       "x": 1020,
+       "y": 3460,
+       "color": "80,210,255"
+      },
+      {
+       "x": 180,
+       "y": 3460,
+       "color": "80,210,255"
+      },
+      {
+       "x": 600,
+       "y": 3850,
+       "color": "120,210,220"
+      },
+      {
+       "x": 600,
+       "y": 4370,
+       "color": "180,140,255"
+      }
+     ],
+     "player": {
+      "x": 260,
+      "y": 407.125
+     },
+     "playerWorld": {
+      "x": 1020,
+      "y": 3340
+     },
+     "hud": {
+      "top": 10,
+      "bottom": 170.25
+     }
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev28/desktop-1280x800/regression-cards.png"
+   }
+  },
+  "errors": []
+ }
+}
