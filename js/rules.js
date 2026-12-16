@@ -568,21 +568,27 @@
       if(d<=C.interaction.range&&d<best){nearest=t;best=d;}
     }
     if(!nearest)return null;
-    let locked=false,reason='';
-    if((nearest.kind==='terminal'||nearest.kind==='stabilizer')&&!state.access){locked=true;reason='请先完成安检接入';}
-    if(state.sequence&&(nearest.kind==='terminal'||nearest.kind==='stabilizer')){
+    const lock=nodeLock(state,nearest);
+    return {...nearest,locked:lock.locked,reason:lock.reason,distance:best};
+  }
+
+  // 统一锁定判定：交互提示、目标高亮与点位标签都读这里，避免各处自己判断。
+  function nodeLock(state,node){
+    if(!node)return {locked:false,reason:''};
+    if((node.kind==='terminal'||node.kind==='stabilizer')&&!state.access){
+      return {locked:true,reason:'请先完成安检接入'};
+    }
+    if(state.sequence&&(node.kind==='terminal'||node.kind==='stabilizer')){
       const expected=state.sequence.order[state.sequence.index];
-      if(nearest.id!==expected){
-        locked=true;
-        reason=`顺序锁定：请先前往节点 ${String(expected).toUpperCase()}（${state.sequence.index+1}/3）`;
+      if(node.id!==expected){
+        return {locked:true,reason:`顺序锁定：请先前往节点 ${String(expected).toUpperCase()}（${state.sequence.index+1}/3）`};
       }
     }
-    if(nearest.kind==='power'&&!allSequenceDone(state)){
-      locked=true;
+    if(node.kind==='power'&&!allSequenceDone(state)){
       const next=state.sequence?state.sequence.order[state.sequence.index]:(!state.terminals.a?'a':'b');
-      reason=state.sequence?`主电源室锁定：请先完成节点 ${String(next).toUpperCase()}（${state.sequence.index+1}/3）`:`主电源室锁定：还需终端 ${!state.terminals.a?'A ':''}${!state.terminals.b?'B':''}`.trim();
+      return {locked:true,reason:state.sequence?`主电源室锁定：请先完成节点 ${String(next).toUpperCase()}（${state.sequence.index+1}/3）`:`主电源室锁定：还需终端 ${!state.terminals.a?'A ':''}${!state.terminals.b?'B':''}`.trim()};
     }
-    return {...nearest,locked,reason,distance:best};
+    return {locked:false,reason:''};
   }
 
   function emit(state,type,data){ const event={type,time:state.time,...data}; state.events.push(event); return event; }
@@ -1205,7 +1211,7 @@
     return findPathFrom(state,state.player.x,state.player.y,tx,ty,radius);
   }
 
-  return {createState,start,pause,resume,retry,restart,restoreProgress,step,useEmp,currentObjective,nearbyInteraction,
+  return {createState,start,pause,resume,retry,restart,restoreProgress,step,useEmp,currentObjective,nearbyInteraction,nodeLock,
     rects,moveBody,moveGuard,lineBlocked,rayRectDistance,visionDistance,visionRays,canSee,pointInHide,walkableAt,nearestWalkable,findPath,findPathFrom,
     completeInteraction,fail,softAlert,advanceSector,applySectorRuntime,sequenceOrderForLevel,
     dist,C,L,syncSequenceIndex,emitNoise,collectChip,claimChip,comboMultiplier,settleRound,addScore,markSeen,markHit,moveGuard};
