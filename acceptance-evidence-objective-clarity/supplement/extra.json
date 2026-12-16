@@ -1,0 +1,782 @@
+{
+ "390x600": {
+  "power-lock-copy": {
+   "info": {
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "当前目标 · 破解会发出噪声",
+      "top": 137.4249892212598,
+      "bottom": 164.4249892212598,
+      "left": 12,
+      "right": 136.8865509033203,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "",
+      "top": 137.4249892212598,
+      "bottom": 153.4249892212598,
+      "left": 289.3354797363281,
+      "right": 378,
+      "color": "#9fb9c2"
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "sub": "锁定 · 需先完成稳压节点",
+      "top": 408.8250107787402,
+      "bottom": 435.8250107787402,
+      "left": 175.95671887871626,
+      "right": 290.84328504082566,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "a",
+     "kind": "terminal",
+     "x": 180,
+     "y": 1060,
+     "r": 29,
+     "label": "终端 A · 数据库",
+     "duration": 2.2,
+     "stage": 2,
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活"
+    },
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 99.2132397069481,
+     "y": 212.60078239068164,
+     "distanceY": 238.60078239068164,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 61,
+     "text": "A · 61m"
+    },
+    "hudDetail": "站定自动破解，两个终端可按任意顺序激活",
+    "hudTitle": "启动终端 A",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 600,
+      "y": 1080,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "haste",
+      "x": 360,
+      "y": 1600,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 195,
+     "y": 300.625
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-power-lock-copy.png"
+  },
+  "emp-chip-color": {
+   "info": {
+    "chipInfo": {
+     "tries": 2,
+     "chips": [
+      {
+       "id": "s0-chip-1",
+       "kind": "chip",
+       "type": "score",
+       "x": 680,
+       "y": 2060,
+       "r": 15
+      },
+      {
+       "id": "s0-chip-2",
+       "kind": "chip",
+       "type": "emp",
+       "x": 600,
+       "y": 1500,
+       "r": 15
+      }
+     ],
+     "pos": [
+      600,
+      1300
+     ]
+    },
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "sub": "当前目标 · 站定自动接入",
+      "top": 137.25,
+      "bottom": 164.25,
+      "left": 175.9567169431368,
+      "right": 290.8432831052462,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 223.82499992137767,
+      "bottom": 250.82499992137767,
+      "left": 12,
+      "right": 116.88658142089844,
+      "color": "#8295a1"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 233.42499992742552,
+      "bottom": 260.4249999274255,
+      "left": 273.11341857910156,
+      "right": 378,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "access",
+     "kind": "access",
+     "x": 680,
+     "y": 560,
+     "r": 30,
+     "label": "安检接入点",
+     "duration": 1.4,
+     "stage": 1,
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时"
+    },
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 210.0047140631326,
+     "y": 199.25,
+     "distanceY": 225.25,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 74,
+     "text": "接入 · 74m"
+    },
+    "hudDetail": "站定后自动接入，离开范围将重新计时",
+    "hudTitle": "前往安检接入点",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 680,
+      "y": 2060,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "emp",
+      "x": 600,
+      "y": 1500,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 195,
+     "y": 300.625
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-emp-chip-color.png"
+  }
+ },
+ "390x844": {
+  "power-lock-copy": {
+   "info": {
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "当前目标 · 破解会发出噪声",
+      "top": 233.12498683815667,
+      "bottom": 260.1249868381567,
+      "left": 12,
+      "right": 136.8865509033203,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "",
+      "top": 149.9249885007053,
+      "bottom": 165.9249885007053,
+      "left": 289.3354797363281,
+      "right": 378,
+      "color": "#9fb9c2"
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "sub": "锁定 · 需先完成稳压节点",
+      "top": 566.1250131618433,
+      "bottom": 593.1250131618433,
+      "left": 118.35671581057954,
+      "right": 233.24328197268892,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "a",
+     "kind": "terminal",
+     "x": 310,
+     "y": 1040,
+     "r": 29,
+     "label": "终端 A · 数据库",
+     "duration": 2.2,
+     "stage": 2,
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活"
+    },
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 150.14040757243401,
+     "y": 204.25,
+     "distanceY": 230.25,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 56,
+     "text": "A · 56m"
+    },
+    "hudDetail": "站定自动破解，两个终端可按任意顺序激活",
+    "hudTitle": "启动终端 A",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 680,
+      "y": 2060,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "emp",
+      "x": 600,
+      "y": 1300,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 195,
+     "y": 413.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-power-lock-copy.png"
+  },
+  "emp-chip-color": {
+   "info": {
+    "chipInfo": {
+     "tries": 1,
+     "chips": [
+      {
+       "id": "s0-chip-1",
+       "kind": "chip",
+       "type": "score",
+       "x": 600,
+       "y": 1300,
+       "r": 15
+      },
+      {
+       "id": "s0-chip-2",
+       "kind": "chip",
+       "type": "emp",
+       "x": 600,
+       "y": 1080,
+       "r": 15
+      }
+     ],
+     "pos": [
+      600,
+      880
+     ]
+    },
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "sub": "当前目标 · 站定自动接入",
+      "top": 193.02800292319955,
+      "bottom": 220.02800292319955,
+      "left": 65.00821838054509,
+      "right": 179.89478454265446,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 421.0375697581717,
+      "bottom": 448.0375697581717,
+      "left": 12,
+      "right": 116.88658142089844,
+      "color": "#8295a1"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 400.30942731862876,
+      "bottom": 427.30942731862876,
+      "left": 273.11341857910156,
+      "right": 378,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "access",
+     "kind": "access",
+     "x": 460,
+     "y": 600,
+     "r": 30,
+     "label": "安检接入点",
+     "duration": 1.4,
+     "stage": 1,
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时"
+    },
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": true,
+     "x": 122.45150146159978,
+     "y": 268.02800292319955,
+     "distanceY": 293.02800292319955,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 31
+    },
+    "hudDetail": "站定后自动接入，离开范围将重新计时",
+    "hudTitle": "前往安检接入点",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 600,
+      "y": 1300,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "emp",
+      "x": 600,
+      "y": 1080,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 195,
+     "y": 413.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-emp-chip-color.png"
+  }
+ },
+ "desktop-1280x800": {
+  "power-lock-copy": {
+   "info": {
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "当前目标 · 破解会发出噪声",
+      "top": 239.92493944369565,
+      "bottom": 266.9249394436956,
+      "left": 39.156676395133985,
+      "right": 164.0432272984543,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "",
+      "top": 220.72493360694344,
+      "bottom": 236.72493360694344,
+      "left": 417.26780115406245,
+      "right": 505.93232141773433,
+      "color": "#9fb9c2"
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "sub": "锁定 · 需先完成稳压节点",
+      "top": 515.3250605563044,
+      "bottom": 542.3250605563044,
+      "left": 202.5567169189453,
+      "right": 317.4432830810547,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "a",
+     "kind": "terminal",
+     "x": 270,
+     "y": 1100,
+     "r": 29,
+     "label": "终端 A · 数据库",
+     "duration": 2.2,
+     "stage": 2,
+     "title": "启动终端 A",
+     "detail": "站定自动破解，两个终端可按任意顺序激活"
+    },
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 155.75187420904177,
+     "y": 210.03279760181834,
+     "distanceY": 236.03279760181834,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 53,
+     "text": "A · 53m"
+    },
+    "hudDetail": "站定自动破解，两个终端可按任意顺序激活",
+    "hudTitle": "启动终端 A",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 600,
+      "y": 1500,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "haste",
+      "x": 680,
+      "y": 2060,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 260,
+     "y": 391.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-power-lock-copy.png"
+  },
+  "emp-chip-color": {
+   "info": {
+    "chipInfo": {
+     "tries": 1,
+     "chips": [
+      {
+       "id": "s0-chip-1",
+       "kind": "chip",
+       "type": "score",
+       "x": 600,
+       "y": 1300,
+       "r": 15
+      },
+      {
+       "id": "s0-chip-2",
+       "kind": "chip",
+       "type": "emp",
+       "x": 840,
+       "y": 1600,
+       "r": 15
+      }
+     ],
+     "pos": [
+      840,
+      1400
+     ]
+    },
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "sub": "当前目标 · 站定自动接入",
+      "top": 142.25,
+      "bottom": 169.25,
+      "left": 154.5567167474874,
+      "right": 269.44328290959675,
+      "color": "#ffd36a"
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 143.3249993827515,
+      "bottom": 170.3249993827515,
+      "left": 12,
+      "right": 116.88658142089844,
+      "color": "#8295a1"
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 152.9249994170431,
+      "bottom": 179.9249994170431,
+      "left": 293.95670959817505,
+      "right": 398.8432910190735,
+      "color": "#8295a1"
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "sub": "锁定 · 先完成安检接入",
+      "top": 589.7250009773102,
+      "bottom": 616.7250009773102,
+      "left": 92.35670887805179,
+      "right": 197.24329029895023,
+      "color": "#8295a1"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "access",
+      "lock": {
+       "locked": false,
+       "reason": ""
+      }
+     },
+     {
+      "id": "a",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "b",
+      "lock": {
+       "locked": true,
+       "reason": "请先完成安检接入"
+      }
+     },
+     {
+      "id": "power",
+      "lock": {
+       "locked": true,
+       "reason": "主电源室锁定：还需终端 A B"
+      }
+     }
+    ],
+    "objective": {
+     "id": "access",
+     "kind": "access",
+     "x": 740,
+     "y": 600,
+     "r": 30,
+     "label": "安检接入点",
+     "duration": 1.4,
+     "stage": 1,
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时"
+    },
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 234.32223384941398,
+     "y": 204.25,
+     "distanceY": 230.25,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 81,
+     "text": "接入 · 81m"
+    },
+    "hudDetail": "站定后自动接入，离开范围将重新计时",
+    "hudTitle": "前往安检接入点",
+    "chips": [
+     {
+      "id": "s0-chip-1",
+      "kind": "chip",
+      "type": "score",
+      "x": 600,
+      "y": 1300,
+      "r": 15
+     },
+     {
+      "id": "s0-chip-2",
+      "kind": "chip",
+      "type": "emp",
+      "x": 840,
+      "y": 1600,
+      "r": 15
+     }
+    ],
+    "playerScreen": {
+     "x": 260,
+     "y": 391.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-emp-chip-color.png"
+  }
+ }
+}

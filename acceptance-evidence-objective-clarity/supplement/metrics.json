@@ -1,0 +1,2778 @@
+{
+ "390x600": {
+  "depth2-seq-hud": {
+   "data": {
+    "arrow": {
+     "top": 213.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 195,
+     "y": 334,
+     "distanceY": 360,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 22,
+     "text": "A · 22m"
+    },
+    "dist": {
+     "t": "A · 22m",
+     "x": 287.123046875,
+     "y": 360,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 269.0615234375,
+     "right": 305.1845703125,
+     "top": 350,
+     "bottom": 363
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 316.625
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 132.55672454833984,
+      "right": 257.44327545166016,
+      "top": 355.62978341748607,
+      "bottom": 382.62978341748607,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 171.16263619452565,
+        "right": 218.83736380547435,
+        "top": 406.7924196120117,
+        "bottom": 454.4671472229604
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 13.715761233858672,
+      "right": 137.91060071139773,
+      "top": 271.34835902205685,
+      "bottom": 298.34835902205685,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 51.97581716715385,
+        "right": 99.65054477810256,
+        "top": 199.5109952165825,
+        "bottom": 247.1857228275312
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 367.6
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 416.9
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 283.3
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 430.62978341748607
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-depth2-seq-hud.png"
+  },
+  "depth2-seq-progress": {
+   "data": {
+    "arrow": {
+     "top": 213.25,
+     "bottom": 299,
+     "visible": false,
+     "x": 195,
+     "y": 269,
+     "distanceY": 291,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 0,
+     "text": "A · 0m"
+    },
+    "dist": {
+     "t": "A · 0m",
+     "x": 281.5615234375,
+     "y": 291,
+     "w": 30.5615234375,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 266.28076171875,
+     "right": 296.84228515625,
+     "top": 281,
+     "bottom": 294
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 316.625
+    },
+    "playerHits": [
+     "c"
+    ],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 132.55672454833984,
+      "right": 257.44327545166016,
+      "top": 241.625,
+      "bottom": 268.625,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.9199986175177,
+        "right": 217.0800013824823,
+        "top": 294.5449986175177,
+        "bottom": 338.7050013824823
+       }
+      }
+     },
+     {
+      "id": "c",
+      "text": "2/3 · 稳压节点 C",
+      "subtitle": "锁定 · 先完成节点 A（1/3）",
+      "left": 173.80602840065745,
+      "right": 302.5939770090559,
+      "top": 332,
+      "bottom": 359,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": false,
+       "scale": 0.55,
+       "rect": {
+        "left": 226.0560019444914,
+        "right": 250.34400346522193,
+        "top": 525.2810130644576,
+        "bottom": 549.5690145851883
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 32.10257394989826,
+      "right": 156.29741342743733,
+      "top": 172.62498797841482,
+      "bottom": 199.62498797841482,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 82.05599292830253,
+        "right": 106.34399444903305,
+        "top": 112.48098721804956,
+        "bottom": 136.76898873878008
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 253.6
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 303.9
+     },
+     {
+      "t": "2/3 · 稳压节点 C",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 344
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 184.6
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 316.625
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-depth2-seq-progress.png"
+  },
+  "power-current": {
+   "data": {
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 195,
+     "y": 282,
+     "distanceY": 308,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 20,
+     "text": "电源 · 20m"
+    },
+    "dist": {
+     "t": "电源 · 20m",
+     "x": 195,
+     "y": 308,
+     "w": 48.901336669921875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 170.54933166503906,
+     "right": 219.45066833496094,
+     "top": 298,
+     "bottom": 311
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 300.625
+    },
+    "playerHits": [
+     "power"
+    ],
+    "labels": [
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "subtitle": "当前目标 · 站定自动断电",
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 321.6250065680467,
+      "bottom": 348.6250065680467,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.91999848934927,
+        "right": 217.08000151065073,
+        "top": 374.54500505739594,
+        "bottom": 418.7050080786974
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "关闭区域电源后开启",
+      "font": "800 22.9167px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 2320
+     },
+     {
+      "t": "AI 总电源",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 333.6
+     },
+     {
+      "t": "电源 · 20m",
+      "font": "800 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 308
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 396.6250065680467
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-power-current.png"
+  },
+  "poweroff-descend": {
+   "data": {
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 195,
+     "y": 356,
+     "distanceY": 378,
+     "targetId": "descend",
+     "tag": "闸门",
+     "dist": 104,
+     "text": "闸门 · 104m"
+    },
+    "dist": {
+     "t": "闸门 · 104m",
+     "x": 195,
+     "y": 378,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 167.76856994628906,
+     "right": 222.23143005371094,
+     "top": 368,
+     "bottom": 381
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 300.625
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 12,
+      "right": 158.85890197753906,
+      "top": 172.43578926388517,
+      "bottom": 199.43578926388517,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": -9.845867658782918,
+        "right": 16.375232527238875,
+        "top": 111.32523917087427,
+        "bottom": 137.54633935689606
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "✓ 终端 B · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 231.14109802246094,
+      "right": 378,
+      "top": 224.25614536274247,
+      "bottom": 251.25614536274247,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 342.1698113207547,
+        "right": 389.8445389317034,
+        "top": 152.41878155726812,
+        "bottom": 200.09350916821683
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 184.4
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 197.4
+     },
+     {
+      "t": "✓ 终端 B · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 236.3
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 249.3
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 839.556703428116
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-poweroff-descend.png"
+  },
+  "complete-stabilizer-c": {
+   "data": {
+    "arrow": {
+     "top": 213.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 195,
+     "y": 356,
+     "distanceY": 378,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 205,
+     "text": "电源 · 205m"
+    },
+    "dist": {
+     "t": "电源 · 205m",
+     "x": 195,
+     "y": 378,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 167.76856994628906,
+     "right": 222.23143005371094,
+     "top": 368,
+     "bottom": 381
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 316.625
+    },
+    "playerHits": [],
+    "labels": [],
+    "fonts": [
+     {
+      "t": "电源 · 205m",
+      "font": "800 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 378
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 1377.9058929045975
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-complete-stabilizer-c.png"
+  },
+  "offscreen-a": {
+   "data": {
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 63.34893500959606,
+     "y": 269.0813099670503,
+     "distanceY": 295.0813099670503,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 46,
+     "text": "A · 46m"
+    },
+    "dist": {
+     "t": "A · 46m",
+     "x": 63.34893500959606,
+     "y": 295.0813099670503,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 45.28741157209606,
+     "right": 81.41045844709606,
+     "top": 285.0813099670503,
+     "bottom": 298.0813099670503
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 300.625
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 12,
+      "right": 136.8865509033203,
+      "top": 177.62499661950005,
+      "bottom": 204.62499661950005,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": -43.0800167672798,
+        "right": 1.0799863427801633,
+        "top": 230.54499506447007,
+        "bottom": 274.70499817453003
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "",
+      "left": 241.86774629111397,
+      "right": 330.53226655478585,
+      "top": 188.62499661950005,
+      "bottom": 204.62499661950005,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#9fb9c2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 264.12000486791993,
+        "right": 308.2800079779799,
+        "top": 230.54499506447007,
+        "bottom": 274.70499817453003
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 189.6
+     },
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 200.6
+     }
+    ],
+    "targetScreen": {
+     "x": -21.00001521224982,
+     "y": 252.62499661950005
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-offscreen-a.png"
+  },
+  "offscreen-b": {
+   "data": {
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 319.22183969116674,
+     "y": 320.20114645732673,
+     "distanceY": 346.20114645732673,
+     "targetId": "b",
+     "tag": "B",
+     "dist": 76,
+     "text": "B · 76m"
+    },
+    "dist": {
+     "t": "B · 76m",
+     "x": 319.22183969116674,
+     "y": 346.20114645732673,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 301.16031625366674,
+     "right": 337.28336312866674,
+     "top": 336.20114645732673,
+     "bottom": 349.20114645732673
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 300.625
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 253.80516052246094,
+      "right": 378,
+      "top": 214.22498995849148,
+      "bottom": 241.22498995849148,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 316.92000910908274,
+        "right": 361.0800124084355,
+        "top": 144.14498830881507,
+        "bottom": 188.30499160816788
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 107.17054793535456,
+      "right": 254.02944991289363,
+      "top": 360.0250100415085,
+      "bottom": 387.0250100415085,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 158.5199972744477,
+        "right": 202.6800005738005,
+        "top": 412.9450083918321,
+        "bottom": 457.10501169118487
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 226.2
+     },
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 372
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 385
+     }
+    ],
+    "targetScreen": {
+     "x": 540.600025821022,
+     "y": 415.8250086070073
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-offscreen-b.png"
+  },
+  "colors-zoom": {
+   "data": {
+    "arrow": {
+     "top": 181.25,
+     "bottom": 386,
+     "visible": false,
+     "x": 195,
+     "y": 285.25,
+     "distanceY": 311.25,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 28,
+     "text": "接入 · 28m"
+    },
+    "dist": {
+     "t": "接入 · 28m",
+     "x": 195,
+     "y": 311.25,
+     "w": 48.901336669921875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 170.54933166503906,
+     "right": 219.45066833496094,
+     "top": 301.25,
+     "bottom": 314.25
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 300.625
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 214.2249999087325,
+      "bottom": 241.2249999087325,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.91999998500606,
+        "right": 217.08000001499394,
+        "top": 144.14499989373857,
+        "bottom": 188.30499992372646
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 12,
+      "right": 116.88658142089844,
+      "top": 331.22500007171016,
+      "bottom": 358.22500007171016,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 4.919999870921714,
+        "right": 49.0799999009096,
+        "top": 384.1450000567162,
+        "bottom": 428.3050000867041
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 273.11341857910156,
+      "right": 378,
+      "top": 340.82500007822927,
+      "bottom": 367.82500007822927,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 374.5200001219073,
+        "right": 418.68000015189523,
+        "top": 393.74500006323535,
+        "bottom": 437.9050000932232
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "稳压阵列",
+      "font": "bold 20.83px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 940
+     },
+     {
+      "t": "安检接入点",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 226.2
+     },
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 343.2
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 356.2
+     },
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 352.8
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 365.8
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 166.2249999087325
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x600-colors-zoom.png"
+  }
+ },
+ "390x844": {
+  "depth2-seq-hud": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 606,
+     "visible": true,
+     "x": 195,
+     "y": 534.7250047838886,
+     "distanceY": 559.7250047838886,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 22
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 429.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 132.55672454833984,
+      "right": 257.44327545166016,
+      "top": 459.7250047838886,
+      "bottom": 486.7250047838886,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.91999899973237,
+        "right": 217.08000100026763,
+        "top": 512.645003783621,
+        "bottom": 556.8050057841563
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 253.80516052246094,
+      "right": 378,
+      "top": 219.72499391141446,
+      "bottom": 246.72499391141446,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 331.32000617556537,
+        "right": 375.48000817610057,
+        "top": 272.64499291114686,
+        "bottom": 316.80499491168206
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 471.7
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 522
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 231.7
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 534.7250047838886
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-depth2-seq-hud.png"
+  },
+  "depth2-seq-progress": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 543,
+     "visible": true,
+     "x": 195,
+     "y": 429.125,
+     "distanceY": 454.125,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 0
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 429.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 132.55672454833984,
+      "right": 257.44327545166016,
+      "top": 354.125,
+      "bottom": 381.125,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.91999864927502,
+        "right": 217.08000135072498,
+        "top": 407.04499864927504,
+        "bottom": 451.20500135072496
+       }
+      }
+     },
+     {
+      "id": "c",
+      "text": "2/3 · 稳压节点 C",
+      "subtitle": "锁定 · 先完成节点 A（1/3）",
+      "left": 145.00602657670836,
+      "right": 273.7939751851068,
+      "top": 574.9250135072498,
+      "bottom": 601.9250135072498,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": false,
+       "scale": 0.55,
+       "rect": {
+        "left": 197.25600013800886,
+        "right": 221.5440016238063,
+        "top": 637.7810127643511,
+        "bottom": 662.0690142501485
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 12,
+      "right": 136.19483947753906,
+      "top": 237.12498531820677,
+      "bottom": 264.12498531820677,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.7642655926582492,
+       "rect": {
+        "left": 10.125004404537947,
+        "right": 43.87497504095148,
+        "top": 172.25,
+        "bottom": 205.99997063641354
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 366.1
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 416.4
+     },
+     {
+      "t": "2/3 · 稳压节点 C",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 586.9
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 249.1
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 429.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-depth2-seq-progress.png"
+  },
+  "power-current": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": true,
+     "x": 195,
+     "y": 509.1250066182198,
+     "distanceY": 534.1250066182198,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 20
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 413.125
+    },
+    "playerHits": [
+     "power"
+    ],
+    "labels": [
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "subtitle": "当前目标 · 站定自动断电",
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 434.1250066182198,
+      "bottom": 461.1250066182198,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 172.91999847780946,
+        "right": 217.08000152219054,
+        "top": 487.04500509602923,
+        "bottom": 531.2050081404103
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 12,
+      "right": 158.85890197753906,
+      "top": 147.5249745198539,
+      "bottom": 174.5249745198539,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 5.255986919088626,
+        "right": 29.543988593498227,
+        "top": 31.380973682649113,
+        "bottom": 55.66897535705871
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "✓ 终端 B · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 231.14109802246094,
+      "right": 378,
+      "top": 147.5249745198539,
+      "bottom": 174.5249745198539,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 360.4560114065018,
+        "right": 384.74401308091143,
+        "top": 31.380973682649113,
+        "bottom": 55.66897535705871
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "关闭区域电源后开启",
+      "font": "800 22.9167px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 2320
+     },
+     {
+      "t": "AI 总电源",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 446.1
+     },
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 159.5
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 172.5
+     },
+     {
+      "t": "✓ 终端 B · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 159.5
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 172.5
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 509.1250066182198
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-power-current.png"
+  },
+  "poweroff-descend": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 195,
+     "y": 576,
+     "distanceY": 598,
+     "targetId": "descend",
+     "tag": "闸门",
+     "dist": 104,
+     "text": "闸门 · 104m"
+    },
+    "dist": {
+     "t": "闸门 · 104m",
+     "x": 195,
+     "y": 598,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 167.76856994628906,
+     "right": 222.23143005371094,
+     "top": 588,
+     "bottom": 601
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 413.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 12,
+      "right": 158.85890197753906,
+      "top": 161.93578926388517,
+      "bottom": 188.93578926388517,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": -20.57268137124638,
+        "right": 27.102046239702336,
+        "top": 213.09842545841082,
+        "bottom": 260.7731530693595
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "✓ 终端 B · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 231.14109802246094,
+      "right": 378,
+      "top": 182.6639317034281,
+      "bottom": 209.6639317034281,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 352.53388254052624,
+        "right": 400.20861015147494,
+        "top": 233.82656789795374,
+        "bottom": 281.50129550890244
+       }
+      }
+     },
+     {
+      "id": "power",
+      "text": "✓ AI 总电源 · 已关闭",
+      "subtitle": "安全模式已启用",
+      "left": 137.23567962646484,
+      "right": 252.76432037353516,
+      "top": 643.8651009832581,
+      "bottom": 670.8651009832581,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 171.16263619452565,
+        "right": 218.83736380547435,
+        "top": 695.0277371777837,
+        "bottom": 742.7024647887325
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 173.9
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 186.9
+     },
+     {
+      "t": "✓ 终端 B · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 194.7
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 207.7
+     },
+     {
+      "t": "✓ AI 总电源 · 已关闭",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 655.9
+     }
+    ],
+    "targetScreen": {
+     "x": 195,
+     "y": 952.056703428116
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-poweroff-descend.png"
+  },
+  "complete-stabilizer-c": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 197.52876113619342,
+     "y": 576,
+     "distanceY": 598,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 207,
+     "text": "电源 · 207m"
+    },
+    "dist": {
+     "t": "电源 · 207m",
+     "x": 197.52876113619342,
+     "y": 598,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 170.2973310824825,
+     "right": 224.76019118990436,
+     "top": 588,
+     "bottom": 601
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 429.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 200.10258456746635,
+      "right": 324.2974240450054,
+      "top": 623.565020854485,
+      "bottom": 650.565020854485,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": false,
+       "scale": 0.55,
+       "rect": {
+        "left": 250.05600352803754,
+        "right": 274.34400508443423,
+        "top": 742.4210200762867,
+        "bottom": 766.7090216326834
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 635.6
+     },
+     {
+      "t": "电源 · 207m",
+      "font": "800 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 598
+     }
+    ],
+    "targetScreen": {
+     "x": 214.2000012303531,
+     "y": 1421.7650636092555
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-complete-stabilizer-c.png"
+  },
+  "offscreen-a": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 212.18514755326177,
+     "y": 576,
+     "distanceY": 598,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 98,
+     "text": "A · 98m"
+    },
+    "dist": {
+     "t": "A · 98m",
+     "x": 212.18514755326177,
+     "y": 598,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 194.12362411576177,
+     "right": 230.24667099076177,
+     "top": 588,
+     "bottom": 601
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 413.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 12,
+      "right": 136.8865509033203,
+      "top": 647,
+      "bottom": 674,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": -18.74401606141679,
+        "right": 5.5439857636622385,
+        "top": 823.3810308279653,
+        "bottom": 847.6690326530443
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "",
+      "left": 289.3354797363281,
+      "right": 378,
+      "top": 658,
+      "bottom": 674,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#9fb9c2",
+      "icon": {
+       "drawn": false,
+       "scale": 0.55,
+       "rect": {
+        "left": 322.0560095473996,
+        "right": 346.34401137247863,
+        "top": 813.7810301065902,
+        "bottom": 838.0690319316691
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 65.70257521160471,
+      "right": 189.89741468914377,
+      "top": 539.7250151488772,
+      "bottom": 566.7250151488772,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 105.7199932912115,
+        "right": 149.879996609537,
+        "top": 592.6450134897144,
+        "bottom": 636.80501680804
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 659
+     },
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 670
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 551.7
+     }
+    ],
+    "targetScreen": {
+     "x": -6.600015148877276,
+     "y": 835.5250317405048
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-offscreen-a.png"
+  },
+  "offscreen-b": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 317.4604569775082,
+     "y": 478.00574793193425,
+     "distanceY": 504.00574793193425,
+     "targetId": "b",
+     "tag": "B",
+     "dist": 69,
+     "text": "B · 69m"
+    },
+    "dist": {
+     "t": "B · 69m",
+     "x": 317.4604569775082,
+     "y": 504.00574793193425,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 299.3989335400082,
+     "right": 335.5219804150082,
+     "top": 494.00574793193425,
+     "bottom": 507.00574793193425
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 413.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 253.80516052246094,
+      "right": 378,
+      "top": 213.3249910383962,
+      "bottom": 240.3249910383962,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 316.92000875479755,
+        "right": 361.0800119258266,
+        "top": 266.24498945288167,
+        "bottom": 310.40499262391074
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 107.17054797719925,
+      "right": 254.0294499547383,
+      "top": 482.1250103403121,
+      "bottom": 509.1250103403121,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 158.51999738045424,
+        "right": 202.68000055148332,
+        "top": 535.0450087547975,
+        "bottom": 579.2050119258266
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 225.3
+     },
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 494.1
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 507.1
+     }
+    ],
+    "targetScreen": {
+     "x": 507.00002240400954,
+     "y": 528.3250082722496
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-offscreen-b.png"
+  },
+  "colors-zoom": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 606,
+     "visible": false,
+     "x": 302.252036604593,
+     "y": 219.3846058880936,
+     "distanceY": 245.3846058880936,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 78,
+     "text": "接入 · 78m"
+    },
+    "dist": {
+     "t": "接入 · 78m",
+     "x": 302.252036604593,
+     "y": 245.3846058880936,
+     "w": 48.901336669921875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 277.80136826963206,
+     "right": 326.70270493955394,
+     "top": 235.3846058880936,
+     "bottom": 248.3846058880936
+    },
+    "hits": [],
+    "player": {
+     "x": 195,
+     "y": 413.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "left": 252.75671699306986,
+      "right": 367.64328315517923,
+      "top": 161.92499977144934,
+      "bottom": 188.92499977144934,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 298.05600006631056,
+        "right": 322.34400008193853,
+        "top": 45.78099976363537,
+        "bottom": 70.0689997792633
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 118.55670927410816,
+      "right": 223.4432906950066,
+      "top": 194.12499990734432,
+      "bottom": 221.12499990734432,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 148.91999997035018,
+        "right": 193.07999999876458,
+        "top": 247.04499989313712,
+        "bottom": 291.2049999215515
+       }
+      }
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 257.7567093636753,
+      "right": 362.64329078457376,
+      "top": 621.3250001822228,
+      "bottom": 648.3250001822228,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": false,
+       "scale": 0.55,
+       "rect": {
+        "left": 298.05600006631056,
+        "right": 322.34400008193853,
+        "top": 684.1810001744088,
+        "bottom": 708.4690001900367
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "安检接入点",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 173.9
+     },
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 206.1
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 219.1
+     },
+     {
+      "t": "AI 总电源",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 633.3
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 646.3
+     }
+    ],
+    "targetScreen": {
+     "x": 310.20000007412455,
+     "y": 57.924999771449336
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/390x844-colors-zoom.png"
+  }
+ },
+ "desktop-1280x800": {
+  "depth2-seq-hud": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 562,
+     "visible": true,
+     "x": 260,
+     "y": 512.7250295532733,
+     "distanceY": 537.7250295532733,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 22
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 407.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 197.55672454833984,
+      "right": 322.44327545166016,
+      "top": 437.7250295532733,
+      "bottom": 464.7250295532733,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 237.91999382067922,
+        "right": 282.0800061793208,
+        "top": 490.64502337395254,
+        "bottom": 534.8050357325941
+       }
+      }
+     },
+     {
+      "id": "c",
+      "text": "2/3 · 稳压节点 C",
+      "subtitle": "锁定 · 先完成节点 A（1/3）",
+      "left": 210.0060297257926,
+      "right": 338.793978334191,
+      "top": 602.5250913464811,
+      "bottom": 629.5250913464811,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 252.31999785067103,
+        "right": 296.4800102093126,
+        "top": 711.4450851671603,
+        "bottom": 755.6050975258019
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 68.30254399130416,
+      "right": 192.49738346884322,
+      "top": 245.7249758200491,
+      "bottom": 272.7249758200491,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 108.31995755075292,
+        "right": 152.47996990939447,
+        "top": 298.64496964072833,
+        "bottom": 342.8049819993699
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 449.7
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 500
+     },
+     {
+      "t": "2/3 · 稳压节点 C",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 614.5
+     },
+     {
+      "t": "2",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 621.8
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 257.7
+     }
+    ],
+    "targetScreen": {
+     "x": 260,
+     "y": 512.7250295532733
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-depth2-seq-hud.png"
+  },
+  "depth2-seq-progress": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 499,
+     "visible": true,
+     "x": 260,
+     "y": 407.125,
+     "distanceY": 432.125,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 0
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 407.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "1/3 · 终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 197.55672454833984,
+      "right": 322.44327545166016,
+      "top": 332.125,
+      "bottom": 359.125,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 237.91999183364544,
+        "right": 282.08000816635456,
+        "top": 385.04499183364544,
+        "bottom": 429.20500816635456
+       }
+      }
+     },
+     {
+      "id": "c",
+      "text": "2/3 · 稳压节点 C",
+      "subtitle": "锁定 · 先完成节点 A（1/3）",
+      "left": 210.00603102168418,
+      "right": 338.7939796300826,
+      "top": 552.9250816635456,
+      "bottom": 579.9250816635456,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 252.31999715952884,
+        "right": 296.48001349223796,
+        "top": 605.845073497191,
+        "bottom": 650.0050898299002
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 29.902518125924075,
+      "right": 154.09735760346314,
+      "top": 215.12491123527658,
+      "bottom": 242.12491123527658,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 79.8559333731986,
+        "right": 104.14394235618862,
+        "top": 154.9809067437816,
+        "bottom": 179.26891572677158
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "1/3 · 终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 344.1
+     },
+     {
+      "t": "1",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 394.4
+     },
+     {
+      "t": "2/3 · 稳压节点 C",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 564.9
+     },
+     {
+      "t": "2",
+      "font": "1000 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 615.2
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 227.1
+     }
+    ],
+    "targetScreen": {
+     "x": 260,
+     "y": 407.125
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-depth2-seq-progress.png"
+  },
+  "power-current": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": true,
+     "x": 260,
+     "y": 487.1250897711014,
+     "distanceY": 512.1250897711013,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 20
+    },
+    "distRect": null,
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 391.125
+    },
+    "playerHits": [
+     "power"
+    ],
+    "labels": [
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "subtitle": "当前目标 · 站定自动断电",
+      "left": 202.5567169189453,
+      "right": 317.4432830810547,
+      "top": 412.1250897711014,
+      "bottom": 439.1250897711014,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 237.9199793526467,
+        "right": 282.0800206473533,
+        "top": 465.0450691237481,
+        "bottom": 509.2051104184547
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 12,
+      "right": 158.85890197753906,
+      "top": 144.72467233547997,
+      "bottom": 171.72467233547997,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 65.45581807886305,
+        "right": 89.74384079095171,
+        "top": 28.580660979435642,
+        "bottom": 52.86868369152429
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "关闭区域电源后开启",
+      "font": "800 22.9166px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 2320
+     },
+     {
+      "t": "AI 总电源",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 424.1
+     },
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 156.7
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 169.7
+     }
+    ],
+    "targetScreen": {
+     "x": 260,
+     "y": 487.1250897711014
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-power-current.png"
+  },
+  "poweroff-descend": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 260,
+     "y": 532,
+     "distanceY": 554,
+     "targetId": "descend",
+     "tag": "闸门",
+     "dist": 104,
+     "text": "闸门 · 104m"
+    },
+    "dist": {
+     "t": "闸门 · 104m",
+     "x": 260,
+     "y": 554,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 232.76856994628906,
+     "right": 287.23143005371094,
+     "top": 544,
+     "bottom": 557
+    },
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 391.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 12,
+      "right": 158.85890197753906,
+      "top": 245.66233723093276,
+      "bottom": 272.66233723093274,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": -61.977145894233374,
+        "right": 1.589157587031579,
+        "top": 165.8791854903003,
+        "bottom": 229.44548897156523
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "✓ 终端 B · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 361.14109802246094,
+      "right": 508,
+      "top": 231.84357560457082,
+      "bottom": 258.8435756045708,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 428.58889184161575,
+        "right": 492.15519532288073,
+        "top": 152.06042386393835,
+        "bottom": 215.62672734520328
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 257.7
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 270.7
+     },
+     {
+      "t": "✓ 终端 B · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 243.8
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 256.8
+     }
+    ],
+    "targetScreen": {
+     "x": 260,
+     "y": 1109.7006045708213
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-poweroff-descend.png"
+  },
+  "complete-stabilizer-c": {
+   "data": {
+    "arrow": {
+     "top": 218.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 263.7840664621506,
+     "y": 532,
+     "distanceY": 554,
+     "targetId": "power",
+     "tag": "电源",
+     "dist": 207,
+     "text": "电源 · 207m"
+    },
+    "dist": {
+     "t": "电源 · 207m",
+     "x": 263.7840664621506,
+     "y": 554,
+     "w": 54.462860107421875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 236.55263640843964,
+     "right": 291.0154965158615,
+     "top": 544,
+     "bottom": 557
+    },
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 407.125
+    },
+    "playerHits": [],
+    "labels": [],
+    "fonts": [
+     {
+      "t": "电源 · 207m",
+      "font": "800 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 554
+     }
+    ],
+    "targetScreen": {
+     "x": 287.6375232527239,
+     "y": 1835.9849521658252
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-complete-stabilizer-c.png"
+  },
+  "offscreen-a": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 63.216198540771956,
+     "y": 353.3335056455679,
+     "distanceY": 379.3335056455679,
+     "targetId": "a",
+     "tag": "A",
+     "dist": 59,
+     "text": "A · 59m"
+    },
+    "dist": {
+     "t": "A · 59m",
+     "x": 63.216198540771956,
+     "y": 379.3335056455679,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 45.154675103271956,
+     "right": 81.27772197827196,
+     "top": 369.3335056455679,
+     "bottom": 382.3335056455679
+    },
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 391.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 12,
+      "right": 136.8865509033203,
+      "top": 268.1249813709987,
+      "bottom": 295.1249813709987,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": -40.48011661754819,
+        "right": 3.6799005211330176,
+        "top": 321.0449728016581,
+        "bottom": 365.20498994033926
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "",
+      "left": 340.46778830356743,
+      "right": 429.1323085672393,
+      "top": 279.1249813709987,
+      "bottom": 295.1249813709987,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#9fb9c2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 362.7200398660628,
+        "right": 406.88005700474395,
+        "top": 321.0449728016581,
+        "bottom": 365.20498994033926
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 53.902524374226545,
+      "right": 178.0973638517656,
+      "top": 170.32489567759268,
+      "bottom": 197.32489567759268,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 103.85593939985874,
+        "right": 128.1439488261334,
+        "top": 110.18089096445534,
+        "bottom": 134.46890039073
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 280.1
+     },
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 291.1
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 182.3
+     }
+    ],
+    "targetScreen": {
+     "x": -18.400108048207585,
+     "y": 343.1249813709987
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-offscreen-a.png"
+  },
+  "offscreen-b": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 454.10516352820326,
+     "y": 421.6958886780285,
+     "distanceY": 395.6958886780285,
+     "targetId": "b",
+     "tag": "B",
+     "dist": 64,
+     "text": "B · 64m"
+    },
+    "dist": {
+     "t": "B · 64m",
+     "x": 454.10516352820326,
+     "y": 395.6958886780285,
+     "w": 36.123046875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 436.04364009070326,
+     "right": 472.16668696570326,
+     "top": 385.6958886780285,
+     "bottom": 398.6958886780285
+    },
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 391.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "当前目标 · 破解会发出噪声",
+      "left": 383.1134490966797,
+      "right": 508,
+      "top": 446.9382169664299,
+      "bottom": 473.9382169664299,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 556.5099584572412,
+        "right": 606.6550249610392,
+        "top": 496.8656837145308,
+        "bottom": 547.0107502183289
+       }
+      }
+     },
+     {
+      "id": "access",
+      "text": "✓ 安检接入点 · 已接入",
+      "subtitle": "数据库权限已解锁",
+      "left": 383.80516052246094,
+      "right": 508,
+      "top": 185.31178303357012,
+      "bottom": 212.31178303357012,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 442.0483936116149,
+        "right": 492.1934601154131,
+        "top": 235.23924978167105,
+        "bottom": 285.3843162854692
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "✓ 终端 A · 数据库 · 已破解",
+      "subtitle": "终端已上线 · 进度已保存",
+      "left": 121.16394052801553,
+      "right": 268.0228425055546,
+      "top": 457.8393183802991,
+      "bottom": 484.8393183802991,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#72f6d2",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 169.520858264886,
+        "right": 219.66592476868414,
+        "top": 507.76678512840004,
+        "bottom": 557.9118516321981
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 458.9
+     },
+     {
+      "t": "✓ 安检接入点 · 已接入",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 197.3
+     },
+     {
+      "t": "✓ 终端 A · 数据库 · 已破解",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 469.8
+     },
+     {
+      "t": "终端已上线 · 进度已保存",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 482.8
+     }
+    ],
+    "targetScreen": {
+     "x": 581.5824917091402,
+     "y": 521.9382169664299
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-offscreen-b.png"
+  },
+  "colors-zoom": {
+   "data": {
+    "arrow": {
+     "top": 186.25,
+     "bottom": 562,
+     "visible": false,
+     "x": 143.46736588888166,
+     "y": 219.60115619114993,
+     "distanceY": 245.60115619114993,
+     "targetId": "access",
+     "tag": "接入",
+     "dist": 77,
+     "text": "接入 · 77m"
+    },
+    "dist": {
+     "t": "接入 · 77m",
+     "x": 143.46736588888166,
+     "y": 245.60115619114993,
+     "w": 48.901336669921875,
+     "size": 10,
+     "font": "800 10px \"Microsoft YaHei\", sans-serif",
+     "align": "center"
+    },
+    "distRect": {
+     "left": 119.01669755392072,
+     "right": 167.9180342238426,
+     "top": 235.60115619114993,
+     "bottom": 248.60115619114993
+    },
+    "hits": [],
+    "player": {
+     "x": 260,
+     "y": 391.125
+    },
+    "playerHits": [],
+    "labels": [
+     {
+      "id": "access",
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "left": 48.95671626969758,
+      "right": 163.84328243180695,
+      "top": 159.1249985797706,
+      "bottom": 186.1249985797706,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#ffd36a",
+      "icon": {
+       "drawn": true,
+       "scale": 0.55,
+       "rect": {
+        "left": 94.25599929942112,
+        "right": 118.54399940208341,
+        "top": 42.98099852843944,
+        "bottom": 67.26899863110174
+       }
+      }
+     },
+     {
+      "id": "a",
+      "text": "终端 A · 数据库",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 12,
+      "right": 116.88658142089844,
+      "top": 295.1249993913302,
+      "bottom": 322.1249993913302,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": -45.28000129037984,
+        "right": -1.1200011037211226,
+        "top": 225.0449992980009,
+        "bottom": 269.2049994846596
+       }
+      }
+     },
+     {
+      "id": "b",
+      "text": "终端 B · 数据库",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 293.9567096547526,
+      "right": 398.84329107565105,
+      "top": 181.72499943190826,
+      "bottom": 208.72499943190826,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 324.32000027187246,
+        "right": 368.4800004585312,
+        "top": 234.64499933857888,
+        "bottom": 278.80499952523763
+       }
+      }
+     },
+     {
+      "id": "power",
+      "text": "AI 总电源",
+      "subtitle": "锁定 · 先完成安检接入",
+      "left": 111.55670888377097,
+      "right": 216.4432903046694,
+      "top": 600.1250013187844,
+      "bottom": 627.1250013187844,
+      "titlePx": 12,
+      "subPx": 10,
+      "color": "#8295a1",
+      "icon": {
+       "drawn": true,
+       "scale": 1,
+       "rect": {
+        "left": 141.9199995008908,
+        "right": 186.07999968754956,
+        "top": 681.045001225455,
+        "bottom": 725.2050014121137
+       }
+      }
+     }
+    ],
+    "fonts": [
+     {
+      "t": "安检接入点",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 171.1
+     },
+     {
+      "t": "终端 A · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 307.1
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 320.1
+     },
+     {
+      "t": "终端 B · 数据库",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 193.7
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 206.7
+     },
+     {
+      "t": "AI 总电源",
+      "font": "800 12px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 612.1
+     },
+     {
+      "t": "锁定 · 先完成安检接入",
+      "font": "bold 10px \"Microsoft YaHei\", sans-serif",
+      "size": 10,
+      "y": 625.1
+     }
+    ],
+    "targetScreen": {
+     "x": 106.39999935075227,
+     "y": 55.12499857977059
+    }
+   },
+   "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity/supplement/desktop-1280x800-colors-zoom.png"
+  }
+ }
+}
