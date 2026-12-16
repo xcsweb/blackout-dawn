@@ -590,7 +590,7 @@
       ctx.textAlign='center';ctx.textBaseline='middle';
       if(!hudTop&&this.safeTextPoint(cx,y-22,18)){
         ctx.font=`900 ${this.worldFont(12)}px "Microsoft YaHei",sans-serif`;ctx.fillStyle=open?'#baffe8':'#ffe0bd';
-        ctx.fillText(open?'安 全 通 道 开 启':'安 全 闸 门',cx,y-22);
+        ctx.fillText(open?'AI 核心通道开启':'AI 核心闸门',cx,y-22);
       }
       if(this.safeTextPoint(cx,y+h+18,20)){
         ctx.font=`800 ${this.worldFont(11)}px "Microsoft YaHei",sans-serif`;

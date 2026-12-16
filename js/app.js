@@ -134,14 +134,14 @@
     saveProgress();
     if(settings.music)audio.ensure();
     const hint=$('control-hint');if(hint)hint.classList.toggle('hidden',!!localStorageGet('blackout-hint'));
-    toast(options.intro||`深度 ${depthLabel(state.depth)} · 前往安检接入点，避开守卫视野`,3200,'intro');
+    toast(options.intro||`深度 ${depthLabel(state.depth)} · 潜入 AI 设施，前往安检接入点`,3200,'intro');
     updateHud(true);
     return state;
   }
   function startNewRun(intro){
     settings.run=null;failedRun=null;save();
     return enterRun({fresh:true,runSeed:demoSeed||randomRunSeed(),sector:0,deaths:0,empUsed:0,runTime:0,
-      intro:intro||(demoSeed?`固定种子 ${demoSeed} · 深度 01 · 前往安检接入点`:'深度 01 · 前往安检接入点，避开守卫的红色视野')});
+      intro:intro||(demoSeed?`固定种子 ${demoSeed} · 深度 01 · 前往安检接入点`:'深度 01 · 断电行动开始 · 前往安检接入点')});
   }
   function restartSameSeed(){
     const target=failedRun;
@@ -305,13 +305,13 @@
         const p=targetPosition('power');renderer.addBurst(p.x,p.y,'#a4ffe3',40,220);
         commitRecords(false);saveProgress();
         const summary=state.arcade&&state.arcade.summary;
-        toast(summary?`区域断电 · 深度 ${depthLabel(state.depth)} 结算：用时 ${formatTime(summary.roundTime)} · 时间 +${summary.timeBonus} · ${summary.ghost?'无痕 +'+summary.ghostBonus:'无痕未达成'} · 闸门已开启`:'区域断电 · 南侧安全闸门已开启',4200,'score');
+        toast(summary?`区域断电 · 深度 ${depthLabel(state.depth)} 结算：用时 ${formatTime(summary.roundTime)} · 时间 +${summary.timeBonus} · ${summary.ghost?'无痕 +'+summary.ghostBonus:'无痕未达成'} · 闸门已开启，继续逼近 AI 核心`:'区域断电 · AI 设施失去一层动力 · AI 核心闸门已开启',4200,'score');
         updateHud(true);
       }
       if(e.type==='sector-enter'){
         syncDeepest(state.depth);saveProgress();commitRecords(false);
         renderer.prewarm(state);
-        toast(`深度 ${depthLabel(state.depth)} · 继续向下，纪录同步刷新`,2200,'intro');
+        toast(`深度 ${depthLabel(state.depth)} · 继续深入 AI 设施，纪录同步刷新`,2200,'intro');
         updateHud(true);
       }
     }
