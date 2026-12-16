@@ -1,0 +1,3565 @@
+{
+  "viewport": "390x844",
+  "offsets": [
+    500,
+    420,
+    380,
+    300,
+    220,
+    160,
+    120,
+    100,
+    90,
+    80,
+    79,
+    78,
+    60,
+    30,
+    0
+  ],
+  "sweep": {
+    "access": [
+      {
+        "req": 500,
+        "actual": 500,
+        "player": {
+          "x": 600,
+          "y": 100
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 653
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "above",
+          "top": 577,
+          "bottom": 600
+        },
+        "arrowDrawn": true,
+        "arrowDist": "50m",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 420,
+        "actual": 420,
+        "player": {
+          "x": 600,
+          "y": 180
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 615
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "above",
+          "top": 539,
+          "bottom": 562
+        },
+        "arrowDrawn": true,
+        "arrowDist": "42m",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 600,
+          "y": 220
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 596
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 644,
+          "bottom": 667
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 300,
+        "actual": 300,
+        "player": {
+          "x": 600,
+          "y": 300
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 557
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 605,
+          "bottom": 628
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 600,
+          "y": 380
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 519
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 567,
+          "bottom": 590
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 160,
+        "actual": 160,
+        "player": {
+          "x": 600,
+          "y": 440
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 490
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 538,
+          "bottom": 561
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 120,
+        "actual": 120,
+        "player": {
+          "x": 600,
+          "y": 480
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 471
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 519,
+          "bottom": 542
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 100,
+        "actual": 100,
+        "player": {
+          "x": 600,
+          "y": 500
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 461
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 509,
+          "bottom": 532
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 90,
+        "actual": 90,
+        "player": {
+          "x": 600,
+          "y": 510
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 456
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 504,
+          "bottom": 527
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 600,
+          "y": 520
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 452
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 500,
+          "bottom": 523
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 600,
+          "y": 521
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 600,
+          "y": 522
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "access",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 600,
+          "y": 540
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 442
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 490,
+          "bottom": 513
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "access",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 600,
+          "y": 570
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 428
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 476,
+          "bottom": 499
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "access",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 600,
+          "y": 600
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 413
+        },
+        "onScreen": true,
+        "label": {
+          "title": "安检接入点",
+          "subtitle": "",
+          "placement": "below",
+          "top": 461,
+          "bottom": 484
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "access",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "前往安检接入点",
+        "objective": "access",
+        "symbols": "✓:#ffd36a ⌁:#ffd36a",
+        "zoom": 0.5
+      }
+    ],
+    "a": [
+      {
+        "req": 500,
+        "actual": 500,
+        "player": {
+          "x": 230,
+          "y": 500
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 672
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "above",
+          "top": 596,
+          "bottom": 619
+        },
+        "arrowDrawn": true,
+        "arrowDist": "50m",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.52
+      },
+      {
+        "req": 420,
+        "actual": 380,
+        "player": {
+          "x": 230,
+          "y": 620
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 596
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 644,
+          "bottom": 667
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 230,
+          "y": 620
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 596
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 644,
+          "bottom": 667
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 300,
+        "actual": 300,
+        "player": {
+          "x": 230,
+          "y": 700
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 557
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 605,
+          "bottom": 628
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 230,
+          "y": 780
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 519
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 567,
+          "bottom": 590
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 160,
+        "actual": 160,
+        "player": {
+          "x": 230,
+          "y": 840
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 490
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 538,
+          "bottom": 561
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 120,
+        "actual": 82,
+        "player": {
+          "x": 240,
+          "y": 919
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 452
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 500,
+          "bottom": 523
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 100,
+        "actual": 83,
+        "player": {
+          "x": 240,
+          "y": 917
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 453
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 501,
+          "bottom": 524
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 90,
+        "actual": 87,
+        "player": {
+          "x": 249,
+          "y": 915
+        },
+        "nodeScreen": {
+          "x": 186,
+          "y": 454
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 502,
+          "bottom": 525
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 230,
+          "y": 920
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 452
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 500,
+          "bottom": 523
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 230,
+          "y": 921
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 230,
+          "y": 922
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "a",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 230,
+          "y": 940
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 442
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 490,
+          "bottom": 513
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "a",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 230,
+          "y": 970
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 428
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 476,
+          "bottom": 499
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "a",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 230,
+          "y": 1000
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 413
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 461,
+          "bottom": 484
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "a",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 A",
+        "objective": "a",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      }
+    ],
+    "b": [
+      {
+        "req": 500,
+        "actual": 517,
+        "player": {
+          "x": 1010,
+          "y": 543
+        },
+        "nodeScreen": {
+          "x": 200,
+          "y": 661
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "above",
+          "top": 585,
+          "bottom": 608
+        },
+        "arrowDrawn": true,
+        "arrowDist": "52m",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 420,
+        "actual": 420,
+        "player": {
+          "x": 1020,
+          "y": 640
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 615
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "above",
+          "top": 539,
+          "bottom": 562
+        },
+        "arrowDrawn": true,
+        "arrowDist": "42m",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 1020,
+          "y": 680
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 596
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 644,
+          "bottom": 667
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 300,
+        "actual": 300,
+        "player": {
+          "x": 1020,
+          "y": 760
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 557
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 605,
+          "bottom": 628
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 1020,
+          "y": 840
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 519
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 567,
+          "bottom": 590
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 160,
+        "actual": 147,
+        "player": {
+          "x": 1034,
+          "y": 914
+        },
+        "nodeScreen": {
+          "x": 188,
+          "y": 483
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 531,
+          "bottom": 554
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 120,
+        "actual": 120,
+        "player": {
+          "x": 1020,
+          "y": 940
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 471
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 519,
+          "bottom": 542
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 100,
+        "actual": 100,
+        "player": {
+          "x": 1020,
+          "y": 960
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 461
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 509,
+          "bottom": 532
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 90,
+        "actual": 90,
+        "player": {
+          "x": 1020,
+          "y": 970
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 456
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 504,
+          "bottom": 527
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 1020,
+          "y": 980
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 452
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 500,
+          "bottom": 523
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 1020,
+          "y": 981
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 1020,
+          "y": 982
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 451
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 499,
+          "bottom": 522
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "b",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 1020,
+          "y": 1000
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 442
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 490,
+          "bottom": 513
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "b",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 1020,
+          "y": 1030
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 428
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 476,
+          "bottom": 499
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "b",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 1020,
+          "y": 1060
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 413
+        },
+        "onScreen": true,
+        "label": {
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "placement": "below",
+          "top": 461,
+          "bottom": 484
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "b",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "启动终端 B",
+        "objective": "b",
+        "symbols": "⌁:#ffd36a",
+        "zoom": 0.48
+      }
+    ],
+    "power": [
+      {
+        "req": 500,
+        "actual": 500,
+        "player": {
+          "x": 600,
+          "y": 1470
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 653
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 701,
+          "bottom": 746
+        },
+        "arrowDrawn": true,
+        "arrowDist": "50m",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570 ✓:#72f6d2 ✓:#72f6d2",
+        "zoom": 0.48
+      },
+      {
+        "req": 420,
+        "actual": 420,
+        "player": {
+          "x": 600,
+          "y": 1550
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 615
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 663,
+          "bottom": 708
+        },
+        "arrowDrawn": true,
+        "arrowDist": "42m",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570 ✓:#72f6d2",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 600,
+          "y": 1590
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 584
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 632,
+          "bottom": 677
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570 ✓:#72f6d2",
+        "zoom": 0.45
+      },
+      {
+        "req": 300,
+        "actual": 300,
+        "player": {
+          "x": 600,
+          "y": 1670
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 548
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 596,
+          "bottom": 641
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 600,
+          "y": 1750
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 512
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 560,
+          "bottom": 605
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 160,
+        "actual": 160,
+        "player": {
+          "x": 600,
+          "y": 1810
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 485
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 533,
+          "bottom": 578
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 120,
+        "actual": 120,
+        "player": {
+          "x": 600,
+          "y": 1850
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 467
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 515,
+          "bottom": 560
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 100,
+        "actual": 100,
+        "player": {
+          "x": 600,
+          "y": 1870
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 458
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 506,
+          "bottom": 551
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 90,
+        "actual": 90,
+        "player": {
+          "x": 600,
+          "y": 1880
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 454
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 502,
+          "bottom": 547
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 600,
+          "y": 1890
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 449
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 497,
+          "bottom": 542
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 600,
+          "y": 1891
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 449
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 497,
+          "bottom": 542
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 600,
+          "y": 1892
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 448
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 496,
+          "bottom": 541
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "power",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 600,
+          "y": 1910
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 440
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 488,
+          "bottom": 533
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "power",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 600,
+          "y": 1940
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 427
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 475,
+          "bottom": 520
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "power",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 600,
+          "y": 1970
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 413
+        },
+        "onScreen": true,
+        "label": {
+          "title": "AI 总电源",
+          "subtitle": "权限已解除",
+          "placement": "below",
+          "top": 461,
+          "bottom": 506
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "power",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "symbols": "⏻:#ff6570",
+        "zoom": 0.45
+      }
+    ],
+    "lockedC": [
+      {
+        "req": 500,
+        "actual": 461,
+        "player": {
+          "x": 850,
+          "y": 3419
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 651
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "above",
+          "top": 575,
+          "bottom": 620
+        },
+        "arrowDrawn": true,
+        "arrowDist": "60m",
+        "interact": false,
+        "near": {
+          "id": "b",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 420,
+        "actual": 420,
+        "player": {
+          "x": 840,
+          "y": 3460
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 631
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "above",
+          "top": 555,
+          "bottom": 600
+        },
+        "arrowDrawn": true,
+        "arrowDist": "59m",
+        "interact": false,
+        "near": {
+          "id": "b",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 840,
+          "y": 3500
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 612
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "above",
+          "top": 536,
+          "bottom": 581
+        },
+        "arrowDrawn": true,
+        "arrowDist": "59m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 300,
+        "actual": 283,
+        "player": {
+          "x": 850,
+          "y": 3597
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 565
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "above",
+          "top": 489,
+          "bottom": 534
+        },
+        "arrowDrawn": true,
+        "arrowDist": "62m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 840,
+          "y": 3660
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 535
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 619,
+          "bottom": 664
+        },
+        "arrowDrawn": true,
+        "arrowDist": "63m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 160,
+        "actual": 160,
+        "player": {
+          "x": 840,
+          "y": 3720
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 506
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 590,
+          "bottom": 635
+        },
+        "arrowDrawn": true,
+        "arrowDist": "65m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 120,
+        "actual": 120,
+        "player": {
+          "x": 840,
+          "y": 3760
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 487
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 571,
+          "bottom": 616
+        },
+        "arrowDrawn": true,
+        "arrowDist": "67m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 100,
+        "actual": 100,
+        "player": {
+          "x": 840,
+          "y": 3780
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 477
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 561,
+          "bottom": 606
+        },
+        "arrowDrawn": true,
+        "arrowDist": "68m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 90,
+        "actual": 90,
+        "player": {
+          "x": 840,
+          "y": 3790
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 472
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 556,
+          "bottom": 601
+        },
+        "arrowDrawn": true,
+        "arrowDist": "69m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 840,
+          "y": 3800
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 468
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 552,
+          "bottom": 597
+        },
+        "arrowDrawn": true,
+        "arrowDist": "69m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 840,
+          "y": 3801
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 467
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 551,
+          "bottom": 596
+        },
+        "arrowDrawn": true,
+        "arrowDist": "69m",
+        "interact": false,
+        "near": null,
+        "hud": "1/3 · 终端 A",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 840,
+          "y": 3802
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 467
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 551,
+          "bottom": 596
+        },
+        "arrowDrawn": true,
+        "arrowDist": "69m",
+        "interact": false,
+        "near": {
+          "id": "c",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 840,
+          "y": 3820
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 458
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 542,
+          "bottom": 587
+        },
+        "arrowDrawn": true,
+        "arrowDist": "70m",
+        "interact": false,
+        "near": {
+          "id": "c",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ⏻:#ff6570 ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 840,
+          "y": 3850
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 444
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 528,
+          "bottom": 573
+        },
+        "arrowDrawn": true,
+        "arrowDist": "72m",
+        "interact": false,
+        "near": {
+          "id": "c",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ⏻:#ff6570 ϟ:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 840,
+          "y": 3880
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 429
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "placement": "below",
+          "top": 513,
+          "bottom": 558
+        },
+        "arrowDrawn": true,
+        "arrowDist": "74m",
+        "interact": false,
+        "near": {
+          "id": "c",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 A（1/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 A（1/3）",
+        "objective": "a",
+        "symbols": "⌁:#78909a ⏻:#ff6570 ϟ:#78909a",
+        "zoom": 0.48
+      }
+    ],
+    "c": [
+      {
+        "req": 500,
+        "actual": 461,
+        "player": {
+          "x": 850,
+          "y": 3419
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 651
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "above",
+          "top": 575,
+          "bottom": 620
+        },
+        "arrowDrawn": true,
+        "arrowDist": "46m",
+        "interact": false,
+        "near": {
+          "id": "b",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 C（2/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 C（2/3）",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 420,
+        "actual": 420,
+        "player": {
+          "x": 840,
+          "y": 3460
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 631
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "above",
+          "top": 555,
+          "bottom": 600
+        },
+        "arrowDrawn": true,
+        "arrowDist": "42m",
+        "interact": false,
+        "near": {
+          "id": "b",
+          "locked": true,
+          "reason": "顺序锁定：请先前往节点 C（2/3）"
+        },
+        "hud": "顺序锁定：请先前往节点 C（2/3）",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 380,
+        "actual": 380,
+        "player": {
+          "x": 840,
+          "y": 3500
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 612
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "above",
+          "top": 536,
+          "bottom": 581
+        },
+        "arrowDrawn": true,
+        "arrowDist": "38m",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 300,
+        "actual": 283,
+        "player": {
+          "x": 850,
+          "y": 3597
+        },
+        "nodeScreen": {
+          "x": 190,
+          "y": 565
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "above",
+          "top": 489,
+          "bottom": 534
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 220,
+        "actual": 220,
+        "player": {
+          "x": 840,
+          "y": 3660
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 535
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 619,
+          "bottom": 664
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 160,
+        "actual": 160,
+        "player": {
+          "x": 840,
+          "y": 3720
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 506
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 590,
+          "bottom": 635
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 120,
+        "actual": 120,
+        "player": {
+          "x": 840,
+          "y": 3760
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 487
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 571,
+          "bottom": 616
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 100,
+        "actual": 100,
+        "player": {
+          "x": 840,
+          "y": 3780
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 477
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 561,
+          "bottom": 606
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 90,
+        "actual": 90,
+        "player": {
+          "x": 840,
+          "y": 3790
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 472
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 556,
+          "bottom": 601
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 80,
+        "actual": 80,
+        "player": {
+          "x": 840,
+          "y": 3800
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 468
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 552,
+          "bottom": 597
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 79,
+        "actual": 79,
+        "player": {
+          "x": 840,
+          "y": 3801
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 467
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 551,
+          "bottom": 596
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": false,
+        "near": null,
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 78,
+        "actual": 78,
+        "player": {
+          "x": 840,
+          "y": 3802
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 467
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 551,
+          "bottom": 596
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "c",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a",
+        "zoom": 0.48
+      },
+      {
+        "req": 60,
+        "actual": 60,
+        "player": {
+          "x": 840,
+          "y": 3820
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 458
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 542,
+          "bottom": 587
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "c",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a ⏻:#ff6570",
+        "zoom": 0.48
+      },
+      {
+        "req": 30,
+        "actual": 30,
+        "player": {
+          "x": 840,
+          "y": 3850
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 444
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 528,
+          "bottom": 573
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "c",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a ⏻:#ff6570",
+        "zoom": 0.48
+      },
+      {
+        "req": 0,
+        "actual": 0,
+        "player": {
+          "x": 840,
+          "y": 3880
+        },
+        "nodeScreen": {
+          "x": 195,
+          "y": 429
+        },
+        "onScreen": true,
+        "label": {
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "placement": "below",
+          "top": 513,
+          "bottom": 558
+        },
+        "arrowDrawn": false,
+        "arrowDist": "",
+        "interact": true,
+        "near": {
+          "id": "c",
+          "locked": false,
+          "reason": ""
+        },
+        "hud": "2/3 · 稳压节点 C",
+        "objective": "c",
+        "symbols": "ϟ:#ffd36a ⌁:#78909a ⏻:#ff6570",
+        "zoom": 0.48
+      }
+    ],
+    "gateClosed": [
+      {
+        "req": 700,
+        "playerY": 1540,
+        "gateScreen": {
+          "x": 195,
+          "y": 762
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "✓",
+          "✓ 终端 B · 数据库 · 已稳压",
+          "节点已完成 · 进度已保存",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "+375",
+          "+250",
+          "+100",
+          "43m",
+          "视线演示"
+        ],
+        "arrowDrawn": true,
+        "dist": "43m",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.48
+      },
+      {
+        "req": 500,
+        "playerY": 1740,
+        "gateScreen": {
+          "x": 195,
+          "y": 650
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 380,
+        "playerY": 1860,
+        "gateScreen": {
+          "x": 195,
+          "y": 596
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 300,
+        "playerY": 1940,
+        "gateScreen": {
+          "x": 195,
+          "y": 560
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 220,
+        "playerY": 2020,
+        "gateScreen": {
+          "x": 195,
+          "y": 524
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 160,
+        "playerY": 2080,
+        "gateScreen": {
+          "x": 195,
+          "y": 497
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 120,
+        "playerY": 2120,
+        "gateScreen": {
+          "x": 195,
+          "y": 479
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 80,
+        "playerY": 2160,
+        "gateScreen": {
+          "x": 195,
+          "y": 461
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 40,
+        "playerY": 2200,
+        "gateScreen": {
+          "x": 195,
+          "y": 443
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      },
+      {
+        "req": 0,
+        "playerY": 2212,
+        "gateScreen": {
+          "x": 208,
+          "y": 438
+        },
+        "closedTitle": true,
+        "closedHint": true,
+        "openTitle": false,
+        "openHint": false,
+        "gateTexts": [
+          "关闭区域电源后开启"
+        ],
+        "allTexts": [
+          "安 全 闸 门",
+          "关闭区域电源后开启",
+          "数据井",
+          "⏻",
+          "AI 总电源",
+          "权限已解除",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "!",
+          "视线演示"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "关闭区域电源",
+        "objective": "power",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.45
+      }
+    ],
+    "gateOpen": [
+      {
+        "req": 700,
+        "playerY": 1540,
+        "gateScreen": {
+          "x": 195,
+          "y": 790
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片",
+          "+1200",
+          "+375",
+          "+250",
+          "+100",
+          "43m"
+        ],
+        "arrowDrawn": true,
+        "dist": "43m",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 500,
+        "playerY": 1740,
+        "gateScreen": {
+          "x": 195,
+          "y": 686
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 380,
+        "playerY": 1860,
+        "gateScreen": {
+          "x": 195,
+          "y": 624
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 300,
+        "playerY": 1940,
+        "gateScreen": {
+          "x": 195,
+          "y": 583
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 220,
+        "playerY": 2020,
+        "gateScreen": {
+          "x": 195,
+          "y": 541
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 160,
+        "playerY": 2080,
+        "gateScreen": {
+          "x": 195,
+          "y": 510
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 120,
+        "playerY": 2120,
+        "gateScreen": {
+          "x": 195,
+          "y": 489
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 80,
+        "playerY": 2160,
+        "gateScreen": {
+          "x": 195,
+          "y": 469
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 40,
+        "playerY": 2200,
+        "gateScreen": {
+          "x": 195,
+          "y": 448
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "数据井",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      },
+      {
+        "req": 0,
+        "playerY": 2240,
+        "gateScreen": {
+          "x": 195,
+          "y": 427
+        },
+        "closedTitle": false,
+        "closedHint": false,
+        "openTitle": true,
+        "openHint": true,
+        "gateTexts": [
+          "继续向南 · 深度 02"
+        ],
+        "allTexts": [
+          "安 全 通 道 开 启",
+          "继续向南 · 深度 02",
+          "✓",
+          "AI 总电源 · 已关闭",
+          "安全模式已启用",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "掩 体",
+          "D",
+          "数据芯片",
+          "»",
+          "疾速芯片"
+        ],
+        "arrowDrawn": false,
+        "dist": "",
+        "hud": "向下深入",
+        "objective": "descend",
+        "hudBottom": 138,
+        "playBottom": 680,
+        "zoom": 0.52
+      }
+    ]
+  }
+}

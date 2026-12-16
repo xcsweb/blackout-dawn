@@ -1,0 +1,5349 @@
+{
+  "meta": {
+    "seed": "run-loyw3v28-f4bipx4",
+    "version": "blackout-protocol-v1",
+    "radii": {
+      "interactionRange": 78,
+      "drawnRing": 44,
+      "nodeR": {
+        "access": 30,
+        "terminal": 29,
+        "stabilizer": 32,
+        "power": 38
+      },
+      "ratioTriggerToRing": 1.77
+    }
+  },
+  "viewports": {
+    "390x600": {
+      "shots": [
+        {
+          "file": "390x600-01-spawn-access.png",
+          "note": "出生点，第一眼前往安检接入点",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 356,
+            "distanceText": "42m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-02-access-130.png",
+          "note": "接入点外 130px（范围外），无进度条",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 363,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-02b-access-cover.png",
+          "note": "接入点与附近掩体同屏",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 20
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "0%"
+          },
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 291,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-03-access-60-progress.png",
+          "note": "接入点内 60px，读条 35.7%",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "35.7143%"
+          },
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "6m"
+          },
+          "gateTexts": [],
+          "zoom": 0.5,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-03b-range-edge-78.png",
+          "note": "刚进入 78px 交互半径（边界帧）",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 78
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "40.4762%"
+          },
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "8m"
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-04-access-done.png",
+          "note": "接入完成后的世界图标/文案",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 117,
+            "y": 356,
+            "distanceText": "60m"
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-05-terminalA-140.png",
+          "note": "终端 A 外 140px",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 200,
+            "y": 382,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-06-terminalA-progress.png",
+          "note": "终端 A 读条（深度01，任意顺序）",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": {
+            "id": "a",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在破解终端",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "36.3636%"
+          },
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "6m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-07-terminalA-done-arrowB.png",
+          "note": "A 完成后目标 B，A 图标保留",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 325,
+            "y": 303,
+            "distanceText": "80m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-07b-both-terminals.png",
+          "note": "终端 A/B 同屏：A 已完成、B 为目标",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "b",
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 324,
+            "y": 308,
+            "distanceText": "40m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-08-power-arrow.png",
+          "note": "A/B 完成后目标 AI 总电源",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#72f6d2",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 192,
+            "y": 356,
+            "distanceText": "97m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-09-power-190.png",
+          "note": "AI 总电源外 190px",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 356,
+            "distanceText": "19m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-10-power-progress.png",
+          "note": "AI 总电源读条（4s）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "25%"
+          },
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "6m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-10b-gate-closed.png",
+          "note": "断电前靠近闸门：关闭提示",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 229,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-11-power-done-gate.png",
+          "note": "断电完成，闸门开启与提示",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 223,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-12-gate-near.png",
+          "note": "断电后靠近南侧闸门",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 223,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-13-after-power-arrow.png",
+          "note": "断电后回段首：箭头 target 采样",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 356,
+            "distanceText": "167m"
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-14-depth2-entry.png",
+          "note": "跨闸门进入深度 02 后的新接入点指向",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 169,
+            "y": 356,
+            "distanceText": "69m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-15-depth2-access-vs-A.png",
+          "note": "深度02 未接入：HUD 指向接入点，终端 A 是否自称当前目标",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access",
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#78909a",
+            "⌁:#ffd36a",
+            "⌁:#78909a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 115,
+            "y": 202,
+            "distanceText": "26m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-15b-depth2-A-before-access.png",
+          "note": "深度02 未接入直接走到 A 的锁定反馈",
+          "objective": "access",
+          "hud": "请先完成安检接入",
+          "detail": "请先完成安检接入",
+          "near": {
+            "id": "a",
+            "locked": true,
+            "reason": "请先完成安检接入",
+            "distance": 23.7
+          },
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 256,
+            "y": 199,
+            "distanceText": "46m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 300.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-16-depth2-wrong-C.png",
+          "note": "深度02 未完成 A 时靠近 C：锁定提示",
+          "objective": "a",
+          "hud": "顺序锁定：请先前往节点 A（1/3）",
+          "detail": "顺序锁定：请先前往节点 A（1/3）",
+          "near": {
+            "id": "c",
+            "locked": true,
+            "reason": "顺序锁定：请先前往节点 A（1/3）",
+            "distance": 60
+          },
+          "interact": false,
+          "labels": [
+            "c"
+          ],
+          "symbols": [
+            "ϟ:#78909a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 80,
+            "y": 256,
+            "distanceText": "70m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-17-depth2-C-current.png",
+          "note": "深度02 顺序 1/3 A → 2/3 C",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "c"
+          ],
+          "symbols": [
+            "ϟ:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 384,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-18-depth2-C-progress.png",
+          "note": "稳压节点 C 读条",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": {
+            "id": "c",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在稳压节点 C",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "34.6154%"
+          },
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "6m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-19-depth2-C-done.png",
+          "note": "C 完成后的图标/文案",
+          "objective": "b",
+          "hud": "3/3 · 终端 B",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 B · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "c"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 214,
+            "y": 231,
+            "distanceText": "38m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-20-depth2-power-190.png",
+          "note": "深度02 总电源（顺序已满）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 356,
+            "distanceText": "19m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-21-depth2-power-progress.png",
+          "note": "深度02 总电源读条：提示文案",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "25%"
+          },
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 269,
+            "distanceText": "6m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 316.6,
+          "playBottom": 460
+        },
+        {
+          "file": "390x600-22-depth2-gate-open.png",
+          "note": "深度02 断电后闸门开启",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 348,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 03"
+          ],
+          "zoom": 0.518,
+          "focusY": 316.6,
+          "playBottom": 460
+        }
+      ],
+      "sweep": {
+        "access": {
+          "labelSeenAt": 300,
+          "noLabelInRange": [
+            78
+          ],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": []
+        },
+        "a": {
+          "labelSeenAt": 300,
+          "noLabelInRange": [
+            78
+          ],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": []
+        },
+        "b": {
+          "labelSeenAt": 300,
+          "noLabelInRange": [
+            78
+          ],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": []
+        },
+        "power": {
+          "labelSeenAt": 380,
+          "noLabelInRange": [
+            78
+          ],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": []
+        },
+        "lockedC": {
+          "labelSeenAt": 300,
+          "noLabelInRange": [],
+          "interactFrom": null,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            160,
+            120,
+            100,
+            90,
+            80,
+            79,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": [
+            500,
+            420,
+            78,
+            60,
+            30,
+            0
+          ]
+        },
+        "c": {
+          "labelSeenAt": 300,
+          "noLabelInRange": [
+            78,
+            60,
+            30
+          ],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            160,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": [
+            500,
+            420
+          ]
+        },
+        "gateClosed": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 195,
+                "y": 650
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [],
+              "allTexts": [
+                "数据井",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+375",
+                "+250",
+                "+100",
+                "43m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.48
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 195,
+                "y": 538
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "23m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "23m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 195,
+                "y": 484
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 195,
+                "y": 448
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "3m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "3m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 195,
+                "y": 412
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 195,
+                "y": 385
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 195,
+                "y": 367
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 195,
+                "y": 349
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 195,
+                "y": 331
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "!",
+                "23m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "23m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            },
+            {
+              "req": 0,
+              "playerY": 2212,
+              "gateScreen": {
+                "x": 208,
+                "y": 326
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "!",
+                "24m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "24m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.45
+            }
+          ]
+        },
+        "gateOpen": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 195,
+                "y": 677
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [],
+              "allTexts": [
+                "数据井",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+1200",
+                "+375",
+                "+250",
+                "+100",
+                "43m"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 195,
+                "y": 574
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": false,
+              "gateTexts": [],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "23m"
+              ],
+              "arrowDrawn": true,
+              "dist": "23m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 195,
+                "y": 512
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 195,
+                "y": 470
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 195,
+                "y": 429
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 195,
+                "y": 398
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 195,
+                "y": 377
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 195,
+                "y": 356
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 195,
+                "y": 335
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "23m"
+              ],
+              "arrowDrawn": true,
+              "dist": "23m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            },
+            {
+              "req": 0,
+              "playerY": 2240,
+              "gateScreen": {
+                "x": 195,
+                "y": 315
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "27m"
+              ],
+              "arrowDrawn": true,
+              "dist": "27m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 133,
+              "playBottom": 460,
+              "zoom": 0.52
+            }
+          ]
+        }
+      },
+      "overlaps": [],
+      "errors": []
+    },
+    "390x844": {
+      "shots": [
+        {
+          "file": "390x844-01-spawn-access.png",
+          "note": "出生点，第一眼前往安检接入点",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 576,
+            "distanceText": "42m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-02-access-130.png",
+          "note": "接入点外 130px（范围外），无进度条",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 476,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-02b-access-cover.png",
+          "note": "接入点与附近掩体同屏",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 20
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "0%"
+          },
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 404,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-03-access-60-progress.png",
+          "note": "接入点内 60px，读条 35.7%",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "35.7143%"
+          },
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 443,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.5,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-03b-range-edge-78.png",
+          "note": "刚进入 78px 交互半径（边界帧）",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 78
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "40.4762%"
+          },
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 454,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-04-access-done.png",
+          "note": "接入完成后的世界图标/文案",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 117,
+            "y": 566,
+            "distanceText": "60m"
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-05-terminalA-140.png",
+          "note": "终端 A 外 140px",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 200,
+            "y": 489,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-06-terminalA-progress.png",
+          "note": "终端 A 读条（深度01，任意顺序）",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": {
+            "id": "a",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在破解终端",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "36.3636%"
+          },
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 442,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-07-terminalA-done-arrowB.png",
+          "note": "A 完成后目标 B，A 图标保留",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 325,
+            "y": 437,
+            "distanceText": "80m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-07b-both-terminals.png",
+          "note": "终端 A/B 同屏：A 已完成、B 为目标",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "b",
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 324,
+            "y": 445,
+            "distanceText": "40m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-08-power-arrow.png",
+          "note": "A/B 完成后目标 AI 总电源",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#72f6d2",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 192,
+            "y": 576,
+            "distanceText": "97m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-09-power-190.png",
+          "note": "AI 总电源外 190px",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 512,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-10-power-progress.png",
+          "note": "AI 总电源读条（4s）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "25%"
+          },
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 443,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.491,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-10b-gate-closed.png",
+          "note": "断电前靠近闸门：关闭提示",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 341,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-11-power-done-gate.png",
+          "note": "断电完成，闸门开启与提示",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 335,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-12-gate-near.png",
+          "note": "断电后靠近南侧闸门",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 335,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-13-after-power-arrow.png",
+          "note": "断电后回段首：箭头 target 采样",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 195,
+            "y": 576,
+            "distanceText": "167m"
+          },
+          "gateTexts": [],
+          "zoom": 0.518,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-14-depth2-entry.png",
+          "note": "跨闸门进入深度 02 后的新接入点指向",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 169,
+            "y": 576,
+            "distanceText": "69m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-15-depth2-access-vs-A.png",
+          "note": "深度02 未接入：HUD 指向接入点，终端 A 是否自称当前目标",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access",
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#78909a",
+            "⌁:#ffd36a",
+            "⌁:#78909a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 128,
+            "y": 308,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-15b-depth2-A-before-access.png",
+          "note": "深度02 未接入直接走到 A 的锁定反馈",
+          "objective": "access",
+          "hud": "请先完成安检接入",
+          "detail": "请先完成安检接入",
+          "near": {
+            "id": "a",
+            "locked": true,
+            "reason": "请先完成安检接入",
+            "distance": 23.7
+          },
+          "interact": false,
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#78909a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 291,
+            "y": 212,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 413.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-16-depth2-wrong-C.png",
+          "note": "深度02 未完成 A 时靠近 C：锁定提示",
+          "objective": "a",
+          "hud": "顺序锁定：请先前往节点 A（1/3）",
+          "detail": "顺序锁定：请先前往节点 A（1/3）",
+          "near": {
+            "id": "c",
+            "locked": true,
+            "reason": "顺序锁定：请先前往节点 A（1/3）",
+            "distance": 60
+          },
+          "interact": false,
+          "labels": [
+            "b",
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⌁:#78909a",
+            "⏻:#ff6570",
+            "ϟ:#78909a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 80,
+            "y": 314,
+            "distanceText": "70m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-17-depth2-C-current.png",
+          "note": "深度02 顺序 1/3 A → 2/3 C",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "c",
+            "b"
+          ],
+          "symbols": [
+            "ϟ:#ffd36a",
+            "⌁:#78909a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 496,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-18-depth2-C-progress.png",
+          "note": "稳压节点 C 读条",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": {
+            "id": "c",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在稳压节点 C",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "34.6154%"
+          },
+          "labels": [
+            "c",
+            "b",
+            "power"
+          ],
+          "symbols": [
+            "ϟ:#ffd36a",
+            "⌁:#78909a",
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 458,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-19-depth2-C-done.png",
+          "note": "C 完成后的图标/文案",
+          "objective": "b",
+          "hud": "3/3 · 终端 B",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 B · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "b",
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "⏻:#ff6570",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 219,
+            "y": 247,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-20-depth2-power-190.png",
+          "note": "深度02 总电源（顺序已满）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⏻:#ff6570",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 520,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-21-depth2-power-progress.png",
+          "note": "深度02 总电源读条：提示文案",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "25%"
+          },
+          "labels": [
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⏻:#ff6570",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 459,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.492,
+          "focusY": 429.1,
+          "playBottom": 680
+        },
+        {
+          "file": "390x844-22-depth2-gate-open.png",
+          "note": "深度02 断电后闸门开启",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 195,
+            "y": 460,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 03"
+          ],
+          "zoom": 0.518,
+          "focusY": 429.1,
+          "playBottom": 680
+        }
+      ],
+      "sweep": {
+        "access": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420
+          ],
+          "nearLockedAt": []
+        },
+        "a": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500
+          ],
+          "nearLockedAt": []
+        },
+        "b": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420
+          ],
+          "nearLockedAt": []
+        },
+        "power": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420
+          ],
+          "nearLockedAt": []
+        },
+        "lockedC": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": null,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            160,
+            120,
+            100,
+            90,
+            80,
+            79,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": [
+            500,
+            420,
+            78,
+            60,
+            30,
+            0
+          ]
+        },
+        "c": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380
+          ],
+          "nearLockedAt": [
+            500,
+            420
+          ]
+        },
+        "gateClosed": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 195,
+                "y": 762
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "✓",
+                "✓ 终端 B · 数据库 · 已稳压",
+                "节点已完成 · 进度已保存",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+375",
+                "+250",
+                "+100",
+                "43m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.48
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 195,
+                "y": 650
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 195,
+                "y": 596
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 195,
+                "y": 560
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 195,
+                "y": 524
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 195,
+                "y": 497
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 195,
+                "y": 479
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 195,
+                "y": 461
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 195,
+                "y": 443
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            },
+            {
+              "req": 0,
+              "playerY": 2212,
+              "gateScreen": {
+                "x": 208,
+                "y": 438
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.45
+            }
+          ]
+        },
+        "gateOpen": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 195,
+                "y": 790
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+1200",
+                "+375",
+                "+250",
+                "+100",
+                "43m"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 195,
+                "y": 686
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 195,
+                "y": 624
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 195,
+                "y": 583
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 195,
+                "y": 541
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 195,
+                "y": 510
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 195,
+                "y": 489
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 195,
+                "y": 469
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 195,
+                "y": 448
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            },
+            {
+              "req": 0,
+              "playerY": 2240,
+              "gateScreen": {
+                "x": 195,
+                "y": 427
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 680,
+              "zoom": 0.52
+            }
+          ]
+        }
+      },
+      "overlaps": [],
+      "errors": []
+    },
+    "desktop-1280x900": {
+      "shots": [
+        {
+          "file": "desktop-1280x900-01-spawn-access.png",
+          "note": "出生点，第一眼前往安检接入点",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 260,
+            "y": 632,
+            "distanceText": "42m"
+          },
+          "gateTexts": [],
+          "zoom": 0.57,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-02-access-130.png",
+          "note": "接入点外 130px（范围外），无进度条",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 515,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.57,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-02b-access-cover.png",
+          "note": "接入点与附近掩体同屏",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 20
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "0%"
+          },
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 430,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.57,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-03-access-60-progress.png",
+          "note": "接入点内 60px，读条 35.7%",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "35.7143%"
+          },
+          "labels": [
+            "access",
+            "a"
+          ],
+          "symbols": [
+            "✓:#ffd36a",
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 482,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.678,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-03b-range-edge-78.png",
+          "note": "刚进入 78px 交互半径（边界帧）",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": {
+            "id": "access",
+            "locked": false,
+            "reason": "",
+            "distance": 78
+          },
+          "interact": {
+            "label": "正在接入安检",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "40.4762%"
+          },
+          "labels": [
+            "access"
+          ],
+          "symbols": [
+            "✓:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 495,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-04-access-done.png",
+          "note": "接入完成后的世界图标/文案",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 143,
+            "y": 616,
+            "distanceText": "60m"
+          },
+          "gateTexts": [],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-05-terminalA-140.png",
+          "note": "终端 A 外 140px",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 267,
+            "y": 550,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-06-terminalA-progress.png",
+          "note": "终端 A 读条（深度01，任意顺序）",
+          "objective": "a",
+          "hud": "启动终端 A",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": {
+            "id": "a",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在破解终端",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "36.3636%"
+          },
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 470,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-07-terminalA-done-arrowB.png",
+          "note": "A 完成后目标 B，A 图标保留",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 454,
+            "y": 470,
+            "distanceText": "80m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-07b-both-terminals.png",
+          "note": "终端 A/B 同屏：A 已完成、B 为目标",
+          "objective": "b",
+          "hud": "启动终端 B",
+          "detail": "站定自动破解，两个终端可按任意顺序激活",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "b",
+            "a"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 450,
+            "y": 470,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-08-power-arrow.png",
+          "note": "A/B 完成后目标 AI 总电源",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#72f6d2",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 255,
+            "y": 632,
+            "distanceText": "97m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-09-power-190.png",
+          "note": "AI 总电源外 190px",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 572,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-10-power-progress.png",
+          "note": "AI 总电源读条（4s）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 移动/离开重置",
+            "progress": "25%"
+          },
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 474,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.544,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-10b-gate-closed.png",
+          "note": "断电前靠近闸门：关闭提示",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 369,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-11-power-done-gate.png",
+          "note": "断电完成，闸门开启与提示",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 337,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-12-gate-near.png",
+          "note": "断电后靠近南侧闸门",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 337,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 02"
+          ],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-13-after-power-arrow.png",
+          "note": "断电后回段首：箭头 target 采样",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 260,
+            "y": 632,
+            "distanceText": "167m"
+          },
+          "gateTexts": [],
+          "zoom": 0.691,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-14-depth2-entry.png",
+          "note": "跨闸门进入深度 02 后的新接入点指向",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [],
+          "symbols": [],
+          "arrow": {
+            "drawn": true,
+            "x": 222,
+            "y": 632,
+            "distanceText": "69m"
+          },
+          "gateTexts": [],
+          "zoom": 0.53,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-15-depth2-access-vs-A.png",
+          "note": "深度02 未接入：HUD 指向接入点，终端 A 是否自称当前目标",
+          "objective": "access",
+          "hud": "前往安检接入点",
+          "detail": "站定后自动接入，离开范围将重新计时",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "access",
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "✓:#78909a",
+            "⌁:#ffd36a",
+            "⌁:#78909a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 193,
+            "y": 336,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-15b-depth2-A-before-access.png",
+          "note": "深度02 未接入直接走到 A 的锁定反馈",
+          "objective": "access",
+          "hud": "请先完成安检接入",
+          "detail": "请先完成安检接入",
+          "near": {
+            "id": "a",
+            "locked": true,
+            "reason": "请先完成安检接入",
+            "distance": 23.7
+          },
+          "interact": false,
+          "labels": [
+            "access",
+            "a",
+            "c"
+          ],
+          "symbols": [
+            "✓:#78909a",
+            "⌁:#ffd36a",
+            "ϟ:#78909a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 356,
+            "y": 240,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 441.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-16-depth2-wrong-C.png",
+          "note": "深度02 未完成 A 时靠近 C：锁定提示",
+          "objective": "a",
+          "hud": "顺序锁定：请先前往节点 A（1/3）",
+          "detail": "顺序锁定：请先前往节点 A（1/3）",
+          "near": {
+            "id": "c",
+            "locked": true,
+            "reason": "顺序锁定：请先前往节点 A（1/3）",
+            "distance": 60
+          },
+          "interact": false,
+          "labels": [
+            "a",
+            "b",
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "⌁:#78909a",
+            "⏻:#ff6570",
+            "ϟ:#78909a"
+          ],
+          "arrow": {
+            "drawn": true,
+            "x": 89,
+            "y": 328,
+            "distanceText": "70m"
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-17-depth2-C-current.png",
+          "note": "深度02 顺序 1/3 A → 2/3 C",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "c",
+            "a",
+            "b"
+          ],
+          "symbols": [
+            "ϟ:#ffd36a",
+            "✓:#72f6d2",
+            "⌁:#78909a"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 524,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-18-depth2-C-progress.png",
+          "note": "稳压节点 C 读条",
+          "objective": "c",
+          "hud": "2/3 · 稳压节点 C",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "near": {
+            "id": "c",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在稳压节点 C",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "34.6154%"
+          },
+          "labels": [
+            "c",
+            "a",
+            "b",
+            "power"
+          ],
+          "symbols": [
+            "ϟ:#ffd36a",
+            "✓:#72f6d2",
+            "⌁:#78909a",
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 486,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-19-depth2-C-done.png",
+          "note": "C 完成后的图标/文案",
+          "objective": "b",
+          "hud": "3/3 · 终端 B",
+          "detail": "按 1→2→3 顺序站定稳压 · 当前 B · 噪声会吸引守卫",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "b",
+            "a",
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⌁:#ffd36a",
+            "✓:#72f6d2",
+            "⏻:#ff6570",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 284,
+            "y": 275,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.48,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-20-depth2-power-190.png",
+          "note": "深度02 总电源（顺序已满）",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power",
+            "c"
+          ],
+          "symbols": [
+            "⏻:#ff6570",
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 570,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.592,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-21-depth2-power-progress.png",
+          "note": "深度02 总电源读条：提示文案",
+          "objective": "power",
+          "hud": "关闭区域电源",
+          "detail": "进入核心并站定，自动断电；移动或离开将重置",
+          "near": {
+            "id": "power",
+            "locked": false,
+            "reason": "",
+            "distance": 60
+          },
+          "interact": {
+            "label": "正在关闭电源",
+            "key": "自动进行 · 噪声可能吸引守卫",
+            "progress": "25%"
+          },
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "⏻:#ff6570"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 497,
+            "distanceText": ""
+          },
+          "gateTexts": [],
+          "zoom": 0.667,
+          "focusY": 457.1,
+          "playBottom": 736
+        },
+        {
+          "file": "desktop-1280x900-22-depth2-gate-open.png",
+          "note": "深度02 断电后闸门开启",
+          "objective": "descend",
+          "hud": "向下深入",
+          "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+          "near": null,
+          "interact": false,
+          "labels": [
+            "power"
+          ],
+          "symbols": [
+            "✓:#72f6d2"
+          ],
+          "arrow": {
+            "drawn": false,
+            "x": 260,
+            "y": 499,
+            "distanceText": ""
+          },
+          "gateTexts": [
+            "继续向南 · 深度 03"
+          ],
+          "zoom": 0.691,
+          "focusY": 457.1,
+          "playBottom": 736
+        }
+      ],
+      "sweep": {
+        "access": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420
+          ],
+          "nearLockedAt": []
+        },
+        "a": {
+          "labelSeenAt": 420,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500
+          ],
+          "nearLockedAt": []
+        },
+        "b": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500,
+            420
+          ],
+          "nearLockedAt": []
+        },
+        "power": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500
+          ],
+          "nearLockedAt": []
+        },
+        "lockedC": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": null,
+          "arrowDrawnAt": [
+            500,
+            420,
+            380,
+            300,
+            220,
+            160,
+            120,
+            100,
+            90,
+            80,
+            79,
+            78,
+            60,
+            30,
+            0
+          ],
+          "nearLockedAt": [
+            500,
+            420,
+            78,
+            60,
+            30,
+            0
+          ]
+        },
+        "c": {
+          "labelSeenAt": 500,
+          "noLabelInRange": [],
+          "interactFrom": 78,
+          "arrowDrawnAt": [
+            500
+          ],
+          "nearLockedAt": [
+            500,
+            420
+          ]
+        },
+        "gateClosed": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 260,
+                "y": 823
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "✓",
+                "✓ 终端 B · 数据库 · 已稳压",
+                "节点已完成 · 进度已保存",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+375",
+                "+250",
+                "+100",
+                "43m",
+                "视线演示"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.53
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 260,
+                "y": 720
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.53
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 260,
+                "y": 658
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.53
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 260,
+                "y": 617
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.54
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 260,
+                "y": 573
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.53
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 260,
+                "y": 534
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.5
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 260,
+                "y": 511
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.47
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 260,
+                "y": 489
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.45
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 260,
+                "y": 471
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.45
+            },
+            {
+              "req": 0,
+              "playerY": 2212,
+              "gateScreen": {
+                "x": 273,
+                "y": 466
+              },
+              "closedTitle": true,
+              "closedHint": true,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [
+                "关闭区域电源后开启"
+              ],
+              "allTexts": [
+                "安 全 闸 门",
+                "关闭区域电源后开启",
+                "数据井",
+                "⏻",
+                "AI 总电源",
+                "权限已解除",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "!",
+                "视线演示"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "关闭区域电源",
+              "objective": "power",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.45
+            }
+          ]
+        },
+        "gateOpen": {
+          "rows": [
+            {
+              "req": 700,
+              "playerY": 1540,
+              "gateScreen": {
+                "x": 260,
+                "y": 943
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": false,
+              "openHint": false,
+              "gateTexts": [],
+              "allTexts": [
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片",
+                "+1200",
+                "+375",
+                "+250",
+                "+100",
+                "43m"
+              ],
+              "arrowDrawn": true,
+              "dist": "43m",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 500,
+              "playerY": 1740,
+              "gateScreen": {
+                "x": 260,
+                "y": 805
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 380,
+              "playerY": 1860,
+              "gateScreen": {
+                "x": 260,
+                "y": 722
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 300,
+              "playerY": 1940,
+              "gateScreen": {
+                "x": 260,
+                "y": 667
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 220,
+              "playerY": 2020,
+              "gateScreen": {
+                "x": 260,
+                "y": 612
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 160,
+              "playerY": 2080,
+              "gateScreen": {
+                "x": 260,
+                "y": 570
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片",
+                "»",
+                "疾速芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 120,
+              "playerY": 2120,
+              "gateScreen": {
+                "x": 260,
+                "y": 543
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "数据井",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 80,
+              "playerY": 2160,
+              "gateScreen": {
+                "x": 260,
+                "y": 515
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 40,
+              "playerY": 2200,
+              "gateScreen": {
+                "x": 260,
+                "y": 487
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            },
+            {
+              "req": 0,
+              "playerY": 2240,
+              "gateScreen": {
+                "x": 260,
+                "y": 460
+              },
+              "closedTitle": false,
+              "closedHint": false,
+              "openTitle": true,
+              "openHint": true,
+              "gateTexts": [
+                "继续向南 · 深度 02"
+              ],
+              "allTexts": [
+                "安 全 通 道 开 启",
+                "继续向南 · 深度 02",
+                "✓",
+                "AI 总电源 · 已关闭",
+                "安全模式已启用",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "掩 体",
+                "D",
+                "数据芯片"
+              ],
+              "arrowDrawn": false,
+              "dist": "",
+              "hud": "向下深入",
+              "objective": "descend",
+              "hudBottom": 138,
+              "playBottom": 736,
+              "zoom": 0.69
+            }
+          ]
+        }
+      },
+      "overlaps": [],
+      "errors": []
+    }
+  },
+  "objectiveMismatch": [
+    {
+      "sector": 0,
+      "rows": [
+        {
+          "step": "powerOff",
+          "hud": {
+            "id": "descend",
+            "title": "向下深入",
+            "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+            "x": 600,
+            "y": 2380
+          },
+          "arrow": {
+            "id": "power",
+            "x": 600,
+            "y": 1970
+          }
+        }
+      ]
+    },
+    {
+      "sector": 1,
+      "rows": [
+        {
+          "step": "powerOff",
+          "hud": {
+            "id": "descend",
+            "title": "向下深入",
+            "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+            "x": 600,
+            "y": 4780
+          },
+          "arrow": {
+            "id": "power",
+            "x": 560,
+            "y": 4390
+          }
+        }
+      ]
+    }
+  ],
+  "gate": {
+    "sector": 0,
+    "state": {
+      "powerOff": true,
+      "objective": "向下深入"
+    },
+    "positions": {
+      "power": {
+        "x": 600,
+        "y": 1970
+      },
+      "gateDoor": {
+        "x": 494,
+        "y": 2232,
+        "w": 212,
+        "h": 70
+      },
+      "exitY": 2320
+    },
+    "arrowTarget": {
+      "id": "power",
+      "x": 600,
+      "y": 1970
+    },
+    "expectedTarget": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380
+    },
+    "deltas": {
+      "x": 0,
+      "y": 410
+    }
+  }
+}

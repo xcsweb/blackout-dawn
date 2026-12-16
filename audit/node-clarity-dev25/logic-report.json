@@ -1,0 +1,962 @@
+{
+  "meta": {
+    "version": "blackout-protocol-v1",
+    "seed": "run-loyw3v28-f4bipx4",
+    "date": "2026-12-16T01:50:04.155Z",
+    "radii": {
+      "interactionRange": 78,
+      "drawnRing": 44,
+      "nodeR": {
+        "access": 30,
+        "terminal": 29,
+        "stabilizer": 32,
+        "power": 38
+      },
+      "ratioTriggerToRing": 1.77
+    },
+    "summary": {
+      "sector0Nodes": [
+        "access@600,600",
+        "a@230,1000",
+        "b@1020,1060",
+        "power@600,1970"
+      ],
+      "terminalGapWorld": 792,
+      "visibleWorldWidth": {
+        "phoneBase518": 753,
+        "phoneThreat480": 813,
+        "desktopStageBase691": 753
+      },
+      "arrowsAfterPowerDeltaY": 410,
+      "afterPowerArrowMetersAtY300": 167,
+      "afterPowerGateMetersAtY300": 208
+    }
+  },
+  "sectors": [
+    {
+      "sector": 0,
+      "depth": 1,
+      "order": null,
+      "nodes": [
+        {
+          "id": "access",
+          "kind": "access",
+          "label": "安检接入点",
+          "x": 600,
+          "y": 600,
+          "r": 30,
+          "duration": 1.4,
+          "walkable": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "label": "终端 A · 数据库",
+          "x": 230,
+          "y": 1000,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "label": "终端 B · 数据库",
+          "x": 1020,
+          "y": 1060,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "label": "AI 总电源",
+          "x": 600,
+          "y": 1970,
+          "r": 38,
+          "duration": 4,
+          "walkable": true
+        }
+      ],
+      "nearestHide": {
+        "access": 362,
+        "a": 70,
+        "b": 335,
+        "power": 420
+      },
+      "distances": {
+        "access_terminalA": 545,
+        "terminalA_terminalB": 792,
+        "terminal_power": 1038,
+        "power_gate": 270
+      },
+      "gate": {
+        "y": 2240,
+        "exitY": 2320,
+        "centerX": 600,
+        "door": {
+          "x": 494,
+          "y": 2232,
+          "w": 212,
+          "h": 70
+        }
+      }
+    },
+    {
+      "sector": 1,
+      "depth": 2,
+      "order": [
+        "a",
+        "c",
+        "b"
+      ],
+      "nodes": [
+        {
+          "id": "access",
+          "kind": "access",
+          "label": "安检接入点",
+          "x": 460,
+          "y": 3000,
+          "r": 30,
+          "duration": 1.4,
+          "walkable": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "label": "终端 A · 数据库",
+          "x": 250,
+          "y": 3440,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "label": "终端 B · 数据库",
+          "x": 890,
+          "y": 3440,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "label": "AI 总电源",
+          "x": 560,
+          "y": 4390,
+          "r": 38,
+          "duration": 4,
+          "walkable": true
+        },
+        {
+          "id": "c",
+          "kind": "stabilizer",
+          "label": "稳压节点 C",
+          "x": 840,
+          "y": 3880,
+          "r": 32,
+          "duration": 2.6,
+          "walkable": true
+        }
+      ],
+      "nearestHide": {
+        "access": 167,
+        "a": 251,
+        "b": 264,
+        "power": 373,
+        "c": 135
+      },
+      "distances": {
+        "access_terminalA": 488,
+        "terminalA_terminalB": 640,
+        "terminal_power": 999,
+        "power_gate": 250
+      },
+      "gate": {
+        "y": 4640,
+        "exitY": 4720,
+        "centerX": 600,
+        "door": {
+          "x": 494,
+          "y": 4632,
+          "w": 212,
+          "h": 70
+        }
+      }
+    },
+    {
+      "sector": 2,
+      "depth": 3,
+      "order": [
+        "b",
+        "a",
+        "c"
+      ],
+      "nodes": [
+        {
+          "id": "access",
+          "kind": "access",
+          "label": "安检接入点",
+          "x": 520,
+          "y": 5440,
+          "r": 30,
+          "duration": 1.4,
+          "walkable": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "label": "终端 A · 数据库",
+          "x": 230,
+          "y": 5800,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "label": "终端 B · 数据库",
+          "x": 950,
+          "y": 5840,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "label": "AI 总电源",
+          "x": 640,
+          "y": 6790,
+          "r": 38,
+          "duration": 4,
+          "walkable": true
+        },
+        {
+          "id": "c",
+          "kind": "stabilizer",
+          "label": "稳压节点 C",
+          "x": 220,
+          "y": 6300,
+          "r": 32,
+          "duration": 2.6,
+          "walkable": true
+        }
+      ],
+      "nearestHide": {
+        "access": 292,
+        "a": 290,
+        "b": 119,
+        "power": 373,
+        "c": 72
+      },
+      "distances": {
+        "access_terminalA": 462,
+        "terminalA_terminalB": 721,
+        "terminal_power": 1072,
+        "power_gate": 250
+      },
+      "gate": {
+        "y": 7040,
+        "exitY": 7120,
+        "centerX": 600,
+        "door": {
+          "x": 494,
+          "y": 7032,
+          "w": 212,
+          "h": 70
+        }
+      }
+    },
+    {
+      "sector": 3,
+      "depth": 4,
+      "order": [
+        "c",
+        "b",
+        "a"
+      ],
+      "nodes": [
+        {
+          "id": "access",
+          "kind": "access",
+          "label": "安检接入点",
+          "x": 460,
+          "y": 7800,
+          "r": 30,
+          "duration": 1.4,
+          "walkable": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "label": "终端 A · 数据库",
+          "x": 1020,
+          "y": 8260,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "label": "终端 B · 数据库",
+          "x": 310,
+          "y": 8240,
+          "r": 29,
+          "duration": 2.2,
+          "walkable": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "label": "AI 总电源",
+          "x": 600,
+          "y": 9130,
+          "r": 38,
+          "duration": 4,
+          "walkable": true
+        },
+        {
+          "id": "c",
+          "kind": "stabilizer",
+          "label": "稳压节点 C",
+          "x": 980,
+          "y": 8700,
+          "r": 32,
+          "duration": 2.6,
+          "walkable": true
+        }
+      ],
+      "nearestHide": {
+        "access": 242,
+        "a": 374,
+        "b": 361,
+        "power": 401,
+        "c": 72
+      },
+      "distances": {
+        "access_terminalA": 725,
+        "terminalA_terminalB": 710,
+        "terminal_power": 966,
+        "power_gate": 310
+      },
+      "gate": {
+        "y": 9440,
+        "exitY": 9520,
+        "centerX": 600,
+        "door": {
+          "x": 494,
+          "y": 9432,
+          "w": 212,
+          "h": 70
+        }
+      }
+    }
+  ],
+  "radius": [
+    {
+      "id": "access",
+      "kind": "access",
+      "node": {
+        "x": 600,
+        "y": 600,
+        "r": 30,
+        "duration": 1.4
+      },
+      "d0": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d60": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d77.5": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d78.5": {
+        "hit": false
+      },
+      "d120": {
+        "hit": false
+      }
+    },
+    {
+      "id": "a",
+      "kind": "terminal",
+      "node": {
+        "x": 230,
+        "y": 1000,
+        "r": 29,
+        "duration": 2.2
+      },
+      "d0": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d60": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d77.5": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d78.5": {
+        "hit": false
+      },
+      "d120": {
+        "hit": false
+      }
+    },
+    {
+      "id": "c",
+      "kind": "stabilizer",
+      "node": {
+        "x": 840,
+        "y": 3880,
+        "r": 32,
+        "duration": 2.6
+      },
+      "d0": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d60": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d77.5": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d78.5": {
+        "hit": false
+      },
+      "d120": {
+        "hit": false
+      }
+    },
+    {
+      "id": "power",
+      "kind": "power",
+      "node": {
+        "x": 600,
+        "y": 1970,
+        "r": 38,
+        "duration": 4
+      },
+      "d0": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d60": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d77.5": {
+        "hit": true,
+        "locked": false,
+        "reason": ""
+      },
+      "d78.5": {
+        "hit": false
+      },
+      "d120": {
+        "hit": false
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "sector": 0,
+      "order": null,
+      "rows": [
+        {
+          "step": "start",
+          "hud": {
+            "id": "access",
+            "title": "前往安检接入点",
+            "detail": "站定后自动接入，离开范围将重新计时",
+            "x": 600,
+            "y": 600
+          },
+          "arrowSource": {
+            "id": "access",
+            "x": 600,
+            "y": 600
+          },
+          "match": true
+        },
+        {
+          "step": "access",
+          "hud": {
+            "id": "a",
+            "title": "启动终端 A",
+            "detail": "站定自动破解，两个终端可按任意顺序激活",
+            "x": 230,
+            "y": 1000
+          },
+          "arrowSource": {
+            "id": "a",
+            "x": 230,
+            "y": 1000
+          },
+          "match": true
+        },
+        {
+          "step": "node:a",
+          "hud": {
+            "id": "b",
+            "title": "启动终端 B",
+            "detail": "站定自动破解，两个终端可按任意顺序激活",
+            "x": 1020,
+            "y": 1060
+          },
+          "arrowSource": {
+            "id": "b",
+            "x": 1020,
+            "y": 1060
+          },
+          "match": true
+        },
+        {
+          "step": "node:b",
+          "hud": {
+            "id": "power",
+            "title": "关闭区域电源",
+            "detail": "进入核心并站定，自动断电；移动或离开将重置",
+            "x": 600,
+            "y": 1970
+          },
+          "arrowSource": {
+            "id": "power",
+            "x": 600,
+            "y": 1970
+          },
+          "match": true
+        },
+        {
+          "step": "powerOff",
+          "hud": {
+            "id": "descend",
+            "title": "向下深入",
+            "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+            "x": 600,
+            "y": 2380
+          },
+          "arrowSource": {
+            "id": "power",
+            "x": 600,
+            "y": 1970
+          },
+          "match": false,
+          "gate": {
+            "x": 600,
+            "y": 2380
+          },
+          "power": {
+            "x": 600,
+            "y": 1970
+          }
+        }
+      ]
+    },
+    {
+      "sector": 1,
+      "order": [
+        "a",
+        "c",
+        "b"
+      ],
+      "rows": [
+        {
+          "step": "start",
+          "hud": {
+            "id": "access",
+            "title": "前往安检接入点",
+            "detail": "站定后自动接入，离开范围将重新计时",
+            "x": 460,
+            "y": 3000
+          },
+          "arrowSource": {
+            "id": "access",
+            "x": 460,
+            "y": 3000
+          },
+          "match": true
+        },
+        {
+          "step": "access",
+          "hud": {
+            "id": "a",
+            "title": "1/3 · 终端 A",
+            "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫",
+            "x": 250,
+            "y": 3440
+          },
+          "arrowSource": {
+            "id": "a",
+            "x": 250,
+            "y": 3440
+          },
+          "match": true
+        },
+        {
+          "step": "node:a",
+          "hud": {
+            "id": "c",
+            "title": "2/3 · 稳压节点 C",
+            "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+            "x": 840,
+            "y": 3880
+          },
+          "arrowSource": {
+            "id": "c",
+            "x": 840,
+            "y": 3880
+          },
+          "match": true
+        },
+        {
+          "step": "node:c",
+          "hud": {
+            "id": "b",
+            "title": "3/3 · 终端 B",
+            "detail": "按 1→2→3 顺序站定稳压 · 当前 B · 噪声会吸引守卫",
+            "x": 890,
+            "y": 3440
+          },
+          "arrowSource": {
+            "id": "b",
+            "x": 890,
+            "y": 3440
+          },
+          "match": true
+        },
+        {
+          "step": "node:b",
+          "hud": {
+            "id": "power",
+            "title": "关闭区域电源",
+            "detail": "进入核心并站定，自动断电；移动或离开将重置",
+            "x": 560,
+            "y": 4390
+          },
+          "arrowSource": {
+            "id": "power",
+            "x": 560,
+            "y": 4390
+          },
+          "match": true
+        },
+        {
+          "step": "powerOff",
+          "hud": {
+            "id": "descend",
+            "title": "向下深入",
+            "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+            "x": 600,
+            "y": 4780
+          },
+          "arrowSource": {
+            "id": "power",
+            "x": 560,
+            "y": 4390
+          },
+          "match": false,
+          "gate": {
+            "x": 600,
+            "y": 4780
+          },
+          "power": {
+            "x": 560,
+            "y": 4390
+          }
+        }
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "sector": 0,
+      "state": {
+        "powerOff": true,
+        "objective": "向下深入"
+      },
+      "positions": {
+        "power": {
+          "x": 600,
+          "y": 1970
+        },
+        "gateDoor": {
+          "x": 494,
+          "y": 2232,
+          "w": 212,
+          "h": 70
+        },
+        "exitY": 2320
+      },
+      "arrowTarget": {
+        "id": "power",
+        "x": 600,
+        "y": 1970
+      },
+      "expectedTarget": {
+        "id": "descend",
+        "x": 600,
+        "y": 2380
+      },
+      "deltas": {
+        "x": 0,
+        "y": 410
+      }
+    }
+  ],
+  "labels": [
+    {
+      "sector": 0,
+      "completed": [],
+      "rows": [
+        {
+          "id": "access",
+          "kind": "access",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "✓",
+          "title": "安检接入点",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "done": false,
+          "current": true,
+          "color": "#ff6570",
+          "symbol": "⏻",
+          "title": "AI 总电源",
+          "subtitle": "需要完成稳压顺序",
+          "rendered": true
+        }
+      ]
+    },
+    {
+      "sector": 0,
+      "completed": [
+        "access"
+      ],
+      "rows": [
+        {
+          "id": "access",
+          "kind": "access",
+          "done": true,
+          "current": true,
+          "color": "#72f6d2",
+          "symbol": "✓",
+          "title": "✓ 安检接入点 · 已稳压",
+          "subtitle": "节点已完成 · 进度已保存",
+          "rendered": false
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "终端 A · 数据库",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "终端 B · 数据库",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "done": false,
+          "current": true,
+          "color": "#ff6570",
+          "symbol": "⏻",
+          "title": "AI 总电源",
+          "subtitle": "需要完成稳压顺序",
+          "rendered": true
+        }
+      ]
+    },
+    {
+      "sector": 1,
+      "completed": [],
+      "rows": [
+        {
+          "id": "access",
+          "kind": "access",
+          "done": false,
+          "current": false,
+          "color": "#78909a",
+          "symbol": "✓",
+          "title": "安检接入点",
+          "subtitle": "",
+          "rendered": true
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "1/3 · 终端 A · 数据库",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "rendered": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "done": false,
+          "current": false,
+          "color": "#78909a",
+          "symbol": "⌁",
+          "title": "3/3 · 终端 B · 数据库",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "rendered": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "done": false,
+          "current": false,
+          "color": "#ff6570",
+          "symbol": "⏻",
+          "title": "AI 总电源",
+          "subtitle": "需要完成稳压顺序",
+          "rendered": true
+        },
+        {
+          "id": "c",
+          "kind": "stabilizer",
+          "done": false,
+          "current": false,
+          "color": "#78909a",
+          "symbol": "ϟ",
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "rendered": true
+        }
+      ]
+    },
+    {
+      "sector": 1,
+      "completed": [
+        "access"
+      ],
+      "rows": [
+        {
+          "id": "access",
+          "kind": "access",
+          "done": true,
+          "current": false,
+          "color": "#72f6d2",
+          "symbol": "✓",
+          "title": "✓ 安检接入点 · 已稳压",
+          "subtitle": "节点已完成 · 进度已保存",
+          "rendered": false
+        },
+        {
+          "id": "a",
+          "kind": "terminal",
+          "done": false,
+          "current": true,
+          "color": "#ffd36a",
+          "symbol": "⌁",
+          "title": "1/3 · 终端 A · 数据库",
+          "subtitle": "当前目标 · 稳压会发出噪声",
+          "rendered": true
+        },
+        {
+          "id": "b",
+          "kind": "terminal",
+          "done": false,
+          "current": false,
+          "color": "#78909a",
+          "symbol": "⌁",
+          "title": "3/3 · 终端 B · 数据库",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "rendered": true
+        },
+        {
+          "id": "power",
+          "kind": "power",
+          "done": false,
+          "current": false,
+          "color": "#ff6570",
+          "symbol": "⏻",
+          "title": "AI 总电源",
+          "subtitle": "需要完成稳压顺序",
+          "rendered": true
+        },
+        {
+          "id": "c",
+          "kind": "stabilizer",
+          "done": false,
+          "current": false,
+          "color": "#78909a",
+          "symbol": "ϟ",
+          "title": "2/3 · 稳压节点 C",
+          "subtitle": "顺序锁定 · 先完成高亮节点",
+          "rendered": true
+        }
+      ]
+    }
+  ]
+}

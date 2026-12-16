@@ -1,0 +1,44 @@
+[
+  {
+    "viewport": "390x600",
+    "overlaps": [
+      {
+        "file": "390x600-03-access-60-progress.png",
+        "a": "arrow",
+        "b": "access"
+      },
+      {
+        "file": "390x600-06-terminalA-progress.png",
+        "a": "arrow",
+        "b": "a"
+      },
+      {
+        "file": "390x600-08-power-arrow.png",
+        "a": "arrow",
+        "b": "a"
+      },
+      {
+        "file": "390x600-10-power-progress.png",
+        "a": "arrow",
+        "b": "power"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "overlaps": [],
+    "errors": []
+  },
+  {
+    "viewport": "desktop-1280x900",
+    "overlaps": [
+      {
+        "file": "desktop-1280x900-16-depth2-wrong-C.png",
+        "a": "arrow",
+        "b": "a"
+      }
+    ],
+    "errors": []
+  }
+]
