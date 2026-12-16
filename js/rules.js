@@ -537,7 +537,8 @@
     if(!state.access)return {id:'access',...terminals[0],stage:1,title:'前往安检接入点',detail:'站定后自动接入，离开范围将重新计时'};
     if(state.powerOff){
       const gate=currentLevel(state).gate;
-      return {id:'descend',x:gate?gate.centerX:600,y:gate?gate.exitY+60:0,stage:3,
+      const gateY=gate?(gate.door?gate.door.y+gate.door.h/2:gate.exitY):0;
+      return {id:'descend',x:gate?gate.centerX:600,y:gateY,stage:3,
         title:'向下深入',detail:'安全闸门已开启，继续向南进入更深处；深度就是本局进度'};
     }
     if(!allSequenceDone(state)){
@@ -548,7 +549,8 @@
       if(state.sequence){
         const number=state.sequence.index+1;
         const title=id==='c'?`${number}/3 · 稳压节点 C`:`${number}/3 · 终端 ${id.toUpperCase()}`;
-        return {id,...target,stage:2,title,detail:`按 1→2→3 顺序站定稳压 · 当前 ${id.toUpperCase()} · 噪声会吸引守卫`};
+        const action=id==='c'?'稳压':'破解';
+        return {id,...target,stage:2,title,detail:`按 1→2→3 顺序站定${action} · 当前 ${id.toUpperCase()} · 噪声会吸引守卫`};
       }
       return {id,...target,stage:2,title:`启动终端 ${id.toUpperCase()}`,detail:'站定自动破解，两个终端可按任意顺序激活'};
     }
@@ -579,13 +581,14 @@
       return {locked:true,reason:'请先完成安检接入'};
     }
     if(state.sequence&&(node.kind==='terminal'||node.kind==='stabilizer')){
-      const expected=state.sequence.order[state.sequence.index];
-      if(node.id!==expected){
+      const expected=state.sequence.index>=0&&state.sequence.index<state.sequence.order.length?state.sequence.order[state.sequence.index]:null;
+      if(expected&&node.id!==expected){
         return {locked:true,reason:`顺序锁定：请先前往节点 ${String(expected).toUpperCase()}（${state.sequence.index+1}/3）`};
       }
     }
     if(node.kind==='power'&&!allSequenceDone(state)){
-      const next=state.sequence?state.sequence.order[state.sequence.index]:(!state.terminals.a?'a':'b');
+      const next=state.sequence?(state.sequence.index>=0&&state.sequence.index<state.sequence.order.length?state.sequence.order[state.sequence.index]:null):(!state.terminals.a?'a':'b');
+      if(!next)return {locked:false,reason:''};
       return {locked:true,reason:state.sequence?`主电源室锁定：请先完成节点 ${String(next).toUpperCase()}（${state.sequence.index+1}/3）`:`主电源室锁定：还需终端 ${!state.terminals.a?'A ':''}${!state.terminals.b?'B':''}`.trim()};
     }
     return {locked:false,reason:''};

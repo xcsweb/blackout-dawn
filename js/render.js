@@ -217,7 +217,7 @@
     }
     worldToScreen(x,y){return {x:(x-this.camera.x)*this.camera.zoom+this.W/2,y:(y-this.camera.y)*this.camera.zoom+(this.focusY||this.H*.42)};}
     screenToWorld(x,y){return {x:(x-this.W/2)/this.camera.zoom+this.camera.x,y:(y-(this.focusY||this.H*.42))/this.camera.zoom+this.camera.y};}
-    addFloatingText(x,y,text,color='#ffd36a'){
+    addFloatingText(x,y,text,color='#bff3ff'){
       this.floatingTexts.push({x,y,text,color,life:1.05,max:1.05});
       if(this.floatingTexts.length>24)this.floatingTexts.shift();
     }
@@ -662,6 +662,7 @@
       const margin=12;
       this.terminalLabels=[];
       this.terminalIcons=[];
+      this.terminalBadges=[];
       const placedLabelRects=[];
       const controlRects=this.controlBounds.map(rect=>({left:rect.left-6,right:rect.right+6,top:rect.top-6,bottom:rect.bottom+6}));
       // 顶部 Toast 是 HTML 覆盖层，标签排版时也要让开，避免刚好把当前目标标题盖住。
@@ -701,8 +702,8 @@
       const station=C.station||{};
       for(const node of nodes){
         const {t,screen}=node;
-        const base=node.done?(palette.mint||'#72f6d2'):t.kind==='power'?(palette.power||'#b48cff'):
-          node.current?(palette.objective||'#ffd36a'):node.lock.locked?(palette.locked||'#8295a1'):'#78909a';
+        const base=node.done?(palette.mint||'#72f6d2'):node.current?(palette.objective||'#ffd36a'):
+          t.kind==='power'?(palette.power||'#b48cff'):node.lock.locked?(palette.locked||'#8295a1'):'#78909a';
         node.color=base;
         const stack=controlRects.filter(rect=>rect.right>screen.x-iconR&&rect.left<screen.x+iconR);
         let limitBottom=this.H-8;
@@ -711,9 +712,24 @@
         const room=Math.min(roomTop,roomBottom);
         const scale=room>=iconR?1:Math.max(minScale,room/Math.max(1,iconR));
         const r=iconR*scale;
-        const rect={left:screen.x-r,right:screen.x+r,top:screen.y-r,bottom:screen.y+r};
-        const blocked=controlRects.some(c=>rectsOverlap(rect,c,0));
-        node.icon={drawn:!blocked,scale,rect};
+        let drawScreen={x:screen.x,y:screen.y};
+        const rawRect={left:screen.x-r,right:screen.x+r,top:screen.y-r,bottom:screen.y+r};
+        let blocked=controlRects.some(c=>rectsOverlap(rawRect,c,0));
+        const clipTop=rawRect.top<hudBottom&&rawRect.bottom>hudBottom;
+        const clipBottom=rawRect.bottom>bottomLimit&&rawRect.top<this.H;
+        const needsClamp=blocked||clipTop||clipBottom;
+        // 当前目标绝不允许被整块剔除：缩小后仍越界时，把图标夹进可视游玩区并画连线。
+        if(needsClamp&&node.current){
+          const minY=hudBottom+r+6,maxY=bottomLimit-r-6;
+          const minX=r+6,maxX=this.W-r-6;
+          drawScreen={
+            x:maxX<minX?(minX+maxX)/2:Math.max(minX,Math.min(maxX,screen.x)),
+            y:maxY<minY?(minY+maxY)/2:Math.max(minY,Math.min(maxY,screen.y))
+          };
+          blocked=false;
+        }
+        const rect={left:drawScreen.x-r,right:drawScreen.x+r,top:drawScreen.y-r,bottom:drawScreen.y+r};
+        node.icon={drawn:!blocked,scale,rect,screen:drawScreen,color:base};
         // 统一地面贴片 + 与读条同步的站位环：每个站定点一枚，完成/锁定沿用同款。
         const progress=state.interaction&&state.interaction.id===t.id?Math.max(0,Math.min(1,state.interaction.progress)):0;
         ctx.save();ctx.translate(t.x,t.y);ctx.globalAlpha=failed?.3:1;
@@ -728,10 +744,15 @@
           ctx.beginPath();ctx.ellipse(0,py,station.ringRx||38,station.ringRy||13,0,-Math.PI/2,-Math.PI/2+TAU*progress);ctx.stroke();
         }
         ctx.restore();
-        this.terminalIcons.push({id:t.id,...rect});
+        this.terminalIcons.push({id:t.id,...rect,color:base});
         if(blocked)continue;
+        const drawPos=(drawScreen.x===screen.x&&drawScreen.y===screen.y)?{x:t.x,y:t.y}:this.screenToWorld(drawScreen.x,drawScreen.y);
+        if(drawScreen.x!==screen.x||drawScreen.y!==screen.y){
+          ctx.save();ctx.strokeStyle=hexA(base,.34);ctx.lineWidth=1.5;ctx.setLineDash([5,5]);
+          ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(drawPos.x,drawPos.y);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+        }
         const pulse=1+Math.sin(this.time*3+t.x)*.06;
-        ctx.save();ctx.translate(t.x,t.y);ctx.scale(pulse*scale,pulse*scale);
+        ctx.save();ctx.translate(drawPos.x,drawPos.y);ctx.scale(pulse*scale,pulse*scale);
         ctx.globalAlpha=failed?.32:node.done?.78:1;
         ctx.strokeStyle=hexA(base,.35);ctx.lineWidth=2;
         if(node.lock.locked)ctx.setLineDash([9,7]);
@@ -757,16 +778,13 @@
       if(failed)return;
       const titlePx=cfg.objectiveTitlePx||12,subPx=cfg.objectiveSubPx||10,seqPx=cfg.objectiveSeqPx||10,gap=cfg.objectiveLabelGap||48;
       const allNodes=state.sequence?state.sequence.index>=3:!!(state.terminals.a&&state.terminals.b);
-      const activeSeq=state.sequence?state.sequence.order[state.sequence.index]:null;
-      const shortLock=node=>{
-        if(!state.access)return '锁定 · 先完成安检接入';
-        if(node.t.kind==='power')return '锁定 · 需先完成稳压节点';
-        return activeSeq?`锁定 · 先完成节点 ${String(activeSeq).toUpperCase()}（${state.sequence.index+1}/3）`:'锁定';
-      };
       ctx.save();ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.textAlign='center';
       const playerScreen=this.worldToScreen((this.playerRender||state.player).x,(this.playerRender||state.player).y);
       for(const node of nodes){
         const {t,screen}=node;
+        const anchorScreen=node.icon.screen||screen;
+        // 图标已离屏时不再画悬空标签，方向与身份交给目标箭头。
+        if(anchorScreen.x<4||anchorScreen.x>this.W-4||anchorScreen.y<hudBottom+2||anchorScreen.y>bottomLimit-2)continue;
         // —— 标签层：全部按屏幕像素排版，不随相机缩放 ——
         let baseTitle=t.label;
         if(t.kind==='power')baseTitle='AI 总电源';
@@ -781,7 +799,8 @@
           subtitle=t.kind==='access'?'当前目标 · 站定自动接入':t.kind==='power'?'当前目标 · 站定自动断电':
             t.kind==='stabilizer'?'当前目标 · 稳压会发出噪声':'当前目标 · 破解会发出噪声';
         }else if(node.lock.locked){
-          subtitle=shortLock(node);
+          // 所有锁定文案统一来自 nodeLock，避免渲染层自己写死。
+          subtitle=node.lock.reason||'锁定';
         }else if(state.sequence&&node.seqIndex>=0){
           subtitle='待解锁 · 先完成当前目标';
         }else if(t.kind==='power'){
@@ -792,7 +811,7 @@
         ctx.font=`700 ${subPx}px "Microsoft YaHei",sans-serif`;
         const subtitleWidth=subtitle?ctx.measureText(subtitle).width:0;
         const half=Math.max(titleWidth,subtitleWidth)/2+3;
-        const anchorX=Math.max(margin+half,Math.min(this.W-margin-half,screen.x));
+        const anchorX=Math.max(margin+half,Math.min(this.W-margin-half,anchorScreen.x));
         const blockH=subtitle?titlePx+3+subPx+2:titlePx+4;
         const rectOf=(top,cx)=>{
           const center=cx==null?anchorX:cx;
@@ -801,16 +820,16 @@
         const fits=rect=>rect.top>=hudBottom+4&&rect.bottom<=bottomLimit&&!reservedRects.some(c=>rectsOverlap(rect,c,2));
         const clear=rect=>!placedLabelRects.some(r=>rectsOverlap(rect,r,2));
         // 玩家站到点位附近时标签必须留在图标上方，绝不能落到玩家脚下。
-        const nearPlayer=Math.hypot(screen.x-playerScreen.x,screen.y-playerScreen.y)<70;
+        const nearPlayer=Math.hypot(anchorScreen.x-playerScreen.x,anchorScreen.y-playerScreen.y)<70;
         const playerRect={left:playerScreen.x-18,right:playerScreen.x+18,top:playerScreen.y-22,bottom:playerScreen.y+22};
         const ir=iconR*(node.icon.scale||1);
         const side=[];
-        for(const sideX of [screen.x+ir+half+8,screen.x-ir-half-8]){
+        for(const sideX of [anchorScreen.x+ir+half+8,anchorScreen.x-ir-half-8]){
           if(sideX-half<margin||sideX+half>this.W-margin)continue;
-          side.push(rectOf(screen.y-blockH/2,sideX));
+          side.push(rectOf(anchorScreen.y-blockH/2,sideX));
         }
-        const above=[screen.y-gap-blockH,screen.y-gap-blockH-28,screen.y-gap-blockH-56].map(top=>rectOf(top));
-        const below=[screen.y+gap,screen.y+gap+28,screen.y+gap+56].map(top=>rectOf(top))
+        const above=[anchorScreen.y-gap-blockH,anchorScreen.y-gap-blockH-28,anchorScreen.y-gap-blockH-56].map(top=>rectOf(top));
+        const below=[anchorScreen.y+gap,anchorScreen.y+gap+28,anchorScreen.y+gap+56].map(top=>rectOf(top))
           .filter(rect=>!nearPlayer||!rectsOverlap(rect,playerRect,2));
         const ordered=nearPlayer?[...above,...side,...below]:[...above,...below,...side];
         let placement=ordered.find(rect=>fits(rect)&&clear(rect));
@@ -822,7 +841,7 @@
         }
         if(!placement&&(node.current||!node.icon.drawn)){
           // 最终兜底：夹进可视区，保证当前目标至少留下标签。
-          let top=Math.max(hudBottom+4,Math.min(bottomLimit-blockH,screen.y-gap-blockH));
+          let top=Math.max(hudBottom+4,Math.min(bottomLimit-blockH,anchorScreen.y-gap-blockH));
           const hit=reservedRects.find(c=>rectsOverlap(rectOf(top),c,2));
           if(hit&&hit.top-blockH-4>=hudBottom+4)top=hit.top-blockH-4;
           placement=rectOf(top);
@@ -844,18 +863,38 @@
           ctx.fillStyle=node.done?'#9dffe0':node.current?'#ffe7a5':node.lock.locked?'#93a6b3':'#c5a0a8';
           ctx.fillText(subtitle,labelX,subY);
         }
-        // 稳压序号按 10px 屏幕像素画在图标右上角，随图标缩而不删。
-        if(node.seqIndex>=0&&node.icon.drawn){
-          const ir=iconR*node.icon.scale;
-          const br=Math.max(7,seqPx*.72),bx=Math.min(this.W-br-2,Math.max(br+2,screen.x+ir*0.62)),
-            by=Math.max(hudBottom+br+2,Math.min(bottomLimit-br-2,screen.y-ir*0.62));
-          ctx.font=`1000 ${seqPx}px "Microsoft YaHei",sans-serif`;ctx.textBaseline='middle';
-          ctx.fillStyle='#0a1821';ctx.strokeStyle=color;ctx.lineWidth=1.5;circle(ctx,bx,by,br);ctx.fill();ctx.stroke();
-          ctx.fillStyle=color;ctx.fillText(String(node.seqIndex+1),bx,by+1);ctx.textBaseline='alphabetic';
-        }
         this.terminalLabels.push({id:t.id,text:title,subtitle,screenX:labelX,y:titleY,width:half*2,
           titleWidth,subtitleWidth,left:placement.left,right:placement.right,top:placement.top,bottom:placement.bottom,
-          placement:placement.top<screen.y?'above':'below',titlePx,subPx,color,icon:node.icon});
+          placement:placement.top<anchorScreen.y?'above':'below',titlePx,subPx,color,icon:node.icon});
+      }
+      // —— 稳压序号徽标：标签排完后单独找空位，任何正文重叠或图标离屏都直接隐藏 ——
+      const badgeRects=[];
+      for(const node of nodes){
+        if(node.seqIndex<0||!node.icon.drawn)continue;
+        const s=node.icon.screen||node.screen;
+        if(s.y<hudBottom+4||s.y>bottomLimit-4||s.x<4||s.x>this.W-4)continue;
+        const ir=iconR*(node.icon.scale||1),br=Math.max(7,seqPx*.72);
+        const candidates=[
+          [s.x+ir*0.62,s.y-ir*0.62],[s.x-ir*0.62,s.y-ir*0.62],
+          [s.x+ir*0.62,s.y+ir*0.62],[s.x-ir*0.62,s.y+ir*0.62],
+          [s.x+ir+br+2,s.y],[s.x-ir-br-2,s.y]
+        ];
+        let spot=null;
+        for(const [cx,cy] of candidates){
+          const bx=Math.max(br+2,Math.min(this.W-br-2,cx)),by=Math.max(hudBottom+br+2,Math.min(bottomLimit-br-2,cy));
+          const rect={left:bx-br,right:bx+br,top:by-br,bottom:by+br};
+          if(reservedRects.some(c=>rectsOverlap(rect,c,2)))continue;
+          if(placedLabelRects.some(r=>rectsOverlap(rect,r,2)))continue;
+          if(badgeRects.some(r=>rectsOverlap(rect,r,2)))continue;
+          spot={x:bx,y:by,rect};break;
+        }
+        if(!spot)continue;
+        badgeRects.push(spot.rect);
+        this.terminalBadges.push({id:node.t.id,x:spot.x,y:spot.y,rect:spot.rect});
+        const color=node.color||palette.objective||'#ffd36a';
+        ctx.font=`1000 ${seqPx}px "Microsoft YaHei",sans-serif`;ctx.textBaseline='middle';
+        ctx.fillStyle='#0a1821';ctx.strokeStyle=color;ctx.lineWidth=1.5;circle(ctx,spot.x,spot.y,br);ctx.fill();ctx.stroke();
+        ctx.fillStyle=color;ctx.fillText(String(node.seqIndex+1),spot.x,spot.y+1);ctx.textBaseline='alphabetic';
       }
       ctx.restore();
     }
@@ -1012,7 +1051,7 @@
     }
     drawPlayer(ctx,state){
       const p=state.player,pos=this.playerRender||p,px=pos.x,py=pos.y;
-      const coverColor=p.coverState==='exposed'?'#ff5f68':p.coverState==='search'?'#ffd36a':'#72f6d2';
+      const coverColor=p.coverState==='exposed'?'#ff5f68':p.coverState==='search'?'#ff9a6a':'#72f6d2';
       ctx.save();ctx.translate(px,py);
       if(p.hidden){ctx.fillStyle=hexA(coverColor,.16);circle(ctx,0,0,32+Math.sin(this.time*5)*2);ctx.fill();ctx.strokeStyle=hexA(coverColor,.7);ctx.lineWidth=2;ctx.stroke();}
       ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,12,17,9,0,0,TAU);ctx.fill();
@@ -1078,13 +1117,17 @@
       let spot=null,bestHits=Infinity;
       for(const c of candidates){
         const hits=obstacles.filter(o=>rectsOverlap(textRect(c),o,3)).length;
-        if(!hits){spot=c;break;}
+        if(!hits){spot=c;bestHits=0;break;}
         if(hits<bestHits){bestHits=hits;spot=c;}
       }
-      spot=spot||candidates[0];
-      ctx.lineWidth=3;ctx.strokeStyle='rgba(3,10,16,.85)';ctx.strokeText(text,spot.x,spot.y);
-      ctx.fillStyle='#ffe7a5';ctx.fillText(text,spot.x,spot.y);ctx.restore();
-      this.arrowLayout={top,bottom,visible:false,x:arrow.x,y:arrow.y,distanceY:spot.y,targetId:o.id,tag,dist,text};
+      // 找不到完全空位时暂隐距离文字，绝不压住目标副标题。
+      if(spot&&bestHits===0){
+        ctx.lineWidth=3;ctx.strokeStyle='rgba(3,10,16,.85)';ctx.strokeText(text,spot.x,spot.y);
+        ctx.fillStyle='#ffe7a5';ctx.fillText(text,spot.x,spot.y);
+      }
+      ctx.restore();
+      this.arrowLayout={top,bottom,visible:false,x:arrow.x,y:arrow.y,distanceY:spot?spot.y:arrow.y+26,targetId:o.id,tag,dist,
+        text:spot&&bestHits===0?text:null};
     }
   }
   return Renderer;
