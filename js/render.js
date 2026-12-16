@@ -825,21 +825,26 @@
           const center=cx==null?anchorX:cx;
           return {left:center-half,right:center+half,top,bottom:top+blockH,cx:center};
         };
-        const fits=rect=>rect.top>=hudBottom+4&&rect.bottom<=bottomLimit&&!reservedRects.some(c=>rectsOverlap(rect,c,2));
-        const clear=rect=>!placedLabelRects.some(r=>rectsOverlap(rect,r,2));
         // 玩家站到点位附近时标签必须留在图标上方，绝不能落到玩家脚下。
         const nearPlayer=Math.hypot(anchorScreen.x-playerScreen.x,anchorScreen.y-playerScreen.y)<70;
         const playerRect={left:playerScreen.x-18,right:playerScreen.x+18,top:playerScreen.y-22,bottom:playerScreen.y+22};
+        // 玩家矩形与 HUD、Toast、操作区一样参与避让，避免近距离读条时角色压住唯一的引导标签。
+        const fits=rect=>rect.top>=hudBottom+4&&rect.bottom<=bottomLimit&&
+          !reservedRects.some(c=>rectsOverlap(rect,c,2))&&!rectsOverlap(rect,playerRect,2);
+        const clear=rect=>!placedLabelRects.some(r=>rectsOverlap(rect,r,2));
         const ir=iconR*(node.icon.scale||1);
         const side=[];
         for(const sideX of [anchorScreen.x+ir+half+8,anchorScreen.x-ir-half-8]){
           if(sideX-half<margin||sideX+half>this.W-margin)continue;
           side.push(rectOf(anchorScreen.y-blockH/2,sideX));
         }
-        const above=[anchorScreen.y-gap-blockH,anchorScreen.y-gap-blockH-28,anchorScreen.y-gap-blockH-56].map(top=>rectOf(top));
-        const below=[anchorScreen.y+gap,anchorScreen.y+gap+28,anchorScreen.y+gap+56].map(top=>rectOf(top))
-          .filter(rect=>!nearPlayer||!rectsOverlap(rect,playerRect,2));
-        const ordered=nearPlayer?[...above,...side,...below]:[...above,...below,...side];
+        const abovePlayer=rectOf(playerRect.top-blockH-4);
+        const belowPlayer=rectOf(playerRect.bottom+4);
+        const above=[rectOf(anchorScreen.y-gap-blockH),abovePlayer,
+          rectOf(anchorScreen.y-gap-blockH-28),rectOf(anchorScreen.y-gap-blockH-56)];
+        const below=[rectOf(anchorScreen.y+gap),belowPlayer,
+          rectOf(anchorScreen.y+gap+28),rectOf(anchorScreen.y+gap+56)];
+        const ordered=[...above,...below,...side];
         let placement=ordered.find(rect=>fits(rect)&&clear(rect));
         if(!placement&&(node.current||nearPlayer||!node.icon.drawn)){
           // 退一步仍优先避开其他标签；只有当前目标允许最后忽略轻微重叠。
@@ -847,9 +852,13 @@
           if(toastRect)wide.push(rectOf(toastRect.top-blockH-6),rectOf(toastRect.bottom+6));
           placement=wide.find(rect=>fits(rect)&&clear(rect))||(node.current?wide.find(fits):null);
         }
-        if(!placement&&(node.current||!node.icon.drawn)){
-          // 最终兜底：夹进可视区，保证当前目标至少留下标签。
+        if(!placement&&(node.current||nearPlayer||!node.icon.drawn)){
+          // 最终兜底：夹进可视区，并优先挪到玩家上方/下方，保证近距离时标签不被角色挡住。
           let top=Math.max(hudBottom+4,Math.min(bottomLimit-blockH,anchorScreen.y-gap-blockH));
+          if(rectsOverlap(rectOf(top),playerRect,2)){
+            const up=playerRect.top-blockH-4,down=playerRect.bottom+4;
+            top=up>=hudBottom+4?up:(down+blockH<=bottomLimit?down:top);
+          }
           const hit=reservedRects.find(c=>rectsOverlap(rectOf(top),c,2));
           if(hit&&hit.top-blockH-4>=hudBottom+4)top=hit.top-blockH-4;
           placement=rectOf(top);
@@ -873,14 +882,16 @@
         }
         // 站到当前目标附近时箭头会让位，用标签外圈脉冲继续做方向/焦点引导。
         const pw=this.playerRender||state.player;
-        if(node.current&&Math.hypot(t.x-pw.x,t.y-pw.y)<=C.interaction.range*(cfg.objectiveSuppressRangeMul||2)){
+        const pulseActive=!!node.current&&Math.hypot(t.x-pw.x,t.y-pw.y)<=C.interaction.range*(cfg.objectiveSuppressRangeMul||2);
+        const pulseRect=pulseActive?{left:placement.left-5,right:placement.right+5,top:placement.top-4,bottom:placement.top+blockH+4}:null;
+        if(pulseActive){
           const alpha=(cfg.objectivePulseAlpha||.3)+(Math.sin(this.time*(cfg.objectivePulseSpeed||4.5))*.5+.5)*.28;
           ctx.strokeStyle=hexA(palette.objective||'#ffd36a',alpha);ctx.lineWidth=1.5;
-          rr(ctx,placement.left-5,placement.top-4,placement.right-placement.left+10,blockH+8,8);ctx.stroke();
+          rr(ctx,pulseRect.left,pulseRect.top,pulseRect.right-pulseRect.left,pulseRect.bottom-pulseRect.top,8);ctx.stroke();
         }
-        this.terminalLabels.push({id:t.id,text:title,subtitle,screenX:labelX,y:titleY,width:half*2,
-          titleWidth,subtitleWidth,left:placement.left,right:placement.right,top:placement.top,bottom:placement.bottom,
-          placement:placement.top<anchorScreen.y?'above':'below',titlePx,subPx,color,icon:node.icon});
+        this.terminalLabels.push({id:t.id,text:title,subtitle,screenX:labelX,y:titleY,width:half*2,titleWidth,subtitleWidth,
+          left:placement.left,right:placement.right,top:placement.top,bottom:placement.bottom,
+          placement:placement.top<anchorScreen.y?'above':'below',titlePx,subPx,color,pulse:pulseRect,icon:node.icon});
       }
       // —— 稳压序号徽标：标签排完后单独找空位，任何正文重叠或图标离屏都直接隐藏 ——
       const badgeRects=[];
