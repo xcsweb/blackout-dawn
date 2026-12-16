@@ -33,6 +33,7 @@
       centerLock:true,playBottomRatio:.8,playAreaPad:8,centerMargin:12,centerBodyPad:24,
       centerMinZoom:.48,centerChaseMinZoom:.45,coneEdgeFade:28,sceneLabelMinPx:10,
       objectiveTitlePx:12,objectiveSubPx:10,objectiveSeqPx:10,objectiveLabelGap:48,
+      objectivePulseSpeed:4.5,objectivePulseAlpha:.3,objectiveSuppressRangeMul:2,
       nodeIconRadiusPx:46,nodeIconMinScale:.55,
       failShortHeight:700,failShortMinZoom:.4,failCorePad:40,failBottomGap:6},
     alertSoft:{resetMin:70,resetMax:80,graceSeconds:2.2,invulnSeconds:1,empLockSeconds:1.2,
@@ -42,6 +43,7 @@
     // 配色语义：琥珀只给目标/目标箭头；红色只给威胁；电源用紫色；噪声与 EMP 芯片各自独立。
     colors:{mint:'#72f6d2',cyan:'#62d9ff',amber:'#ffd36a',danger:'#ff5f68',
       objective:'#ffd36a',threat:'#ff5f68',threatSoft:'#ff9a6a',power:'#b48cff',
-      locked:'#8295a1',noise:'#bfe9ff',empChip:'#a6b8ff',hasteChip:'#ff8b68',dataChip:'#72e6ff'}
+      locked:'#8295a1',noise:'#bfe9ff',empChip:'#a6b8ff',hasteChip:'#ff8b68',dataChip:'#72e6ff',
+      powerLightRgb:'180,140,255'}
   };
 });

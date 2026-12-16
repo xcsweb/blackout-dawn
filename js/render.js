@@ -274,7 +274,7 @@
       const sectorData=this.world.sectorData(sector);
       // 烘焙检修灯池，运行时不再重复创建径向渐变。
       for(const light of sectorData.lights||[]){
-        if(light.y+light.r<top||light.y-light.r>top+size||light.color==='255,95,104')continue;
+        if(light.y+light.r<top||light.y-light.r>top+size||light.color===((C.colors&&C.colors.powerLightRgb)||'180,140,255'))continue;
         const ly=light.y-top;
         const g=ctx.createRadialGradient(light.x,ly,8,light.x,ly,light.r);
         g.addColorStop(0,`rgba(${light.color},.10)`);g.addColorStop(1,`rgba(${light.color},0)`);
@@ -715,9 +715,16 @@
         let drawScreen={x:screen.x,y:screen.y};
         const rawRect={left:screen.x-r,right:screen.x+r,top:screen.y-r,bottom:screen.y+r};
         let blocked=controlRects.some(c=>rectsOverlap(rawRect,c,0));
+        const centerInControl=controlRects.some(c=>screen.x>c.left&&screen.x<c.right&&screen.y>c.top&&screen.y<c.bottom);
         const clipTop=rawRect.top<hudBottom&&rawRect.bottom>hudBottom;
         const clipBottom=rawRect.bottom>bottomLimit&&rawRect.top<this.H;
-        const needsClamp=blocked||clipTop||clipBottom;
+        // 非当前点位只要图标相交/中心落进操作区，或压到可视游玩区下沿，图标和标签整块隐藏。
+        if((blocked||centerInControl||clipBottom)&&!node.current){
+          node.suppressed=true;
+          node.icon={drawn:false,scale,rect:rawRect,screen:drawScreen,color:base};
+          continue;
+        }
+        const needsClamp=blocked||centerInControl||clipTop||clipBottom;
         // 当前目标绝不允许被整块剔除：缩小后仍越界时，把图标夹进可视游玩区并画连线。
         if(needsClamp&&node.current){
           const minY=hudBottom+r+6,maxY=bottomLimit-r-6;
@@ -782,6 +789,7 @@
       const playerScreen=this.worldToScreen((this.playerRender||state.player).x,(this.playerRender||state.player).y);
       for(const node of nodes){
         const {t,screen}=node;
+        if(node.suppressed)continue;
         const anchorScreen=node.icon.screen||screen;
         // 图标已离屏时不再画悬空标签，方向与身份交给目标箭头。
         if(anchorScreen.x<4||anchorScreen.x>this.W-4||anchorScreen.y<hudBottom+2||anchorScreen.y>bottomLimit-2)continue;
@@ -862,6 +870,13 @@
           ctx.strokeText(subtitle,labelX,subY);
           ctx.fillStyle=node.done?'#9dffe0':node.current?'#ffe7a5':node.lock.locked?'#93a6b3':'#c5a0a8';
           ctx.fillText(subtitle,labelX,subY);
+        }
+        // 站到当前目标附近时箭头会让位，用标签外圈脉冲继续做方向/焦点引导。
+        const pw=this.playerRender||state.player;
+        if(node.current&&Math.hypot(t.x-pw.x,t.y-pw.y)<=C.interaction.range*(cfg.objectiveSuppressRangeMul||2)){
+          const alpha=(cfg.objectivePulseAlpha||.3)+(Math.sin(this.time*(cfg.objectivePulseSpeed||4.5))*.5+.5)*.28;
+          ctx.strokeStyle=hexA(palette.objective||'#ffd36a',alpha);ctx.lineWidth=1.5;
+          rr(ctx,placement.left-5,placement.top-4,placement.right-placement.left+10,blockH+8,8);ctx.stroke();
         }
         this.terminalLabels.push({id:t.id,text:title,subtitle,screenX:labelX,y:titleY,width:half*2,
           titleWidth,subtitleWidth,left:placement.left,right:placement.right,top:placement.top,bottom:placement.bottom,
@@ -1082,6 +1097,12 @@
       const hitsLabel=rect=>obstacles.some(label=>rectsOverlap(rect,label,4));
       this.arrowLayout={top,bottom,visible:false,targetId:o.id,tag,dist};
       if(state.cover&&state.cover.taunt&&state.time<(state.cover.tauntUntil||0))return;
+      // 当前目标已在屏内且玩家就在 2 倍交互半径内：不再画箭头，标签外圈脉冲接手引导。
+      const nearObjective=Math.hypot(o.x-state.player.x,o.y-state.player.y)<=C.interaction.range*(C.camera.objectiveSuppressRangeMul||2);
+      if(nearObjective&&s.x>0&&s.x<this.W&&s.y>this.hudBottom&&s.y<(this.playBottom||this.H)){
+        this.arrowLayout={top,bottom,visible:false,suppressed:true,targetId:o.id,tag,dist,text:null};
+        return;
+      }
       if(s.x>55&&s.x<this.W-55&&s.y>top+18&&s.y<bottom){
         this.arrowLayout={top,bottom,visible:true,x:s.x,y:s.y,distanceY:s.y+25,targetId:o.id,tag,dist};
         return;

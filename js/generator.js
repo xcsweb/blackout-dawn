@@ -300,7 +300,7 @@
       lights.push({x:terminalA.x,y:terminalA.y,r:230,color:'80,210,255'});
       lights.push({x:terminalB.x,y:terminalB.y,r:230,color:'80,210,255'});
       if(stabilizer)lights.push({x:stabilizer.x,y:stabilizer.y,r:190,color:'120,210,220'});
-      lights.push({x:power.x,y:power.y,r:330,color:'255,95,104'});
+      lights.push({x:power.x,y:power.y,r:330,color:C.colors.powerLightRgb});
 
       // —— 芯片：多候选 + 全段扫描兜底 ——
       const chipTypes=['score',rng()<.5?'emp':'haste'];

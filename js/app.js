@@ -276,7 +276,7 @@
       if(e.type==='cover-search')toast('已进入掩体 · 黄色状态表示守卫正在搜索最后位置',2000,'cover');
       if(e.type==='guard-taunt'&&!e.finalHit){clearTimeout(toastTimer);hide('toast');}
       if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 数据库权限已解锁');const p=targetPosition('access');renderer.addBurst(p.x,p.y,'#72f6d2',26,150);}
-      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 破解完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,C.colors.objective,26,150);}
+      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 破解完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,C.colors.mint,26,150);}
       if(e.type==='stabilizer-noise')sound('stabilizer-noise');
       if(e.type==='stabilizer-complete'){sound('complete');saveProgress();toast('节点 C 稳压完成 · 噪声脉冲已扩散');const p=targetPosition('c');renderer.addBurst(p.x,p.y,'#72f6d2',32,180);}
       if(e.type==='hit'&&e.source!=='alert'){sound('hit');renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
@@ -483,7 +483,7 @@
       generateWorld:seed=>G.createWorld({seed}),
       sectorLevel:value=>state?state.world.sectorLevel(value):null,
       audioController:audio,
-      version:'infinite-canvas-dev27'
+      version:'infinite-canvas-dev28'
     };
     window.__gameReady=true;requestAnimationFrame(frame);
   }
