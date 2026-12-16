@@ -1,0 +1,649 @@
+{
+ "390x600": {
+  "scenarios": {
+   "on-target": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 600,
+      "y": 600
+     },
+     "dist": 0,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 299,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 225.625,
+       "bottom": 252.625,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 132.5567169189453,
+        "right": 257.4432830810547,
+        "top": 221.625,
+        "bottom": 256.625
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.91999999447063,
+         "right": 217.08000000552937,
+         "top": 278.54499999447063,
+         "bottom": 322.70500000552937
+        },
+        "screen": {
+         "x": 195,
+         "y": 300.625
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 225.625,
+      "bottom": 252.625,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 132.5567169189453,
+       "right": 257.4432830810547,
+       "top": 221.625,
+       "bottom": 256.625
+      }
+     },
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerRect": {
+      "left": 177,
+      "right": 213,
+      "top": 278.625,
+      "bottom": 322.625
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "interactVisible": true,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/390x600/on-target.png"
+   },
+   "two-r": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 460,
+      "y": 600
+     },
+     "dist": 120,
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 247.625,
+       "bottom": 274.625,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 132.5567169189453,
+        "right": 257.4432830810547,
+        "top": 243.625,
+        "bottom": 278.625
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.9199999910063,
+         "right": 217.0800000089937,
+         "top": 336.1450000144681,
+         "bottom": 380.3050000324555
+        },
+        "screen": {
+         "x": 195,
+         "y": 358.2250000234618
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 247.625,
+      "bottom": 274.625,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 132.5567169189453,
+       "right": 257.4432830810547,
+       "top": 243.625,
+       "bottom": 278.625
+      }
+     },
+     "player": {
+      "x": 195,
+      "y": 300.625
+     },
+     "playerRect": {
+      "left": 177,
+      "right": 213,
+      "top": 278.625,
+      "bottom": 322.625
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "interactVisible": false,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/390x600/two-r.png"
+   },
+   "regression-cards": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "向下深入",
+     "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度",
+     "obj": {
+      "id": "descend",
+      "x": 600,
+      "y": 4667
+     },
+     "dist": 1407,
+     "arrow": {
+      "top": 213.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 255.10003714055722,
+      "y": 356,
+      "distanceY": 378,
+      "targetId": "descend",
+      "tag": "闸门",
+      "dist": 141,
+      "text": "闸门 · 141m"
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 1/3 · 终端 A · 数据库 · 已破解",
+       "subtitle": "终端已上线 · 进度已保存",
+       "left": 107.89769744873047,
+       "right": 282.10230255126953,
+       "top": 263.625,
+       "bottom": 290.625,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": null,
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 171.16263619452565,
+         "right": 218.83736380547435,
+         "top": 370.51817034281163,
+         "bottom": 418.19289795376034
+        },
+        "screen": {
+         "x": 195,
+         "y": 394.355534148286
+        },
+        "color": "#72f6d2"
+       }
+      }
+     ],
+     "player": {
+      "x": 195,
+      "y": 316.625
+     },
+     "playerRect": {
+      "left": 177,
+      "right": 213,
+      "top": 294.625,
+      "bottom": 338.625
+     },
+     "overlapArea": null,
+     "overlapRect": null,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "interactVisible": false,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/390x600/regression-cards.png"
+   }
+  },
+  "errors": []
+ },
+ "390x844": {
+  "scenarios": {
+   "on-target": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 740,
+      "y": 600
+     },
+     "dist": 0,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 543,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 338.125,
+       "bottom": 365.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 132.5567169189453,
+        "right": 257.4432830810547,
+        "top": 334.125,
+        "bottom": 369.125
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.9199999941873,
+         "right": 217.0800000058127,
+         "top": 391.0449999941873,
+         "bottom": 435.2050000058127
+        },
+        "screen": {
+         "x": 195,
+         "y": 413.125
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 338.125,
+      "bottom": 365.125,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 132.5567169189453,
+       "right": 257.4432830810547,
+       "top": 334.125,
+       "bottom": 369.125
+      }
+     },
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerRect": {
+      "left": 177,
+      "right": 213,
+      "top": 391.125,
+      "bottom": 435.125
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "interactVisible": true,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/390x844/on-target.png"
+   },
+   "two-r": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 680,
+      "y": 560
+     },
+     "dist": 120,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 137.5567169189453,
+       "right": 252.4432830810547,
+       "top": 360.125,
+       "bottom": 387.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 132.5567169189453,
+        "right": 257.4432830810547,
+        "top": 356.125,
+        "bottom": 391.125
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 172.9199999914671,
+         "right": 217.0800000085329,
+         "top": 448.6450000137268,
+         "bottom": 492.80500003079266
+        },
+        "screen": {
+         "x": 195,
+         "y": 470.72500002225974
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 137.5567169189453,
+      "right": 252.4432830810547,
+      "top": 360.125,
+      "bottom": 387.125,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 132.5567169189453,
+       "right": 257.4432830810547,
+       "top": 356.125,
+       "bottom": 391.125
+      }
+     },
+     "player": {
+      "x": 195,
+      "y": 413.125
+     },
+     "playerRect": {
+      "left": 177,
+      "right": 213,
+      "top": 391.125,
+      "bottom": 435.125
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "interactVisible": false,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/390x844/two-r.png"
+   }
+  },
+  "errors": []
+ },
+ "desktop-1280x800": {
+  "scenarios": {
+   "on-target": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 600,
+      "y": 600
+     },
+     "dist": 0,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 499,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 0,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 202.5567169189453,
+       "right": 317.4432830810547,
+       "top": 316.125,
+       "bottom": 343.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 197.5567169189453,
+        "right": 322.4432830810547,
+        "top": 312.125,
+        "bottom": 347.125
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 231.83209875277308,
+         "right": 288.16790124722695,
+         "top": 362.95709875277305,
+         "bottom": 419.29290124722695
+        },
+        "screen": {
+         "x": 260,
+         "y": 391.125
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 202.5567169189453,
+      "right": 317.4432830810547,
+      "top": 316.125,
+      "bottom": 343.125,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 197.5567169189453,
+       "right": 322.4432830810547,
+       "top": 312.125,
+       "bottom": 347.125
+      }
+     },
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerRect": {
+      "left": 242,
+      "right": 278,
+      "top": 369.125,
+      "bottom": 413.125
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "W": 520,
+     "H": 800,
+     "interactVisible": true,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/desktop-1280x800/on-target.png"
+   },
+   "two-r": {
+    "snap": {
+     "version": "infinite-canvas-dev29",
+     "title": "前往安检接入点",
+     "detail": "站定后自动接入，离开范围将重新计时",
+     "obj": {
+      "id": "access",
+      "x": 680,
+      "y": 560
+     },
+     "dist": 120,
+     "arrow": {
+      "top": 186.25,
+      "bottom": 562,
+      "visible": false,
+      "suppressed": true,
+      "targetId": "access",
+      "tag": "接入",
+      "dist": 12,
+      "text": null
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "subtitle": "当前目标 · 站定自动接入",
+       "left": 202.5567169189453,
+       "right": 317.4432830810547,
+       "top": 338.125,
+       "bottom": 365.125,
+       "titlePx": 12,
+       "subPx": 10,
+       "pulse": {
+        "left": 197.5567169189453,
+        "right": 322.4432830810547,
+        "top": 334.125,
+        "bottom": 369.125
+       },
+       "placement": "above",
+       "icon": {
+        "drawn": true,
+        "scale": 1,
+        "rect": {
+         "left": 228.2168482593675,
+         "right": 291.7831517406325,
+         "top": 442.2544180175392,
+         "bottom": 505.8207214988042
+        },
+        "screen": {
+         "x": 260,
+         "y": 474.0375697581717
+        },
+        "color": "#ffd36a"
+       }
+      }
+     ],
+     "curLabel": {
+      "left": 202.5567169189453,
+      "right": 317.4432830810547,
+      "top": 338.125,
+      "bottom": 365.125,
+      "text": "安检接入点",
+      "subtitle": "当前目标 · 站定自动接入",
+      "titlePx": 12,
+      "subPx": 10,
+      "pulse": {
+       "left": 197.5567169189453,
+       "right": 322.4432830810547,
+       "top": 334.125,
+       "bottom": 369.125
+      }
+     },
+     "player": {
+      "x": 260,
+      "y": 391.125
+     },
+     "playerRect": {
+      "left": 242,
+      "right": 278,
+      "top": 369.125,
+      "bottom": 413.125
+     },
+     "overlapArea": 0,
+     "overlapRect": false,
+     "hudBottom": 138.25,
+     "playBottom": 636,
+     "W": 520,
+     "H": 800,
+     "interactVisible": false,
+     "interactLabel": "正在接入安检"
+    },
+    "file": "/workspace/blackout-dawn-p8f85va5/acceptance-evidence-objective-clarity-dev29/desktop-1280x800/two-r.png"
+   }
+  },
+  "errors": []
+ }
+}
