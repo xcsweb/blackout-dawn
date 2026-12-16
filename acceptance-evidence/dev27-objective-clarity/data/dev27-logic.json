@@ -1,0 +1,751 @@
+{
+  "seed": "accept-dev27",
+  "failed": 0,
+  "total": 68,
+  "checks": [
+    {
+      "name": "depth01 新开局目标=access",
+      "ok": true,
+      "detail": {
+        "id": "access",
+        "title": "前往安检接入点"
+      }
+    },
+    {
+      "name": "断电后目标=descend 且坐标=闸门门体中心",
+      "ok": true,
+      "detail": {
+        "objective": {
+          "x": 600,
+          "y": 2267
+        },
+        "gateCenter": {
+          "x": 600,
+          "y": 2267
+        },
+        "exitY": 2320,
+        "dev26BaselineY": 2380,
+        "deltaPx": 113,
+        "distToObjectiveM": 6,
+        "distToExitM": 0
+      }
+    },
+    {
+      "name": "闸门目标点不再是 dev26 的 exitY+60（差 113px=11.3m）",
+      "ok": true,
+      "detail": {
+        "y": 2267,
+        "exitY": 2320
+      }
+    },
+    {
+      "name": "depth02 未接入目标=access",
+      "ok": true,
+      "detail": {
+        "id": "access",
+        "title": "前往安检接入点"
+      }
+    },
+    {
+      "name": "depth02 未接入 a 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth02 未接入 a 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth02 未接入 b 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth02 未接入 b 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth02 未接入 c 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth02 未接入 c 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth02 未接入 power 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    {
+      "name": "depth02 未接入 power 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "主电源室锁定：请先完成节点 A（1/3）"
+    },
+    {
+      "name": "depth03 未接入目标=access",
+      "ok": true,
+      "detail": {
+        "id": "access",
+        "title": "前往安检接入点"
+      }
+    },
+    {
+      "name": "depth03 未接入 a 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth03 未接入 a 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth03 未接入 b 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth03 未接入 b 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth03 未接入 c 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth03 未接入 c 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth03 未接入 power 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    {
+      "name": "depth03 未接入 power 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "主电源室锁定：请先完成节点 A（1/3）"
+    },
+    {
+      "name": "depth04 未接入目标=access",
+      "ok": true,
+      "detail": {
+        "id": "access",
+        "title": "前往安检接入点"
+      }
+    },
+    {
+      "name": "depth04 未接入 a 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth04 未接入 a 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth04 未接入 b 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth04 未接入 b 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth04 未接入 c 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "请先完成安检接入"
+      }
+    },
+    {
+      "name": "depth04 未接入 c 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "请先完成安检接入"
+    },
+    {
+      "name": "depth04 未接入 power 锁定",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "reason": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    {
+      "name": "depth04 未接入 power 文案无 UNDEFINED",
+      "ok": true,
+      "detail": "主电源室锁定：请先完成节点 A（1/3）"
+    },
+    {
+      "name": "顺序 0/3 目标=a",
+      "ok": true,
+      "detail": {
+        "index": 0,
+        "id": "a",
+        "title": "1/3 · 终端 A",
+        "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+        "expectedId": "a"
+      }
+    },
+    {
+      "name": "顺序 0/3 标题无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "index": 0,
+        "id": "a",
+        "title": "1/3 · 终端 A",
+        "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+        "expectedId": "a"
+      }
+    },
+    {
+      "name": "顺序 0/3 detail 用「破解」",
+      "ok": true,
+      "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫"
+    },
+    {
+      "name": "顺序 1/3 目标=c",
+      "ok": true,
+      "detail": {
+        "index": 1,
+        "id": "c",
+        "title": "2/3 · 稳压节点 C",
+        "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+        "expectedId": "c"
+      }
+    },
+    {
+      "name": "顺序 1/3 标题无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "index": 1,
+        "id": "c",
+        "title": "2/3 · 稳压节点 C",
+        "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+        "expectedId": "c"
+      }
+    },
+    {
+      "name": "顺序 1/3 detail 用「稳压」",
+      "ok": true,
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫"
+    },
+    {
+      "name": "顺序 2/3 目标=b",
+      "ok": true,
+      "detail": {
+        "index": 2,
+        "id": "b",
+        "title": "3/3 · 终端 B",
+        "detail": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫",
+        "expectedId": "b"
+      }
+    },
+    {
+      "name": "顺序 2/3 标题无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "index": 2,
+        "id": "b",
+        "title": "3/3 · 终端 B",
+        "detail": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫",
+        "expectedId": "b"
+      }
+    },
+    {
+      "name": "顺序 2/3 detail 用「破解」",
+      "ok": true,
+      "detail": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+    },
+    {
+      "name": "顺序 3/3 目标=power",
+      "ok": true,
+      "detail": {
+        "index": 3,
+        "id": "power",
+        "title": "关闭区域电源",
+        "detail": "进入核心并站定，自动断电；移动或离开将重置",
+        "expectedId": "power"
+      }
+    },
+    {
+      "name": "顺序 3/3 标题无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "index": 3,
+        "id": "power",
+        "title": "关闭区域电源",
+        "detail": "进入核心并站定，自动断电；移动或离开将重置",
+        "expectedId": "power"
+      }
+    },
+    {
+      "name": "顺序 0/3：A 解锁",
+      "ok": true
+    },
+    {
+      "name": "顺序 0/3：C 锁到 A",
+      "ok": true,
+      "detail": "顺序锁定：请先前往节点 A（1/3）"
+    },
+    {
+      "name": "顺序 0/3：B 锁到 A",
+      "ok": true,
+      "detail": "顺序锁定：请先前往节点 A（1/3）"
+    },
+    {
+      "name": "顺序 0/3：电源锁到 A",
+      "ok": true,
+      "detail": "主电源室锁定：请先完成节点 A（1/3）"
+    },
+    {
+      "name": "顺序 3/3：a 解锁且无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "顺序 3/3：c 解锁且无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "顺序 3/3：b 解锁且无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "顺序 3/3：power 解锁且无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=4：a 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=4：c 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=4：b 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=4：power 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=9：a 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=9：c 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=9：b 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=9：power 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=-1：a 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=-1：c 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=-1：b 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "越界 index=-1：power 不抛错且文案无 UNDEFINED",
+      "ok": true,
+      "detail": {
+        "locked": false,
+        "reason": ""
+      }
+    },
+    {
+      "name": "sector0 无顺序：电源锁定提示缺终端 B",
+      "ok": true,
+      "detail": "主电源室锁定：还需终端 B"
+    },
+    {
+      "name": "交互半径仍为 78",
+      "ok": true,
+      "detail": {
+        "access": 1.4,
+        "terminal": 2.2,
+        "stabilizer": 2.6,
+        "power": 4,
+        "range": 78
+      }
+    },
+    {
+      "name": "读条时长仍为 1.4/2.2/2.6/4.0",
+      "ok": true,
+      "detail": {
+        "access": 1.4,
+        "terminal": 2.2,
+        "stabilizer": 2.6,
+        "power": 4,
+        "range": 78
+      }
+    },
+    {
+      "name": "半径边界：77px 命中，79px 不命中",
+      "ok": true,
+      "detail": {
+        "n77": "access",
+        "n79": null
+      }
+    },
+    {
+      "name": "跨 3 段每半块都能拿到地形（无空洞）",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "扇区缓存不超过配置上限 5",
+      "ok": true,
+      "detail": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "三段 layoutKey 互不重复",
+      "ok": true,
+      "detail": [
+        "1x8n7wp",
+        "18vpmyv",
+        "liz1jy"
+      ]
+    }
+  ],
+  "gate": {
+    "objective": {
+      "x": 600,
+      "y": 2267
+    },
+    "gateCenter": {
+      "x": 600,
+      "y": 2267
+    },
+    "exitY": 2320,
+    "dev26BaselineY": 2380,
+    "deltaPx": 113,
+    "distToObjectiveM": 6,
+    "distToExitM": 0
+  },
+  "objectives": [
+    {
+      "index": 0,
+      "id": "a",
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+      "expectedId": "a"
+    },
+    {
+      "index": 1,
+      "id": "c",
+      "title": "2/3 · 稳压节点 C",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+      "expectedId": "c"
+    },
+    {
+      "index": 2,
+      "id": "b",
+      "title": "3/3 · 终端 B",
+      "detail": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫",
+      "expectedId": "b"
+    },
+    {
+      "index": 3,
+      "id": "power",
+      "title": "关闭区域电源",
+      "detail": "进入核心并站定，自动断电；移动或离开将重置",
+      "expectedId": "power"
+    }
+  ],
+  "interaction": {
+    "access": 1.4,
+    "terminal": 2.2,
+    "stabilizer": 2.6,
+    "power": 4,
+    "range": 78
+  },
+  "canvas": {
+    "steps": [
+      {
+        "y": 40,
+        "sector": 0,
+        "cache": 1,
+        "rects": 15
+      },
+      {
+        "y": 2040,
+        "sector": 0,
+        "cache": 2,
+        "rects": 35
+      },
+      {
+        "y": 2440,
+        "sector": 1,
+        "cache": 2,
+        "rects": 23
+      },
+      {
+        "y": 4440,
+        "sector": 1,
+        "cache": 3,
+        "rects": 37
+      },
+      {
+        "y": 4840,
+        "sector": 2,
+        "cache": 3,
+        "rects": 23
+      },
+      {
+        "y": 6840,
+        "sector": 2,
+        "cache": 4,
+        "rects": 39
+      }
+    ],
+    "chunkHeight": 800,
+    "sectorHeight": 2400,
+    "chunksPerSector": 3,
+    "emptyChunks": []
+  },
+  "locks": [
+    {
+      "index": 0,
+      "id": "a",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 0,
+      "id": "c",
+      "locked": true,
+      "reason": "顺序锁定：请先前往节点 A（1/3）"
+    },
+    {
+      "index": 0,
+      "id": "b",
+      "locked": true,
+      "reason": "顺序锁定：请先前往节点 A（1/3）"
+    },
+    {
+      "index": 0,
+      "id": "power",
+      "locked": true,
+      "reason": "主电源室锁定：请先完成节点 A（1/3）"
+    },
+    {
+      "index": 3,
+      "id": "a",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 3,
+      "id": "c",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 3,
+      "id": "b",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 3,
+      "id": "power",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 4,
+      "id": "a",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 4,
+      "id": "c",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 4,
+      "id": "b",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 4,
+      "id": "power",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 9,
+      "id": "a",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 9,
+      "id": "c",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 9,
+      "id": "b",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": 9,
+      "id": "power",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": -1,
+      "id": "a",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": -1,
+      "id": "c",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": -1,
+      "id": "b",
+      "locked": false,
+      "reason": ""
+    },
+    {
+      "index": -1,
+      "id": "power",
+      "locked": false,
+      "reason": ""
+    }
+  ]
+}

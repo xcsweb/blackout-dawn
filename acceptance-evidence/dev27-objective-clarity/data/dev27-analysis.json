@@ -1,0 +1,2576 @@
+{
+  "m600": {
+    "viewport": "390×600",
+    "checks": [
+      {
+        "name": "1 序号徽标与标签正文重叠=0（pad2）",
+        "ok": true,
+        "detail": "261 个扫描样本，重叠 0"
+      },
+      {
+        "name": "1 非夹回态下图标离屏时徽标隐藏",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "5 非夹回态下图标离屏无标签",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "6 箭头距离文字不压标签/图标",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "2 锁定态底部按钮保留",
+        "ok": true,
+        "detail": {
+          "visible": true,
+          "lockedClass": true,
+          "automatic": false,
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0",
+          "rect": {
+            "left": 200.546875,
+            "right": 368,
+            "top": 362,
+            "bottom": 428,
+            "width": 167.453125,
+            "height": 66,
+            "hidden": false
+          }
+        }
+      },
+      {
+        "name": "2 按钮文案=锁定 · 请先完成安检接入",
+        "ok": true,
+        "detail": {
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0"
+        }
+      },
+      {
+        "name": "2 点击锁定按钮不触发交互/不改变状态",
+        "ok": true,
+        "detail": {
+          "same": true,
+          "target": "interact-key",
+          "after": {
+            "interaction": {
+              "id": null,
+              "progress": 0,
+              "held": false
+            },
+            "terminals": {
+              "a": false,
+              "b": false
+            },
+            "access": false,
+            "objective": "access",
+            "player": {
+              "x": 930,
+              "y": 3540
+            },
+            "status": "playing"
+          }
+        }
+      },
+      {
+        "name": "3 当前图标落进控制带仍绘制（drawn）",
+        "ok": true,
+        "detail": {
+          "raw": {
+            "x": 340.09699707680045,
+            "y": 472.0860682965719
+          },
+          "icon": {
+            "id": "a",
+            "left": 326.98644698378956,
+            "right": 353.20754716981133,
+            "top": 421.7788998139782,
+            "bottom": 448,
+            "color": "#ffd36a",
+            "w": 26.221100186021772,
+            "h": 26.221100186021772
+          },
+          "dash": 4
+        }
+      },
+      {
+        "name": "3 缩绘（scale<1，宽度小于满尺寸92px）",
+        "ok": true,
+        "detail": {
+          "scale": 0.55,
+          "width": 26.221100186021772
+        }
+      },
+      {
+        "name": "3 回指连线已绘制（[5,5] 虚线）",
+        "ok": true,
+        "detail": {
+          "dashCalls": 4
+        }
+      },
+      {
+        "name": "3 夹回后图标留在可视游玩区内",
+        "ok": true,
+        "detail": {
+          "top": 421.7788998139782,
+          "bottom": 448,
+          "hud": 165.25,
+          "play": 460
+        }
+      },
+      {
+        "name": "4 当前电源：卡片/图标为琥珀",
+        "ok": true,
+        "detail": {
+          "color": "#ffd36a",
+          "amber": 383,
+          "purple": 0
+        }
+      },
+      {
+        "name": "4 当前电源：地面贴片/环为琥珀",
+        "ok": true,
+        "detail": {
+          "amber": 152,
+          "purple": 0,
+          "total": 5376
+        }
+      },
+      {
+        "name": "4 当前电源：标签为琥珀",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "当前目标 · 站定自动断电",
+          "color": "#ffd36a",
+          "placement": "above"
+        }
+      },
+      {
+        "name": "4 非目标电源：图标/贴片保持紫",
+        "ok": true,
+        "detail": {
+          "color": "#b48cff",
+          "purple": 188,
+          "amber": 0
+        }
+      },
+      {
+        "name": "4 非目标电源：标签为锁定灰（非琥珀）",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "主电源室锁定：请先完成节点 A（1/3）",
+          "color": "#8295a1"
+        }
+      },
+      {
+        "name": "5 屏外目标无标签/无徽标，仅带身份箭头",
+        "ok": true,
+        "detail": {
+          "sweep-12-offscreen-above": {
+            "anchor": {
+              "id": "a",
+              "x": 195,
+              "y": -176,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 213.25,
+              "bottom": 386,
+              "visible": false,
+              "x": 229,
+              "y": 231.25,
+              "distanceY": 257.25,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          },
+          "sweep-13-offscreen-below": {
+            "anchor": {
+              "id": "a",
+              "x": 195,
+              "y": 809,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 213.25,
+              "bottom": 386,
+              "visible": false,
+              "x": 195,
+              "y": 356,
+              "distanceY": 378,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          }
+        }
+      },
+      {
+        "name": "6 有空位时箭头距离文字正常绘制且不压标签",
+        "ok": true,
+        "detail": {
+          "text": "电源 · 69m",
+          "rect": {
+            "left": 160.20036799277204,
+            "right": 215.10170466269392,
+            "top": 367,
+            "bottom": 382,
+            "x": 187.65103632773298,
+            "y": 378
+          },
+          "overlap": []
+        }
+      },
+      {
+        "name": "6 无空位时距离文字暂隐",
+        "ok": true,
+        "detail": {
+          "text": null,
+          "drawnText": 0,
+          "obstacles": 231
+        }
+      },
+      {
+        "name": "7 终端 HUD 用「破解」、稳压点用「稳压」",
+        "ok": true,
+        "detail": {
+          "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+          "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+        }
+      },
+      {
+        "name": "7 锁定标签副标题与 nodeLock 原因一致",
+        "ok": true,
+        "detail": {
+          "label": "请先完成安检接入",
+          "reason": "请先完成安检接入"
+        }
+      },
+      {
+        "name": "7 全量文案无 UNDEFINED",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "7 闸门目标点=门体中心，箭头距离与实现一致",
+        "ok": true,
+        "detail": {
+          "gate": {
+            "objective": {
+              "id": "descend",
+              "x": 600,
+              "y": 4667,
+              "title": "向下深入"
+            },
+            "doorCenter": {
+              "x": 600,
+              "y": 4667
+            },
+            "exitY": 4720,
+            "dev26Point": {
+              "x": 600,
+              "y": 4780
+            },
+            "dist": 209,
+            "player": {
+              "x": 600,
+              "y": 2580
+            },
+            "doorDist": 209,
+            "arrow": null
+          },
+          "gateArrow": {
+            "top": 213.25,
+            "bottom": 386,
+            "visible": false,
+            "x": 195,
+            "y": 356,
+            "distanceY": 378,
+            "targetId": "descend",
+            "tag": "闸门",
+            "dist": 209,
+            "text": "闸门 · 209m"
+          }
+        }
+      },
+      {
+        "name": "8 交互时长保持 1.4/2.23/2.63/4.03s",
+        "ok": true,
+        "detail": {
+          "access": {
+            "id": "access",
+            "seconds": 1.4,
+            "gap": 50,
+            "done": true
+          },
+          "terminalA": {
+            "id": "a",
+            "seconds": 2.23,
+            "gap": 50,
+            "done": true
+          },
+          "power": {
+            "id": "power",
+            "seconds": 4.03,
+            "gap": 50,
+            "done": true
+          },
+          "c": {
+            "id": "c",
+            "seconds": 2.63,
+            "gap": 50,
+            "done": true
+          }
+        }
+      },
+      {
+        "name": "8 软警戒：首次扣 1 血并回落 70–80，二次失败",
+        "ok": true,
+        "detail": {
+          "s1": {
+            "first": true,
+            "health": 2,
+            "status": "playing",
+            "alert": 77,
+            "empLock": 1.2
+          },
+          "second": true,
+          "status": "failed",
+          "health": 0,
+          "reason": "连续暴露，守卫完成了合围"
+        }
+      },
+      {
+        "name": "8 暂停页/失败页正常",
+        "ok": true,
+        "detail": {
+          "pause": {
+            "menu": false,
+            "pause": true,
+            "fail": false
+          },
+          "failed": {
+            "menu": false,
+            "pause": false,
+            "fail": true
+          },
+          "failText": "深度 01 · 验收测试失败页"
+        }
+      },
+      {
+        "name": "8 刷新后继续深入恢复深度 02",
+        "ok": true,
+        "detail": {
+          "before": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing"
+          },
+          "menu": {
+            "visible": true,
+            "text": "继续深入 · 深度 02",
+            "menu": true
+          },
+          "restored": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing",
+            "access": false,
+            "objective": "access",
+            "guards": 5
+          }
+        }
+      },
+      {
+        "name": "8 无限画布跨 3 段、缓存 4–6 块",
+        "ok": true,
+        "detail": {
+          "state": {
+            "sector": 3,
+            "depth": 4
+          },
+          "chunks": 6,
+          "world": {
+            "sectorBuilds": 4,
+            "chunkBuilds": 27,
+            "rectsBuilds": 4,
+            "cacheHits": 52,
+            "cache": 4,
+            "focusSector": 3
+          }
+        }
+      },
+      {
+        "name": "8 帧率 ≥59.8、控制台 0 错误",
+        "ok": true,
+        "detail": {
+          "fps": {
+            "last": 59.99999999999997,
+            "min": 59.99999999999997,
+            "worstFrame": 0.01680000000000291
+          },
+          "chunks": 6,
+          "errors": 0
+        }
+      }
+    ],
+    "sweep": {
+      "samples": 261,
+      "byTarget": {
+        "a": 107,
+        "c": 77,
+        "b": 77
+      },
+      "badgeOverlap": 0,
+      "badgeOverlapExamples": [],
+      "badgeOutside": 0,
+      "badgeOutsideExamples": [],
+      "labelOutside": 0,
+      "labelOutsideExamples": [],
+      "curInBandUndrawn": 0,
+      "arrowTextOverlap": 0,
+      "arrowTextOverlapExamples": []
+    },
+    "flow04": {
+      "near": {
+        "id": "a",
+        "kind": "terminal",
+        "locked": true,
+        "reason": "请先完成安检接入",
+        "distance": 40
+      },
+      "interact": {
+        "visible": true,
+        "lockedClass": true,
+        "automatic": false,
+        "label": "锁定 · 请先完成安检接入",
+        "key": "完成前置目标后自动解锁",
+        "progress": "0%",
+        "aria": "0",
+        "rect": {
+          "left": 200.546875,
+          "right": 368,
+          "top": 362,
+          "bottom": 428,
+          "width": 167.453125,
+          "height": 66,
+          "hidden": false
+        }
+      },
+      "clickTarget": "interact-key",
+      "clickSame": true,
+      "before": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "after": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "toasts": {
+        "hidden": true,
+        "text": "安检接入完成 · 数据库权限已解锁"
+      },
+      "hud": {
+        "title": "前往安检接入点",
+        "detail": "请先完成安检接入"
+      },
+      "labels": [
+        {
+          "id": "a",
+          "text": "1/3 · 终端 A · 数据库",
+          "subtitle": "请先完成安检接入",
+          "color": "#8295a1"
+        }
+      ]
+    },
+    "clamp": {
+      "raw": {
+        "x": 340.09699707680045,
+        "y": 472.0860682965719
+      },
+      "icon": {
+        "id": "a",
+        "left": 326.98644698378956,
+        "right": 353.20754716981133,
+        "top": 421.7788998139782,
+        "bottom": 448,
+        "color": "#ffd36a",
+        "w": 26.221100186021772,
+        "h": 26.221100186021772
+      },
+      "moved": {
+        "x": 0,
+        "y": -37.196618389582795
+      },
+      "width": 26.221100186021772,
+      "scale": 0.55,
+      "dash": 4,
+      "curInControlPoint": true,
+      "label": {
+        "id": "a",
+        "text": "1/3 · 终端 A · 数据库",
+        "subtitle": "当前目标 · 破解会发出噪声",
+        "left": 253.1134490966797,
+        "right": 378,
+        "top": 359.8894499069891,
+        "bottom": 386.8894499069891,
+        "placement": "above",
+        "color": "#ffd36a",
+        "icon": {
+          "scale": 0.55,
+          "drawn": true,
+          "x": 340.09699707680045,
+          "y": 434.8894499069891
+        }
+      },
+      "badgeOverlap": 0
+    },
+    "power": {
+      "current": {
+        "iconColor": "#ffd36a",
+        "labelColor": "#ffd36a",
+        "labelText": "AI 总电源",
+        "amberPixels": 383,
+        "purplePixels": 0,
+        "patchAmber": 152,
+        "patchPurple": 0
+      },
+      "nontarget": {
+        "iconColor": "#b48cff",
+        "amberPixels": 0,
+        "purplePixels": 188,
+        "labelColor": "#8295a1",
+        "labelSubtitle": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    "offscreen": {
+      "sweep-12-offscreen-above": {
+        "anchor": {
+          "id": "a",
+          "x": 195,
+          "y": -176,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 213.25,
+          "bottom": 386,
+          "visible": false,
+          "x": 229,
+          "y": 231.25,
+          "distanceY": 257.25,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      },
+      "sweep-13-offscreen-below": {
+        "anchor": {
+          "id": "a",
+          "x": 195,
+          "y": 809,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 213.25,
+          "bottom": 386,
+          "visible": false,
+          "x": 195,
+          "y": 356,
+          "distanceY": 378,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      }
+    },
+    "arrow": {
+      "normal": {
+        "text": "电源 · 69m",
+        "rect": {
+          "left": 160.20036799277204,
+          "right": 215.10170466269392,
+          "top": 367,
+          "bottom": 382,
+          "x": 187.65103632773298,
+          "y": 378
+        },
+        "overlap": []
+      },
+      "forced": {
+        "layout": {
+          "top": 181.25,
+          "bottom": 386,
+          "visible": false,
+          "x": 187.65103632773298,
+          "y": 356,
+          "distanceY": 378,
+          "targetId": "power",
+          "tag": "电源",
+          "dist": 69,
+          "text": null
+        },
+        "drawnText": 0,
+        "obstacles": 231
+      }
+    },
+    "copy": {
+      "seqDetails": {
+        "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+        "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+        "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+      },
+      "huds": {
+        "a": "1/3 · 终端 A",
+        "c": "2/3 · 稳压节点 C",
+        "b": "3/3 · 终端 B"
+      },
+      "lockedASubtitle": "请先完成安检接入",
+      "lockedAReason": "请先完成安检接入",
+      "gate": {
+        "objective": {
+          "id": "descend",
+          "x": 600,
+          "y": 4667,
+          "title": "向下深入"
+        },
+        "doorCenter": {
+          "x": 600,
+          "y": 4667
+        },
+        "exitY": 4720,
+        "dev26Point": {
+          "x": 600,
+          "y": 4780
+        },
+        "dist": 209,
+        "player": {
+          "x": 600,
+          "y": 2580
+        },
+        "doorDist": 209,
+        "arrow": null
+      },
+      "gateArrow": {
+        "top": 213.25,
+        "bottom": 386,
+        "visible": false,
+        "x": 195,
+        "y": 356,
+        "distanceY": 378,
+        "targetId": "descend",
+        "tag": "闸门",
+        "dist": 209,
+        "text": "闸门 · 209m"
+      },
+      "undef": []
+    },
+    "regression": {
+      "timings": {
+        "access": {
+          "id": "access",
+          "seconds": 1.4,
+          "gap": 50,
+          "done": true
+        },
+        "terminalA": {
+          "id": "a",
+          "seconds": 2.23,
+          "gap": 50,
+          "done": true
+        },
+        "power": {
+          "id": "power",
+          "seconds": 4.03,
+          "gap": 50,
+          "done": true
+        }
+      },
+      "stabilizer": {
+        "id": "c",
+        "seconds": 2.63,
+        "gap": 50,
+        "done": true
+      },
+      "softAlert": {
+        "s1": {
+          "first": true,
+          "health": 2,
+          "status": "playing",
+          "alert": 77,
+          "empLock": 1.2
+        },
+        "second": true,
+        "status": "failed",
+        "health": 0,
+        "reason": "连续暴露，守卫完成了合围"
+      },
+      "pause": {
+        "pause": true,
+        "status": "paused"
+      },
+      "failed": {
+        "fail": true,
+        "text": "深度 01 · 验收测试失败页",
+        "status": "failed"
+      },
+      "saveRestore": {
+        "before": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing"
+        },
+        "menu": {
+          "visible": true,
+          "text": "继续深入 · 深度 02",
+          "menu": true
+        },
+        "restored": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing",
+          "access": false,
+          "objective": "access",
+          "guards": 5
+        }
+      },
+      "canvas": {
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 93,
+          "paintMsAvg": 1.8924731182294987,
+          "paintMsMax": 2.6000000005587935,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 27,
+          "rectsBuilds": 4,
+          "cacheHits": 52,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4
+        }
+      },
+      "motion": {
+        "fps": {
+          "last": 59.99999999999997,
+          "min": 59.99999999999997,
+          "worstFrame": 0.01680000000000291
+        },
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 94,
+          "paintMsAvg": 1.8925531914437863,
+          "paintMsMax": 2.6000000005587935,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 49,
+          "rectsBuilds": 9,
+          "cacheHits": 77,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4,
+          "status": "playing"
+        }
+      },
+      "errors": []
+    }
+  },
+  "m844": {
+    "viewport": "390×844",
+    "checks": [
+      {
+        "name": "1 序号徽标与标签正文重叠=0（pad2）",
+        "ok": true,
+        "detail": "261 个扫描样本，重叠 0"
+      },
+      {
+        "name": "1 非夹回态下图标离屏时徽标隐藏",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "5 非夹回态下图标离屏无标签",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "6 箭头距离文字不压标签/图标",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "2 锁定态底部按钮保留",
+        "ok": true,
+        "detail": {
+          "visible": true,
+          "lockedClass": true,
+          "automatic": false,
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0",
+          "rect": {
+            "left": 200.546875,
+            "right": 368,
+            "top": 606,
+            "bottom": 672,
+            "width": 167.453125,
+            "height": 66,
+            "hidden": false
+          }
+        }
+      },
+      {
+        "name": "2 按钮文案=锁定 · 请先完成安检接入",
+        "ok": true,
+        "detail": {
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0"
+        }
+      },
+      {
+        "name": "2 点击锁定按钮不触发交互/不改变状态",
+        "ok": true,
+        "detail": {
+          "same": true,
+          "target": "interact-key",
+          "after": {
+            "interaction": {
+              "id": null,
+              "progress": 0,
+              "held": false
+            },
+            "terminals": {
+              "a": false,
+              "b": false
+            },
+            "access": false,
+            "objective": "access",
+            "player": {
+              "x": 930,
+              "y": 3540
+            },
+            "status": "playing"
+          }
+        }
+      },
+      {
+        "name": "3 当前图标落进控制带仍绘制（drawn）",
+        "ok": true,
+        "detail": {
+          "raw": {
+            "x": 340.09699707680045,
+            "y": 688.2267804942865
+          },
+          "icon": {
+            "id": "a",
+            "left": 326.98644698378956,
+            "right": 353.20754716981133,
+            "top": 641.7788998139781,
+            "bottom": 668,
+            "color": "#ffd36a",
+            "w": 26.221100186021772,
+            "h": 26.221100186021886
+          },
+          "dash": 4
+        }
+      },
+      {
+        "name": "3 缩绘（scale<1，宽度小于满尺寸92px）",
+        "ok": true,
+        "detail": {
+          "scale": 0.55,
+          "width": 26.221100186021772
+        }
+      },
+      {
+        "name": "3 回指连线已绘制（[5,5] 虚线）",
+        "ok": true,
+        "detail": {
+          "dashCalls": 4
+        }
+      },
+      {
+        "name": "3 夹回后图标留在可视游玩区内",
+        "ok": true,
+        "detail": {
+          "top": 641.7788998139781,
+          "bottom": 668,
+          "hud": 170.25,
+          "play": 680
+        }
+      },
+      {
+        "name": "4 当前电源：卡片/图标为琥珀",
+        "ok": true,
+        "detail": {
+          "color": "#ffd36a",
+          "amber": 369,
+          "purple": 0
+        }
+      },
+      {
+        "name": "4 当前电源：地面贴片/环为琥珀",
+        "ok": true,
+        "detail": {
+          "amber": 142,
+          "purple": 0,
+          "total": 5376
+        }
+      },
+      {
+        "name": "4 当前电源：标签为琥珀",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "当前目标 · 站定自动断电",
+          "color": "#ffd36a",
+          "placement": "above"
+        }
+      },
+      {
+        "name": "4 非目标电源：图标/贴片保持紫",
+        "ok": true,
+        "detail": {
+          "color": "#b48cff",
+          "purple": 170,
+          "amber": 0
+        }
+      },
+      {
+        "name": "4 非目标电源：标签为锁定灰（非琥珀）",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "主电源室锁定：请先完成节点 A（1/3）",
+          "color": "#8295a1"
+        }
+      },
+      {
+        "name": "5 屏外目标无标签/无徽标，仅带身份箭头",
+        "ok": true,
+        "detail": {
+          "sweep-12-offscreen-above": {
+            "anchor": {
+              "id": "a",
+              "x": 195,
+              "y": -63,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 218.25,
+              "bottom": 606,
+              "visible": false,
+              "x": 195,
+              "y": 236.25,
+              "distanceY": 262.25,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          },
+          "sweep-13-offscreen-below": {
+            "anchor": {
+              "id": "a",
+              "x": 195,
+              "y": 921,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 218.25,
+              "bottom": 606,
+              "visible": false,
+              "x": 195,
+              "y": 576,
+              "distanceY": 598,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          }
+        }
+      },
+      {
+        "name": "6 有空位时箭头距离文字正常绘制且不压标签",
+        "ok": true,
+        "detail": {
+          "text": "电源 · 69m",
+          "rect": {
+            "left": 278.54714968571875,
+            "right": 333.4484863556406,
+            "top": 587,
+            "bottom": 602,
+            "x": 305.9978180206797,
+            "y": 598
+          },
+          "overlap": []
+        }
+      },
+      {
+        "name": "6 无空位时距离文字暂隐",
+        "ok": true,
+        "detail": {
+          "text": null,
+          "drawnText": 0,
+          "obstacles": 374
+        }
+      },
+      {
+        "name": "7 终端 HUD 用「破解」、稳压点用「稳压」",
+        "ok": true,
+        "detail": {
+          "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+          "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+        }
+      },
+      {
+        "name": "7 锁定标签副标题与 nodeLock 原因一致",
+        "ok": true,
+        "detail": {
+          "label": "请先完成安检接入",
+          "reason": "请先完成安检接入"
+        }
+      },
+      {
+        "name": "7 全量文案无 UNDEFINED",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "7 闸门目标点=门体中心，箭头距离与实现一致",
+        "ok": true,
+        "detail": {
+          "gate": {
+            "objective": {
+              "id": "descend",
+              "x": 600,
+              "y": 4667,
+              "title": "向下深入"
+            },
+            "doorCenter": {
+              "x": 600,
+              "y": 4667
+            },
+            "exitY": 4720,
+            "dev26Point": {
+              "x": 600,
+              "y": 4780
+            },
+            "dist": 209,
+            "player": {
+              "x": 600,
+              "y": 2580
+            },
+            "doorDist": 209,
+            "arrow": null
+          },
+          "gateArrow": {
+            "top": 218.25,
+            "bottom": 606,
+            "visible": false,
+            "x": 195,
+            "y": 528,
+            "distanceY": 554,
+            "targetId": "descend",
+            "tag": "闸门",
+            "dist": 209,
+            "text": "闸门 · 209m"
+          }
+        }
+      },
+      {
+        "name": "8 交互时长保持 1.4/2.23/2.63/4.03s",
+        "ok": true,
+        "detail": {
+          "access": {
+            "id": "access",
+            "seconds": 1.4,
+            "gap": 50,
+            "done": true
+          },
+          "terminalA": {
+            "id": "a",
+            "seconds": 2.23,
+            "gap": 50,
+            "done": true
+          },
+          "power": {
+            "id": "power",
+            "seconds": 4.03,
+            "gap": 50,
+            "done": true
+          },
+          "c": {
+            "id": "c",
+            "seconds": 2.63,
+            "gap": 50,
+            "done": true
+          }
+        }
+      },
+      {
+        "name": "8 软警戒：首次扣 1 血并回落 70–80，二次失败",
+        "ok": true,
+        "detail": {
+          "s1": {
+            "first": true,
+            "health": 2,
+            "status": "playing",
+            "alert": 72,
+            "empLock": 1.2
+          },
+          "second": true,
+          "status": "failed",
+          "health": 0,
+          "reason": "连续暴露，守卫完成了合围"
+        }
+      },
+      {
+        "name": "8 暂停页/失败页正常",
+        "ok": true,
+        "detail": {
+          "pause": {
+            "menu": false,
+            "pause": true,
+            "fail": false
+          },
+          "failed": {
+            "menu": false,
+            "pause": false,
+            "fail": true
+          },
+          "failText": "深度 01 · 验收测试失败页"
+        }
+      },
+      {
+        "name": "8 刷新后继续深入恢复深度 02",
+        "ok": true,
+        "detail": {
+          "before": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing"
+          },
+          "menu": {
+            "visible": true,
+            "text": "继续深入 · 深度 02",
+            "menu": true
+          },
+          "restored": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing",
+            "access": false,
+            "objective": "access",
+            "guards": 5
+          }
+        }
+      },
+      {
+        "name": "8 无限画布跨 3 段、缓存 4–6 块",
+        "ok": true,
+        "detail": {
+          "state": {
+            "sector": 3,
+            "depth": 4
+          },
+          "chunks": 6,
+          "world": {
+            "sectorBuilds": 4,
+            "chunkBuilds": 27,
+            "rectsBuilds": 4,
+            "cacheHits": 52,
+            "cache": 4,
+            "focusSector": 3
+          }
+        }
+      },
+      {
+        "name": "8 帧率 ≥59.8、控制台 0 错误",
+        "ok": true,
+        "detail": {
+          "fps": {
+            "last": 59.99999999999997,
+            "min": 59.98800239952024,
+            "worstFrame": 0.01680000000000291
+          },
+          "chunks": 6,
+          "errors": 0
+        }
+      }
+    ],
+    "sweep": {
+      "samples": 261,
+      "byTarget": {
+        "a": 107,
+        "c": 77,
+        "b": 77
+      },
+      "badgeOverlap": 0,
+      "badgeOverlapExamples": [],
+      "badgeOutside": 0,
+      "badgeOutsideExamples": [],
+      "labelOutside": 0,
+      "labelOutsideExamples": [],
+      "curInBandUndrawn": 0,
+      "arrowTextOverlap": 0,
+      "arrowTextOverlapExamples": []
+    },
+    "flow04": {
+      "near": {
+        "id": "a",
+        "kind": "terminal",
+        "locked": true,
+        "reason": "请先完成安检接入",
+        "distance": 40
+      },
+      "interact": {
+        "visible": true,
+        "lockedClass": true,
+        "automatic": false,
+        "label": "锁定 · 请先完成安检接入",
+        "key": "完成前置目标后自动解锁",
+        "progress": "0%",
+        "aria": "0",
+        "rect": {
+          "left": 200.546875,
+          "right": 368,
+          "top": 606,
+          "bottom": 672,
+          "width": 167.453125,
+          "height": 66,
+          "hidden": false
+        }
+      },
+      "clickTarget": "interact-key",
+      "clickSame": true,
+      "before": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "after": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "toasts": {
+        "hidden": true,
+        "text": "安检接入完成 · 数据库权限已解锁"
+      },
+      "hud": {
+        "title": "前往安检接入点",
+        "detail": "请先完成安检接入"
+      },
+      "labels": [
+        {
+          "id": "access",
+          "text": "安检接入点",
+          "subtitle": "当前目标 · 站定自动接入",
+          "color": "#ffd36a"
+        },
+        {
+          "id": "a",
+          "text": "1/3 · 终端 A · 数据库",
+          "subtitle": "请先完成安检接入",
+          "color": "#8295a1"
+        },
+        {
+          "id": "c",
+          "text": "2/3 · 稳压节点 C",
+          "subtitle": "请先完成安检接入",
+          "color": "#8295a1"
+        }
+      ]
+    },
+    "clamp": {
+      "raw": {
+        "x": 340.09699707680045,
+        "y": 688.2267804942865
+      },
+      "icon": {
+        "id": "a",
+        "left": 326.98644698378956,
+        "right": 353.20754716981133,
+        "top": 641.7788998139781,
+        "bottom": 668,
+        "color": "#ffd36a",
+        "w": 26.221100186021772,
+        "h": 26.221100186021886
+      },
+      "moved": {
+        "x": 0,
+        "y": -33.3373305872974
+      },
+      "width": 26.221100186021772,
+      "scale": 0.55,
+      "dash": 4,
+      "curInControlPoint": true,
+      "label": {
+        "id": "a",
+        "text": "1/3 · 终端 A · 数据库",
+        "subtitle": "当前目标 · 破解会发出噪声",
+        "left": 253.1134490966797,
+        "right": 378,
+        "top": 579.8894499069891,
+        "bottom": 606.8894499069891,
+        "placement": "above",
+        "color": "#ffd36a",
+        "icon": {
+          "scale": 0.55,
+          "drawn": true,
+          "x": 340.09699707680045,
+          "y": 654.8894499069891
+        }
+      },
+      "badgeOverlap": 0
+    },
+    "power": {
+      "current": {
+        "iconColor": "#ffd36a",
+        "labelColor": "#ffd36a",
+        "labelText": "AI 总电源",
+        "amberPixels": 369,
+        "purplePixels": 0,
+        "patchAmber": 142,
+        "patchPurple": 0
+      },
+      "nontarget": {
+        "iconColor": "#b48cff",
+        "amberPixels": 0,
+        "purplePixels": 170,
+        "labelColor": "#8295a1",
+        "labelSubtitle": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    "offscreen": {
+      "sweep-12-offscreen-above": {
+        "anchor": {
+          "id": "a",
+          "x": 195,
+          "y": -63,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 218.25,
+          "bottom": 606,
+          "visible": false,
+          "x": 195,
+          "y": 236.25,
+          "distanceY": 262.25,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      },
+      "sweep-13-offscreen-below": {
+        "anchor": {
+          "id": "a",
+          "x": 195,
+          "y": 921,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 218.25,
+          "bottom": 606,
+          "visible": false,
+          "x": 195,
+          "y": 576,
+          "distanceY": 598,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      }
+    },
+    "arrow": {
+      "normal": {
+        "text": "电源 · 69m",
+        "rect": {
+          "left": 278.54714968571875,
+          "right": 333.4484863556406,
+          "top": 587,
+          "bottom": 602,
+          "x": 305.9978180206797,
+          "y": 598
+        },
+        "overlap": []
+      },
+      "forced": {
+        "layout": {
+          "top": 186.25,
+          "bottom": 606,
+          "visible": false,
+          "x": 187.65103632773298,
+          "y": 576,
+          "distanceY": 514,
+          "targetId": "power",
+          "tag": "电源",
+          "dist": 69,
+          "text": null
+        },
+        "drawnText": 0,
+        "obstacles": 374
+      }
+    },
+    "copy": {
+      "seqDetails": {
+        "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+        "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+        "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+      },
+      "huds": {
+        "a": "1/3 · 终端 A",
+        "c": "2/3 · 稳压节点 C",
+        "b": "3/3 · 终端 B"
+      },
+      "lockedASubtitle": "请先完成安检接入",
+      "lockedAReason": "请先完成安检接入",
+      "gate": {
+        "objective": {
+          "id": "descend",
+          "x": 600,
+          "y": 4667,
+          "title": "向下深入"
+        },
+        "doorCenter": {
+          "x": 600,
+          "y": 4667
+        },
+        "exitY": 4720,
+        "dev26Point": {
+          "x": 600,
+          "y": 4780
+        },
+        "dist": 209,
+        "player": {
+          "x": 600,
+          "y": 2580
+        },
+        "doorDist": 209,
+        "arrow": null
+      },
+      "gateArrow": {
+        "top": 218.25,
+        "bottom": 606,
+        "visible": false,
+        "x": 195,
+        "y": 528,
+        "distanceY": 554,
+        "targetId": "descend",
+        "tag": "闸门",
+        "dist": 209,
+        "text": "闸门 · 209m"
+      },
+      "undef": []
+    },
+    "regression": {
+      "timings": {
+        "access": {
+          "id": "access",
+          "seconds": 1.4,
+          "gap": 50,
+          "done": true
+        },
+        "terminalA": {
+          "id": "a",
+          "seconds": 2.23,
+          "gap": 50,
+          "done": true
+        },
+        "power": {
+          "id": "power",
+          "seconds": 4.03,
+          "gap": 50,
+          "done": true
+        }
+      },
+      "stabilizer": {
+        "id": "c",
+        "seconds": 2.63,
+        "gap": 50,
+        "done": true
+      },
+      "softAlert": {
+        "s1": {
+          "first": true,
+          "health": 2,
+          "status": "playing",
+          "alert": 72,
+          "empLock": 1.2
+        },
+        "second": true,
+        "status": "failed",
+        "health": 0,
+        "reason": "连续暴露，守卫完成了合围"
+      },
+      "pause": {
+        "pause": true,
+        "status": "paused"
+      },
+      "failed": {
+        "fail": true,
+        "text": "深度 01 · 验收测试失败页",
+        "status": "failed"
+      },
+      "saveRestore": {
+        "before": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing"
+        },
+        "menu": {
+          "visible": true,
+          "text": "继续深入 · 深度 02",
+          "menu": true
+        },
+        "restored": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing",
+          "access": false,
+          "objective": "access",
+          "guards": 5
+        }
+      },
+      "canvas": {
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 95,
+          "paintMsAvg": 2.141052631573065,
+          "paintMsMax": 10.700000000186265,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 27,
+          "rectsBuilds": 4,
+          "cacheHits": 52,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4
+        }
+      },
+      "motion": {
+        "fps": {
+          "last": 59.99999999999997,
+          "min": 59.98800239952024,
+          "worstFrame": 0.01680000000000291
+        },
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 96,
+          "paintMsAvg": 2.138541666655025,
+          "paintMsMax": 10.700000000186265,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 49,
+          "rectsBuilds": 9,
+          "cacheHits": 77,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4,
+          "status": "playing"
+        }
+      },
+      "errors": []
+    }
+  },
+  "desk": {
+    "viewport": "1440×900(画布520)",
+    "checks": [
+      {
+        "name": "1 序号徽标与标签正文重叠=0（pad2）",
+        "ok": true,
+        "detail": "261 个扫描样本，重叠 0"
+      },
+      {
+        "name": "1 非夹回态下图标离屏时徽标隐藏",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "5 非夹回态下图标离屏无标签",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "6 箭头距离文字不压标签/图标",
+        "ok": true,
+        "detail": "违例 0"
+      },
+      {
+        "name": "2 锁定态底部按钮保留",
+        "ok": true,
+        "detail": {
+          "visible": true,
+          "lockedClass": true,
+          "automatic": false,
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0",
+          "rect": {
+            "left": 790.546875,
+            "right": 958,
+            "top": 662,
+            "bottom": 728,
+            "width": 167.453125,
+            "height": 66,
+            "hidden": false
+          }
+        }
+      },
+      {
+        "name": "2 按钮文案=锁定 · 请先完成安检接入",
+        "ok": true,
+        "detail": {
+          "label": "锁定 · 请先完成安检接入",
+          "key": "完成前置目标后自动解锁",
+          "progress": "0%",
+          "aria": "0"
+        }
+      },
+      {
+        "name": "2 点击锁定按钮不触发交互/不改变状态",
+        "ok": true,
+        "detail": {
+          "same": true,
+          "target": "interact-key",
+          "after": {
+            "interaction": {
+              "id": null,
+              "progress": 0,
+              "held": false
+            },
+            "terminals": {
+              "a": false,
+              "b": false
+            },
+            "access": false,
+            "objective": "access",
+            "player": {
+              "x": 930,
+              "y": 3540
+            },
+            "status": "playing"
+          }
+        }
+      },
+      {
+        "name": "3 当前图标落进控制带仍绘制（drawn）",
+        "ok": true,
+        "detail": {
+          "raw": {
+            "x": 394.9452768976799,
+            "y": 759.0339745897352
+          },
+          "icon": {
+            "id": "a",
+            "left": 377.464543440332,
+            "right": 412.42601035502776,
+            "top": 689.0385330853044,
+            "bottom": 724,
+            "color": "#ffd36a",
+            "w": 34.961466914695734,
+            "h": 34.96146691469562
+          },
+          "dash": 4
+        }
+      },
+      {
+        "name": "3 缩绘（scale<1，宽度小于满尺寸92px）",
+        "ok": true,
+        "detail": {
+          "scale": 0.55,
+          "width": 34.961466914695734
+        }
+      },
+      {
+        "name": "3 回指连线已绘制（[5,5] 虚线）",
+        "ok": true,
+        "detail": {
+          "dashCalls": 4
+        }
+      },
+      {
+        "name": "3 夹回后图标留在可视游玩区内",
+        "ok": true,
+        "detail": {
+          "top": 689.0385330853044,
+          "bottom": 724,
+          "hud": 170.25,
+          "play": 736
+        }
+      },
+      {
+        "name": "4 当前电源：卡片/图标为琥珀",
+        "ok": true,
+        "detail": {
+          "color": "#ffd36a",
+          "amber": 576,
+          "purple": 0
+        }
+      },
+      {
+        "name": "4 当前电源：地面贴片/环为琥珀",
+        "ok": true,
+        "detail": {
+          "amber": 432,
+          "purple": 0,
+          "total": 5376
+        }
+      },
+      {
+        "name": "4 当前电源：标签为琥珀",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "当前目标 · 站定自动断电",
+          "color": "#ffd36a",
+          "placement": "above"
+        }
+      },
+      {
+        "name": "4 非目标电源：图标/贴片保持紫",
+        "ok": true,
+        "detail": {
+          "color": "#b48cff",
+          "purple": 281,
+          "amber": 0
+        }
+      },
+      {
+        "name": "4 非目标电源：标签为锁定灰（非琥珀）",
+        "ok": true,
+        "detail": {
+          "text": "AI 总电源",
+          "subtitle": "主电源室锁定：请先完成节点 A（1/3）",
+          "color": "#8295a1"
+        }
+      },
+      {
+        "name": "5 屏外目标无标签/无徽标，仅带身份箭头",
+        "ok": true,
+        "detail": {
+          "sweep-12-offscreen-above": {
+            "anchor": {
+              "id": "a",
+              "x": 260,
+              "y": -199,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 218.25,
+              "bottom": 662,
+              "visible": false,
+              "x": 260,
+              "y": 236.25,
+              "distanceY": 262.25,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          },
+          "sweep-13-offscreen-below": {
+            "anchor": {
+              "id": "a",
+              "x": 260,
+              "y": 1114,
+              "outside": true,
+              "hasLabel": false,
+              "hasBadge": false
+            },
+            "labelsForA": [],
+            "badgesForA": [],
+            "arrow": {
+              "top": 218.25,
+              "bottom": 662,
+              "visible": false,
+              "x": 260,
+              "y": 632,
+              "distanceY": 654,
+              "targetId": "a",
+              "tag": "A",
+              "dist": 95,
+              "text": "A · 95m"
+            }
+          }
+        }
+      },
+      {
+        "name": "6 有空位时箭头距离文字正常绘制且不压标签",
+        "ok": true,
+        "detail": {
+          "text": "电源 · 69m",
+          "rect": {
+            "left": 221.4835959080286,
+            "right": 276.3849325779505,
+            "top": 643,
+            "bottom": 658,
+            "x": 248.93426424298954,
+            "y": 654
+          },
+          "overlap": []
+        }
+      },
+      {
+        "name": "6 无空位时距离文字暂隐",
+        "ok": true,
+        "detail": {
+          "text": null,
+          "drawnText": 0,
+          "obstacles": 570
+        }
+      },
+      {
+        "name": "7 终端 HUD 用「破解」、稳压点用「稳压」",
+        "ok": true,
+        "detail": {
+          "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+          "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+          "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+        }
+      },
+      {
+        "name": "7 锁定标签副标题与 nodeLock 原因一致",
+        "ok": true,
+        "detail": {
+          "label": "请先完成安检接入",
+          "reason": "请先完成安检接入"
+        }
+      },
+      {
+        "name": "7 全量文案无 UNDEFINED",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "7 闸门目标点=门体中心，箭头距离与实现一致",
+        "ok": true,
+        "detail": {
+          "gate": {
+            "objective": {
+              "id": "descend",
+              "x": 600,
+              "y": 4667,
+              "title": "向下深入"
+            },
+            "doorCenter": {
+              "x": 600,
+              "y": 4667
+            },
+            "exitY": 4720,
+            "dev26Point": {
+              "x": 600,
+              "y": 4780
+            },
+            "dist": 209,
+            "player": {
+              "x": 600,
+              "y": 2580
+            },
+            "doorDist": 209,
+            "arrow": null
+          },
+          "gateArrow": {
+            "top": 218.25,
+            "bottom": 662,
+            "visible": false,
+            "x": 260,
+            "y": 632,
+            "distanceY": 654,
+            "targetId": "descend",
+            "tag": "闸门",
+            "dist": 209,
+            "text": "闸门 · 209m"
+          }
+        }
+      },
+      {
+        "name": "8 交互时长保持 1.4/2.23/2.63/4.03s",
+        "ok": true,
+        "detail": {
+          "access": {
+            "id": "access",
+            "seconds": 1.4,
+            "gap": 50,
+            "done": true
+          },
+          "terminalA": {
+            "id": "a",
+            "seconds": 2.23,
+            "gap": 50,
+            "done": true
+          },
+          "power": {
+            "id": "power",
+            "seconds": 4.03,
+            "gap": 50,
+            "done": true
+          },
+          "c": {
+            "id": "c",
+            "seconds": 2.63,
+            "gap": 50,
+            "done": true
+          }
+        }
+      },
+      {
+        "name": "8 软警戒：首次扣 1 血并回落 70–80，二次失败",
+        "ok": true,
+        "detail": {
+          "s1": {
+            "first": true,
+            "health": 2,
+            "status": "playing",
+            "alert": 79,
+            "empLock": 1.2
+          },
+          "second": true,
+          "status": "failed",
+          "health": 0,
+          "reason": "连续暴露，守卫完成了合围"
+        }
+      },
+      {
+        "name": "8 暂停页/失败页正常",
+        "ok": true,
+        "detail": {
+          "pause": {
+            "menu": false,
+            "pause": true,
+            "fail": false
+          },
+          "failed": {
+            "menu": false,
+            "pause": false,
+            "fail": true
+          },
+          "failText": "深度 01 · 验收测试失败页"
+        }
+      },
+      {
+        "name": "8 刷新后继续深入恢复深度 02",
+        "ok": true,
+        "detail": {
+          "before": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing"
+          },
+          "menu": {
+            "visible": true,
+            "text": "继续深入 · 深度 02",
+            "menu": true
+          },
+          "restored": {
+            "sector": 1,
+            "depth": 2,
+            "status": "playing",
+            "access": false,
+            "objective": "access",
+            "guards": 5
+          }
+        }
+      },
+      {
+        "name": "8 无限画布跨 3 段、缓存 4–6 块",
+        "ok": true,
+        "detail": {
+          "state": {
+            "sector": 3,
+            "depth": 4
+          },
+          "chunks": 6,
+          "world": {
+            "sectorBuilds": 4,
+            "chunkBuilds": 27,
+            "rectsBuilds": 4,
+            "cacheHits": 52,
+            "cache": 4,
+            "focusSector": 3
+          }
+        }
+      },
+      {
+        "name": "8 帧率 ≥59.8、控制台 0 错误",
+        "ok": true,
+        "detail": {
+          "fps": {
+            "last": 59.99999999999996,
+            "min": 59.99999999999996,
+            "worstFrame": 0.01680000000000291
+          },
+          "chunks": 6,
+          "errors": 0
+        }
+      }
+    ],
+    "sweep": {
+      "samples": 261,
+      "byTarget": {
+        "a": 107,
+        "c": 77,
+        "b": 77
+      },
+      "badgeOverlap": 0,
+      "badgeOverlapExamples": [],
+      "badgeOutside": 0,
+      "badgeOutsideExamples": [],
+      "labelOutside": 0,
+      "labelOutsideExamples": [],
+      "curInBandUndrawn": 0,
+      "arrowTextOverlap": 0,
+      "arrowTextOverlapExamples": []
+    },
+    "flow04": {
+      "near": {
+        "id": "a",
+        "kind": "terminal",
+        "locked": true,
+        "reason": "请先完成安检接入",
+        "distance": 40
+      },
+      "interact": {
+        "visible": true,
+        "lockedClass": true,
+        "automatic": false,
+        "label": "锁定 · 请先完成安检接入",
+        "key": "完成前置目标后自动解锁",
+        "progress": "0%",
+        "aria": "0",
+        "rect": {
+          "left": 790.546875,
+          "right": 958,
+          "top": 662,
+          "bottom": 728,
+          "width": 167.453125,
+          "height": 66,
+          "hidden": false
+        }
+      },
+      "clickTarget": "interact-key",
+      "clickSame": true,
+      "before": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "after": {
+        "interaction": {
+          "id": null,
+          "progress": 0,
+          "held": false
+        },
+        "terminals": {
+          "a": false,
+          "b": false
+        },
+        "access": false,
+        "objective": "access",
+        "player": {
+          "x": 930,
+          "y": 3540
+        },
+        "status": "playing"
+      },
+      "toasts": {
+        "hidden": true,
+        "text": "安检接入完成 · 数据库权限已解锁"
+      },
+      "hud": {
+        "title": "前往安检接入点",
+        "detail": "请先完成安检接入"
+      },
+      "labels": [
+        {
+          "id": "a",
+          "text": "1/3 · 终端 A · 数据库",
+          "subtitle": "请先完成安检接入",
+          "color": "#8295a1"
+        },
+        {
+          "id": "c",
+          "text": "2/3 · 稳压节点 C",
+          "subtitle": "请先完成安检接入",
+          "color": "#8295a1"
+        }
+      ]
+    },
+    "clamp": {
+      "raw": {
+        "x": 394.9452768976799,
+        "y": 759.0339745897352
+      },
+      "icon": {
+        "id": "a",
+        "left": 377.464543440332,
+        "right": 412.42601035502776,
+        "top": 689.0385330853044,
+        "bottom": 724,
+        "color": "#ffd36a",
+        "w": 34.961466914695734,
+        "h": 34.96146691469562
+      },
+      "moved": {
+        "x": 0,
+        "y": -52.51470804708299
+      },
+      "width": 34.961466914695734,
+      "scale": 0.55,
+      "dash": 4,
+      "curInControlPoint": true,
+      "label": {
+        "id": "a",
+        "text": "1/3 · 终端 A · 数据库",
+        "subtitle": "当前目标 · 破解会发出噪声",
+        "left": 332.50200144601973,
+        "right": 457.38855234934005,
+        "top": 631.5192665426522,
+        "bottom": 658.5192665426522,
+        "placement": "above",
+        "color": "#ffd36a",
+        "icon": {
+          "scale": 0.55,
+          "drawn": true,
+          "x": 394.9452768976799,
+          "y": 706.5192665426522
+        }
+      },
+      "badgeOverlap": 0
+    },
+    "power": {
+      "current": {
+        "iconColor": "#ffd36a",
+        "labelColor": "#ffd36a",
+        "labelText": "AI 总电源",
+        "amberPixels": 576,
+        "purplePixels": 0,
+        "patchAmber": 432,
+        "patchPurple": 0
+      },
+      "nontarget": {
+        "iconColor": "#b48cff",
+        "amberPixels": 0,
+        "purplePixels": 281,
+        "labelColor": "#8295a1",
+        "labelSubtitle": "主电源室锁定：请先完成节点 A（1/3）"
+      }
+    },
+    "offscreen": {
+      "sweep-12-offscreen-above": {
+        "anchor": {
+          "id": "a",
+          "x": 260,
+          "y": -199,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 218.25,
+          "bottom": 662,
+          "visible": false,
+          "x": 260,
+          "y": 236.25,
+          "distanceY": 262.25,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      },
+      "sweep-13-offscreen-below": {
+        "anchor": {
+          "id": "a",
+          "x": 260,
+          "y": 1114,
+          "outside": true,
+          "hasLabel": false,
+          "hasBadge": false
+        },
+        "labelsForA": [],
+        "badgesForA": [],
+        "arrow": {
+          "top": 218.25,
+          "bottom": 662,
+          "visible": false,
+          "x": 260,
+          "y": 632,
+          "distanceY": 654,
+          "targetId": "a",
+          "tag": "A",
+          "dist": 95,
+          "text": "A · 95m"
+        }
+      }
+    },
+    "arrow": {
+      "normal": {
+        "text": "电源 · 69m",
+        "rect": {
+          "left": 221.4835959080286,
+          "right": 276.3849325779505,
+          "top": 643,
+          "bottom": 658,
+          "x": 248.93426424298954,
+          "y": 654
+        },
+        "overlap": []
+      },
+      "forced": {
+        "layout": {
+          "top": 186.25,
+          "bottom": 662,
+          "visible": false,
+          "x": 248.93426424298954,
+          "y": 632,
+          "distanceY": 654,
+          "targetId": "power",
+          "tag": "电源",
+          "dist": 69,
+          "text": null
+        },
+        "drawnText": 0,
+        "obstacles": 570
+      }
+    },
+    "copy": {
+      "seqDetails": {
+        "a": "按 1→2→3 顺序站定破解 · 当前 A · 噪声会吸引守卫",
+        "c": "按 1→2→3 顺序站定稳压 · 当前 C · 噪声会吸引守卫",
+        "b": "按 1→2→3 顺序站定破解 · 当前 B · 噪声会吸引守卫"
+      },
+      "huds": {
+        "a": "1/3 · 终端 A",
+        "c": "2/3 · 稳压节点 C",
+        "b": "3/3 · 终端 B"
+      },
+      "lockedASubtitle": "请先完成安检接入",
+      "lockedAReason": "请先完成安检接入",
+      "gate": {
+        "objective": {
+          "id": "descend",
+          "x": 600,
+          "y": 4667,
+          "title": "向下深入"
+        },
+        "doorCenter": {
+          "x": 600,
+          "y": 4667
+        },
+        "exitY": 4720,
+        "dev26Point": {
+          "x": 600,
+          "y": 4780
+        },
+        "dist": 209,
+        "player": {
+          "x": 600,
+          "y": 2580
+        },
+        "doorDist": 209,
+        "arrow": null
+      },
+      "gateArrow": {
+        "top": 218.25,
+        "bottom": 662,
+        "visible": false,
+        "x": 260,
+        "y": 632,
+        "distanceY": 654,
+        "targetId": "descend",
+        "tag": "闸门",
+        "dist": 209,
+        "text": "闸门 · 209m"
+      },
+      "undef": []
+    },
+    "regression": {
+      "timings": {
+        "access": {
+          "id": "access",
+          "seconds": 1.4,
+          "gap": 50,
+          "done": true
+        },
+        "terminalA": {
+          "id": "a",
+          "seconds": 2.23,
+          "gap": 50,
+          "done": true
+        },
+        "power": {
+          "id": "power",
+          "seconds": 4.03,
+          "gap": 50,
+          "done": true
+        }
+      },
+      "stabilizer": {
+        "id": "c",
+        "seconds": 2.63,
+        "gap": 50,
+        "done": true
+      },
+      "softAlert": {
+        "s1": {
+          "first": true,
+          "health": 2,
+          "status": "playing",
+          "alert": 79,
+          "empLock": 1.2
+        },
+        "second": true,
+        "status": "failed",
+        "health": 0,
+        "reason": "连续暴露，守卫完成了合围"
+      },
+      "pause": {
+        "pause": true,
+        "status": "paused"
+      },
+      "failed": {
+        "fail": true,
+        "text": "深度 01 · 验收测试失败页",
+        "status": "failed"
+      },
+      "saveRestore": {
+        "before": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing"
+        },
+        "menu": {
+          "visible": true,
+          "text": "继续深入 · 深度 02",
+          "menu": true
+        },
+        "restored": {
+          "sector": 1,
+          "depth": 2,
+          "status": "playing",
+          "access": false,
+          "objective": "access",
+          "guards": 5
+        }
+      },
+      "canvas": {
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 93,
+          "paintMsAvg": 1.9892473118379712,
+          "paintMsMax": 3.5,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 27,
+          "rectsBuilds": 4,
+          "cacheHits": 52,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4
+        }
+      },
+      "motion": {
+        "fps": {
+          "last": 59.99999999999996,
+          "min": 59.99999999999996,
+          "worstFrame": 0.01680000000000291
+        },
+        "chunks": {
+          "chunks": 6,
+          "chunkBytes": 23040000,
+          "chunkCapBytes": 23040000,
+          "chunkBuilds": 94,
+          "paintMsAvg": 1.9882978723542963,
+          "paintMsMax": 3.5,
+          "queue": 0,
+          "sectorCache": 4
+        },
+        "world": {
+          "sectorBuilds": 4,
+          "chunkBuilds": 49,
+          "rectsBuilds": 9,
+          "cacheHits": 77,
+          "cache": 4,
+          "focusSector": 3
+        },
+        "state": {
+          "sector": 3,
+          "depth": 4,
+          "status": "playing"
+        }
+      },
+      "errors": []
+    }
+  }
+}
