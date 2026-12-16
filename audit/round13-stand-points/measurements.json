@@ -1,0 +1,5163 @@
+{
+ "viewports": {
+  "390x600:d1": {
+   "viewport": "390x600@2",
+   "sector": 0,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     520,
+     640
+    ],
+    [
+     "a",
+     "terminal",
+     180,
+     1060
+    ],
+    [
+     "b",
+     "terminal",
+     1020,
+     1060
+    ],
+    [
+     "power",
+     "power",
+     600,
+     1930
+    ]
+   ],
+   "stab": [],
+   "gate": [
+    600,
+    2240,
+    2320
+   ],
+   "shots": {
+    "toast": {
+     "zoom": 0.508,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 195,
+      "y": 199.25,
+      "distanceY": 224.25
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 217,
+       "cssPxBottom": 240,
+       "place": "below",
+       "screenX": 195,
+       "y": 235
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 430,
+       "cssPxBottom": 453,
+       "place": "below",
+       "screenX": 67,
+       "y": 448
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 195,
+       "sy": 169
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 22,
+       "sy": 382
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 449,
+       "sy": 382
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 236,
+       "sy": 824
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "toastRect": {
+      "top": 166,
+      "bottom": 205,
+      "left": 120,
+      "right": 270
+     }
+    },
+    "accessApproach": {
+     "zoom": 0.486,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": true,
+      "x": 195,
+      "y": 242.24598688890697,
+      "distanceY": 267.24598688890694
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 290,
+       "cssPxBottom": 313,
+       "place": "below",
+       "screenX": 195,
+       "y": 308
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 371,
+       "cssPxBottom": 394,
+       "place": "above",
+       "screenX": 67,
+       "y": 389
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 195,
+       "sy": 242
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 30,
+       "sy": 447
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 438,
+       "sy": 447
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 234,
+       "sy": 870
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "multiNodes": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 280.569860425769,
+      "y": 205.25233540672025,
+      "distanceY": 230.25233540672025
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 420,
+       "cssPxBottom": 443,
+       "place": "below",
+       "screenX": 128,
+       "y": 438
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 304,
+       "sy": 154
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 128,
+       "sy": 372
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 563,
+       "sy": 372
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 345,
+       "sy": 823
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "terminalA": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 272.1763992994463,
+      "y": 200.24859404367518,
+      "distanceY": 225.24859404367518
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 302,
+       "cssPxBottom": 325,
+       "place": "below",
+       "screenX": 195,
+       "y": 320
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 371,
+       "sy": 36
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 195,
+       "sy": 254
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 630,
+       "sy": 254
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 413,
+       "sy": 705
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerLocked": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 187.11599315727133,
+      "y": 199.25,
+      "distanceY": 224.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 302,
+       "cssPxBottom": 347,
+       "place": "below",
+       "screenX": 195,
+       "y": 320
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -414
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -197
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -197
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 254
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "gateClosed": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 187.9034976839241,
+      "y": 199.25,
+      "distanceY": 224.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 224,
+       "cssPxBottom": 269,
+       "place": "below",
+       "screenX": 195,
+       "y": 242
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -492
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -275
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -275
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 176
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerOffGate": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 195,
+      "y": 199.25,
+      "distanceY": 224.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源 · 已关闭"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -482
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -264
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -264
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 187
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     },
+     "arrowInfo": {
+      "arrow": {
+       "top": 181.25,
+       "bottom": 386,
+       "visible": false,
+       "x": 195,
+       "y": 199.25,
+       "distanceY": 224.25
+      },
+      "powerScreen": {
+       "x": 195,
+       "y": 187
+      },
+      "gateScreen": {
+       "x": 195,
+       "y": 389
+      },
+      "objective": "descend",
+      "hudTitle": "向下深入",
+      "hudDetail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     }
+    },
+    "doneIcons": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 239.04170322617284,
+      "y": 356,
+      "distanceY": 381
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 终端 A · 数据库 · 已稳压",
+       "cssPxTop": 318,
+       "cssPxBottom": 363,
+       "place": "above",
+       "screenX": 174,
+       "y": 336
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 350,
+       "sy": 176
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 174,
+       "sy": 394
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 610,
+       "sy": 394
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 392,
+       "sy": 845
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     }
+    },
+    "nextDepth": {
+     "zoom": 0.488,
+     "baseZoom": 0.518,
+     "hudBottom": 133.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 680,
+      "y": 2960,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 181.25,
+      "bottom": 386,
+      "visible": true,
+      "x": 195,
+      "y": 227.4433598584854,
+      "distanceY": 252.4433598584854
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 275,
+       "cssPxBottom": 298,
+       "place": "below",
+       "screenX": 195,
+       "y": 293
+      },
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "cssPxTop": 386,
+       "cssPxBottom": 431,
+       "place": "above",
+       "screenX": 85,
+       "y": 404
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 195,
+       "sy": 227
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 14,
+       "sy": 462
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 336,
+       "sy": 442
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 136,
+       "sy": 925
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 341,
+       "sy": 686
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "access": {
+     "安检接入点": [
+      {
+       "t": "安检接入点",
+       "cssPx": 4.7,
+       "sx": 151.6,
+       "sy": 164.6
+      },
+      {
+       "t": "安检接入点",
+       "cssPx": 4.7,
+       "sx": 151.5,
+       "sy": 164.6
+      }
+     ],
+     "m": []
+    },
+    "multi": {
+     "安检接入点": [],
+     "终端": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 243.6
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 243.6
+      }
+     ],
+     "AI 总电源": [],
+     "m": [
+      {
+       "t": "35m",
+       "cssPx": 6,
+       "sx": 168.3,
+       "sy": 138.2
+      },
+      {
+       "t": "35m",
+       "cssPx": 6,
+       "sx": 168.3,
+       "sy": 138.2
+      }
+     ]
+    },
+    "terminalA": {
+     "终端 A": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 172.9
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 172.9
+      }
+     ],
+     "m": [
+      {
+       "t": "61m",
+       "cssPx": 6,
+       "sx": 163.3,
+       "sy": 135.1
+      },
+      {
+       "t": "61m",
+       "cssPx": 6,
+       "sx": 163.3,
+       "sy": 135.1
+      }
+     ]
+    },
+    "power": {
+     "AI 总电源": [
+      {
+       "t": "AI 总电源",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 172.9
+      },
+      {
+       "t": "AI 总电源",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 172.9
+      }
+     ],
+     "需要完成稳压顺序": [
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 3.7,
+       "sx": 186.6,
+       "sy": 179.8
+      },
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 3.7,
+       "sx": 186.6,
+       "sy": 179.8
+      }
+     ],
+     "m": [
+      {
+       "t": "138m",
+       "cssPx": 6,
+       "sx": 112.3,
+       "sy": 134.6
+      },
+      {
+       "t": "138m",
+       "cssPx": 6,
+       "sx": 112.3,
+       "sy": 134.6
+      }
+     ]
+    },
+    "gateClosed": {
+     "安全闸门": [],
+     "关闭区域电源后开启": [
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 227
+      },
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 227
+      },
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 227
+      }
+     ],
+     "继续向南": [],
+     "深度": []
+    },
+    "powerOffGate": {
+     "安全通道": [],
+     "继续向南": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 233.2
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 233.2
+      }
+     ],
+     "深度": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 233.2
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 233.2
+      }
+     ],
+     "AI 总电源": [
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 132.5
+      },
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 132.5
+      }
+     ],
+     "m": [
+      {
+       "t": "22m",
+       "cssPx": 6,
+       "sx": 117,
+       "sy": 134.6
+      },
+      {
+       "t": "22m",
+       "cssPx": 6,
+       "sx": 117,
+       "sy": 134.6
+      }
+     ]
+    }
+   },
+   "textCounts": {
+    "access": 42,
+    "multi": 44,
+    "power": 34,
+    "gateClosed": 48
+   }
+  },
+  "390x600:d2": {
+   "viewport": "390x600@2",
+   "sector": 1,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     680,
+     2960
+    ],
+    [
+     "a",
+     "terminal",
+     310,
+     3440
+    ],
+    [
+     "b",
+     "terminal",
+     970,
+     3400
+    ],
+    [
+     "power",
+     "power",
+     560,
+     4390
+    ]
+   ],
+   "stab": [
+    [
+     "c",
+     980,
+     3900
+    ]
+   ],
+   "gate": [
+    600,
+    4640,
+    4720
+   ],
+   "shots": {
+    "sequence": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 213.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 80.38302001578735,
+      "y": 255.80876464528518,
+      "distanceY": 280.8087646452852
+     },
+     "labels": [],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 213,
+       "sy": -51
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 21,
+       "sy": 197
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 363,
+       "sy": 177
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 151,
+       "sy": 690
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 369,
+       "sy": 436
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "place": {
+      "order": [
+       "a",
+       "c",
+       "b"
+      ],
+      "index": 0,
+      "cur": {
+       "id": "a",
+       "x": 310,
+       "y": 3440
+      },
+      "nxt": {
+       "id": "c",
+       "x": 980,
+       "y": 3900
+      },
+      "player": {
+       "x": 645,
+       "y": 3670
+      }
+     },
+     "seqHud": {
+      "text": "1 A→2 C→3 B",
+      "hidden": false
+     }
+    },
+    "lockedNear": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 213.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 88.19540661526862,
+      "y": 248.15220630636844,
+      "distanceY": 273.15220630636844
+     },
+     "labels": [
+      {
+       "id": "c",
+       "text": "2/3 · 稳压节点 C",
+       "cssPxTop": 364,
+       "cssPxBottom": 409,
+       "place": "below",
+       "screenX": 195,
+       "y": 382
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 40,
+       "sy": -207
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": -152,
+       "sy": 42
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 190,
+       "sy": 21
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": -23,
+       "sy": 534
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 195,
+       "sy": 280
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "hudLock": {
+      "title": "顺序锁定：请先前往节点 A（1/3）",
+      "detail": "顺序锁定：请先前往节点 A（1/3）",
+      "btnHidden": true
+     }
+    },
+    "bottomBand": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 165.25,
+     "playBottom": 460,
+     "W": 390,
+     "H": 600,
+     "controls": [
+      {
+       "l": 254,
+       "r": 366,
+       "t": 468,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      },
+      {
+       "l": 22,
+       "r": 86,
+       "t": 516,
+       "b": 580
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 213.25,
+      "bottom": 386,
+      "visible": false,
+      "x": 195,
+      "y": 356,
+      "distanceY": 381
+     },
+     "labels": [],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 387,
+       "sy": 256
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 195,
+       "sy": 505
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 537,
+       "sy": 484
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 325,
+       "sy": 997
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 542,
+       "sy": 743
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "seq": {
+     "稳压节点": [],
+     "终端 A": [],
+     "终端 B": [],
+     "1/3": [],
+     "2/3": [],
+     "3/3": [],
+     "顺序锁定": []
+    },
+    "locked": {
+     "顺序锁定": [
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 304.7,
+       "sy": 206.8
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 304.7,
+       "sy": 206.8
+      }
+     ],
+     "终端": [],
+     "稳压节点": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 304.7,
+       "sy": 199.9
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 304.7,
+       "sy": 199.9
+      }
+     ]
+    },
+    "bottomBand": {
+     "终端": [],
+     "稳压": [],
+     "⌁": [],
+     "ϟ": []
+    }
+   },
+   "textCounts": {
+    "seq": 26,
+    "locked": 38,
+    "bottomBand": 26
+   }
+  },
+  "390x844:d1": {
+   "viewport": "390x844@2",
+   "sector": 0,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     520,
+     640
+    ],
+    [
+     "a",
+     "terminal",
+     180,
+     1060
+    ],
+    [
+     "b",
+     "terminal",
+     1020,
+     1060
+    ],
+    [
+     "power",
+     "power",
+     600,
+     1930
+    ]
+   ],
+   "stab": [],
+   "gate": [
+    600,
+    2240,
+    2320
+   ],
+   "shots": {
+    "toast": {
+     "zoom": 0.486,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 195,
+      "y": 286.63713876165485,
+      "distanceY": 311.63713876165485
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 335,
+       "cssPxBottom": 358,
+       "place": "below",
+       "screenX": 195,
+       "y": 353
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 539,
+       "cssPxBottom": 562,
+       "place": "below",
+       "screenX": 67,
+       "y": 557
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 195,
+       "sy": 287
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 30,
+       "sy": 491
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 438,
+       "sy": 491
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 234,
+       "sy": 914
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "toastRect": {
+      "top": 174,
+      "bottom": 213,
+      "left": 120,
+      "right": 270
+     }
+    },
+    "accessApproach": {
+     "zoom": 0.487,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 195,
+      "y": 354.7310072676353,
+      "distanceY": 379.7310072676353
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 403,
+       "cssPxBottom": 426,
+       "place": "below",
+       "screenX": 195,
+       "y": 421
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 607,
+       "cssPxBottom": 630,
+       "place": "below",
+       "screenX": 67,
+       "y": 625
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 195,
+       "sy": 355
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 30,
+       "sy": 559
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 438,
+       "sy": 559
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 234,
+       "sy": 982
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "multiNodes": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 303.8227478076003,
+      "y": 266.63948066638136,
+      "distanceY": 291.63948066638136
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 315,
+       "cssPxBottom": 338,
+       "place": "below",
+       "screenX": 304,
+       "y": 333
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 532,
+       "cssPxBottom": 555,
+       "place": "below",
+       "screenX": 128,
+       "y": 550
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 304,
+       "sy": 267
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 128,
+       "sy": 484
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 563,
+       "sy": 484
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 345,
+       "sy": 935
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "terminalA": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 272.1763992994463,
+      "y": 225.19827765486036,
+      "distanceY": 250.19827765486036
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 414,
+       "cssPxBottom": 437,
+       "place": "below",
+       "screenX": 195,
+       "y": 432
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 371,
+       "sy": 149
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 195,
+       "sy": 366
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 630,
+       "sy": 366
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 413,
+       "sy": 817
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerLocked": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 187.11599315727133,
+      "y": 204.25,
+      "distanceY": 229.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 414,
+       "cssPxBottom": 459,
+       "place": "below",
+       "screenX": 195,
+       "y": 432
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -302
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -84
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -84
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 366
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "gateClosed": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 187.9034976839241,
+      "y": 204.25,
+      "distanceY": 229.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 337,
+       "cssPxBottom": 382,
+       "place": "below",
+       "screenX": 195,
+       "y": 355
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -380
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -162
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -162
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 289
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerOffGate": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 195,
+      "y": 299.12021658251393,
+      "distanceY": 324.12021658251393
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源 · 已关闭"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 154,
+       "sy": -369
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -23,
+       "sy": -152
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 413,
+       "sy": -152
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 195,
+       "sy": 299
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     },
+     "arrowInfo": {
+      "arrow": {
+       "top": 186.25,
+       "bottom": 606,
+       "visible": true,
+       "x": 195,
+       "y": 299.12021658251393,
+       "distanceY": 324.12021658251393
+      },
+      "powerScreen": {
+       "x": 195,
+       "y": 299
+      },
+      "gateScreen": {
+       "x": 195,
+       "y": 501
+      },
+      "objective": "descend",
+      "hudTitle": "向下深入",
+      "hudDetail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     }
+    },
+    "doneIcons": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 239.04170322617284,
+      "y": 576,
+      "distanceY": 601
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 终端 A · 数据库 · 已稳压",
+       "cssPxTop": 554,
+       "cssPxBottom": 599,
+       "place": "below",
+       "screenX": 174,
+       "y": 572
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 350,
+       "sy": 289
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 174,
+       "sy": 506
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 610,
+       "sy": 506
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 392,
+       "sy": 957
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     }
+    },
+    "nextDepth": {
+     "zoom": 0.486,
+     "baseZoom": 0.518,
+     "hudBottom": 138.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 680,
+      "y": 2960,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 606,
+      "visible": true,
+      "x": 195,
+      "y": 340.1505841468442,
+      "distanceY": 365.1505841468442
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 388,
+       "cssPxBottom": 411,
+       "place": "below",
+       "screenX": 195,
+       "y": 406
+      },
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "cssPxTop": 622,
+       "cssPxBottom": 667,
+       "place": "below",
+       "screenX": 85,
+       "y": 640
+      },
+      {
+       "id": "b",
+       "text": "3/3 · 终端 B · 数据库",
+       "cssPxTop": 602,
+       "cssPxBottom": 647,
+       "place": "below",
+       "screenX": 305,
+       "y": 620
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 195,
+       "sy": 340
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 15,
+       "sy": 574
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 336,
+       "sy": 554
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 137,
+       "sy": 1036
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 341,
+       "sy": 797
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "access": {
+     "安检接入点": [
+      {
+       "t": "安检接入点",
+       "cssPx": 4.7,
+       "sx": 151.7,
+       "sy": 232.1
+      },
+      {
+       "t": "安检接入点",
+       "cssPx": 4.7,
+       "sx": 151.5,
+       "sy": 232.1
+      }
+     ],
+     "m": []
+    },
+    "multi": {
+     "安检接入点": [
+      {
+       "t": "安检接入点",
+       "cssPx": 5,
+       "sx": 161.7,
+       "sy": 180.5
+      },
+      {
+       "t": "安检接入点",
+       "cssPx": 5,
+       "sx": 161.7,
+       "sy": 180.5
+      }
+     ],
+     "终端": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 311.1
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 311.1
+      }
+     ],
+     "AI 总电源": [],
+     "m": []
+    },
+    "terminalA": {
+     "终端 A": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 240.4
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 56,
+       "sy": 240.4
+      }
+     ],
+     "m": [
+      {
+       "t": "61m",
+       "cssPx": 6,
+       "sx": 163.3,
+       "sy": 150.1
+      },
+      {
+       "t": "61m",
+       "cssPx": 6,
+       "sx": 163.3,
+       "sy": 150.1
+      }
+     ]
+    },
+    "power": {
+     "AI 总电源": [
+      {
+       "t": "AI 总电源",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 240.4
+      },
+      {
+       "t": "AI 总电源",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 240.4
+      }
+     ],
+     "需要完成稳压顺序": [
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 3.7,
+       "sx": 186.6,
+       "sy": 247.3
+      },
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 3.7,
+       "sx": 186.6,
+       "sy": 247.3
+      }
+     ],
+     "m": [
+      {
+       "t": "138m",
+       "cssPx": 6,
+       "sx": 112.3,
+       "sy": 137.6
+      },
+      {
+       "t": "138m",
+       "cssPx": 6,
+       "sx": 112.3,
+       "sy": 137.6
+      }
+     ]
+    },
+    "gateClosed": {
+     "安全闸门": [],
+     "关闭区域电源后开启": [
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 294.5
+      },
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 294.5
+      }
+     ],
+     "继续向南": [],
+     "深度": []
+    },
+    "powerOffGate": {
+     "安全通道": [],
+     "继续向南": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 300.7
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 300.7
+      }
+     ],
+     "深度": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 300.7
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 6.6,
+       "sx": 186.6,
+       "sy": 300.7
+      }
+     ],
+     "AI 总电源": [
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 200
+      },
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 5,
+       "sx": 186.6,
+       "sy": 200
+      }
+     ],
+     "m": []
+    }
+   },
+   "textCounts": {
+    "access": 46,
+    "multi": 46,
+    "power": 38,
+    "gateClosed": 34
+   }
+  },
+  "390x844:d2": {
+   "viewport": "390x844@2",
+   "sector": 1,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     680,
+     2960
+    ],
+    [
+     "a",
+     "terminal",
+     310,
+     3440
+    ],
+    [
+     "b",
+     "terminal",
+     970,
+     3400
+    ],
+    [
+     "power",
+     "power",
+     560,
+     4390
+    ]
+   ],
+   "stab": [
+    [
+     "c",
+     980,
+     3900
+    ]
+   ],
+   "gate": [
+    600,
+    4640,
+    4720
+   ],
+   "shots": {
+    "sequence": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 170.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 80.38302001578735,
+      "y": 313.77625754679786,
+      "distanceY": 338.77625754679786
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "cssPxTop": 358,
+       "cssPxBottom": 403,
+       "place": "below",
+       "screenX": 85,
+       "y": 376
+      },
+      {
+       "id": "b",
+       "text": "3/3 · 终端 B · 数据库",
+       "cssPxTop": 337,
+       "cssPxBottom": 382,
+       "place": "below",
+       "screenX": 305,
+       "y": 355
+      },
+      {
+       "id": "c",
+       "text": "2/3 · 稳压节点 C",
+       "cssPxTop": 632,
+       "cssPxBottom": 677,
+       "place": "below",
+       "screenX": 307,
+       "y": 650
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 213,
+       "sy": 61
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 21,
+       "sy": 310
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 363,
+       "sy": 289
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 151,
+       "sy": 802
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 369,
+       "sy": 548
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "place": {
+      "order": [
+       "a",
+       "c",
+       "b"
+      ],
+      "index": 0,
+      "cur": {
+       "id": "a",
+       "x": 310,
+       "y": 3440
+      },
+      "nxt": {
+       "id": "c",
+       "x": 980,
+       "y": 3900
+      },
+      "player": {
+       "x": 645,
+       "y": 3670
+      }
+     },
+     "seqHud": {
+      "text": "1 A→2 C→3 B",
+      "hidden": false
+     }
+    },
+    "lockedNear": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 170.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 88.19540661526862,
+      "y": 296.5905527947575,
+      "distanceY": 321.5905527947575
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 571,
+       "cssPxBottom": 616,
+       "place": "above",
+       "screenX": 60,
+       "y": 589
+      },
+      {
+       "id": "c",
+       "text": "2/3 · 稳压节点 C",
+       "cssPxTop": 477,
+       "cssPxBottom": 522,
+       "place": "below",
+       "screenX": 195,
+       "y": 495
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 40,
+       "sy": -94
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": -152,
+       "sy": 154
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 190,
+       "sy": 134
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": -23,
+       "sy": 647
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 195,
+       "sy": 393
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "hudLock": {
+      "title": "顺序锁定：请先前往节点 A（1/3）",
+      "detail": "顺序锁定：请先前往节点 A（1/3）",
+      "btnHidden": true
+     }
+    },
+    "bottomBand": {
+     "zoom": 0.518,
+     "baseZoom": 0.518,
+     "hudBottom": 170.25,
+     "playBottom": 680,
+     "W": 390,
+     "H": 844,
+     "controls": [
+      {
+       "l": 240,
+       "r": 366,
+       "t": 688,
+       "b": 814
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 744,
+       "b": 816
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 606,
+      "visible": false,
+      "x": 196.02843914461863,
+      "y": 576,
+      "distanceY": 601
+     },
+     "labels": [],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 389,
+       "sy": 510
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 198,
+       "sy": 759
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 540,
+       "sy": 738
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 327,
+       "sy": 1251
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 545,
+       "sy": 997
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "seq": {
+     "稳压节点": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 267.5,
+       "sy": 360.7
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 267.5,
+       "sy": 360.7
+      }
+     ],
+     "终端 A": [
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 134.7,
+       "sy": 206.5
+      },
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 134.7,
+       "sy": 206.5
+      }
+     ],
+     "终端 B": [
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 5,
+       "sx": 266.3,
+       "sy": 194
+      },
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 5,
+       "sx": 266.3,
+       "sy": 194
+      }
+     ],
+     "1/3": [
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 134.7,
+       "sy": 206.5
+      },
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 5,
+       "sx": 134.7,
+       "sy": 206.5
+      }
+     ],
+     "2/3": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 267.5,
+       "sy": 360.7
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 267.5,
+       "sy": 360.7
+      }
+     ],
+     "3/3": [
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 5,
+       "sx": 266.3,
+       "sy": 194
+      },
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 5,
+       "sx": 266.3,
+       "sy": 194
+      }
+     ],
+     "顺序锁定": [
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 266.3,
+       "sy": 200.9
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 267.5,
+       "sy": 367.5
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 266.3,
+       "sy": 200.9
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 267.5,
+       "sy": 367.5
+      }
+     ]
+    },
+    "locked": {
+     "顺序锁定": [
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 304.7,
+       "sy": 274.3
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 3.7,
+       "sx": 304.7,
+       "sy": 274.3
+      }
+     ],
+     "终端": [],
+     "稳压节点": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 304.7,
+       "sy": 267.4
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 5,
+       "sx": 304.7,
+       "sy": 267.4
+      }
+     ]
+    },
+    "bottomBand": {
+     "终端": [],
+     "稳压": [],
+     "⌁": [],
+     "ϟ": []
+    }
+   },
+   "textCounts": {
+    "seq": 62,
+    "locked": 44,
+    "bottomBand": 20
+   }
+  },
+  "desktop:d1": {
+   "viewport": "1280x900@1",
+   "sector": 0,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     520,
+     640
+    ],
+    [
+     "a",
+     "terminal",
+     180,
+     1060
+    ],
+    [
+     "b",
+     "terminal",
+     1020,
+     1060
+    ],
+    [
+     "power",
+     "power",
+     600,
+     1930
+    ]
+   ],
+   "stab": [],
+   "gate": [
+    600,
+    2240,
+    2320
+   ],
+   "shots": {
+    "toast": {
+     "zoom": 0.532,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": true,
+      "x": 260,
+      "y": 302.7563511679842,
+      "distanceY": 327.7563511679842
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 351,
+       "cssPxBottom": 374,
+       "place": "below",
+       "screenX": 260,
+       "y": 369
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 574,
+       "cssPxBottom": 597,
+       "place": "below",
+       "screenX": 79,
+       "y": 592
+      },
+      {
+       "id": "b",
+       "text": "终端 B · 数据库",
+       "cssPxTop": 574,
+       "cssPxBottom": 597,
+       "place": "below",
+       "screenX": 453,
+       "y": 592
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 260,
+       "sy": 303
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 79,
+       "sy": 526
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 526,
+       "sy": 526
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 303,
+       "sy": 989
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "toastRect": {
+      "top": 174,
+      "bottom": 213,
+      "left": 565,
+      "right": 715
+     }
+    },
+    "accessApproach": {
+     "zoom": 0.528,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": true,
+      "x": 260,
+      "y": 377.77919225214436,
+      "distanceY": 402.77919225214436
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 426,
+       "cssPxBottom": 449,
+       "place": "below",
+       "screenX": 260,
+       "y": 444
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 647,
+       "cssPxBottom": 670,
+       "place": "below",
+       "screenX": 81,
+       "y": 665
+      },
+      {
+       "id": "b",
+       "text": "终端 B · 数据库",
+       "cssPxTop": 647,
+       "cssPxBottom": 670,
+       "place": "below",
+       "screenX": 453,
+       "y": 665
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 260,
+       "sy": 378
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 81,
+       "sy": 599
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 524,
+       "sy": 599
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 302,
+       "sy": 1059
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "multiNodes": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": true,
+      "x": 405.09699707680045,
+      "y": 245.8109742218418,
+      "distanceY": 270.8109742218418
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 294,
+       "cssPxBottom": 317,
+       "place": "below",
+       "screenX": 405,
+       "y": 312
+      },
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 584,
+       "cssPxBottom": 607,
+       "place": "below",
+       "screenX": 170,
+       "y": 602
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 405,
+       "sy": 246
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 170,
+       "sy": 536
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 751,
+       "sy": 536
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 460,
+       "sy": 1137
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "terminalA": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 373.5955337274794,
+      "y": 229.29226051581844,
+      "distanceY": 254.29226051581844
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "终端 A · 数据库",
+       "cssPxTop": 427,
+       "cssPxBottom": 450,
+       "place": "below",
+       "screenX": 260,
+       "y": 445
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 495,
+       "sy": 89
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 260,
+       "sy": 379
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 840,
+       "sy": 379
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 550,
+       "sy": 980
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerLocked": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 248.33368017343744,
+      "y": 204.25,
+      "distanceY": 229.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 427,
+       "cssPxBottom": 472,
+       "place": "below",
+       "screenX": 260,
+       "y": 445
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 205,
+       "sy": -512
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -30,
+       "sy": -222
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 550,
+       "sy": -222
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 260,
+       "sy": 379
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "gateClosed": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 520,
+      "y": 640,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 249.49267641728946,
+      "y": 204.25,
+      "distanceY": 229.25
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源",
+       "cssPxTop": 323,
+       "cssPxBottom": 368,
+       "place": "below",
+       "screenX": 260,
+       "y": 341
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 205,
+       "sy": -616
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -30,
+       "sy": -326
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 550,
+       "sy": -326
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 260,
+       "sy": 275
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    },
+    "powerOffGate": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": true,
+      "x": 260,
+      "y": 289.1186221100186,
+      "distanceY": 314.1186221100186
+     },
+     "labels": [
+      {
+       "id": "power",
+       "text": "AI 总电源 · 已关闭"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 205,
+       "sy": -602
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": -30,
+       "sy": -312
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 550,
+       "sy": -312
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 260,
+       "sy": 289
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     },
+     "arrowInfo": {
+      "arrow": {
+       "top": 186.25,
+       "bottom": 662,
+       "visible": true,
+       "x": 260,
+       "y": 289.1186221100186,
+       "distanceY": 314.1186221100186
+      },
+      "powerScreen": {
+       "x": 260,
+       "y": 289
+      },
+      "gateScreen": {
+       "x": 260,
+       "y": 559
+      },
+      "objective": "descend",
+      "hudTitle": "向下深入",
+      "hudDetail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     }
+    },
+    "doneIcons": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "descend",
+      "x": 600,
+      "y": 2380,
+      "stage": 3,
+      "title": "向下深入",
+      "detail": "安全闸门已开启，继续向南进入更深处；深度就是本局进度"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 326.01081341255326,
+      "y": 632,
+      "distanceY": 657
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "✓ 终端 A · 数据库 · 已稳压",
+       "cssPxTop": 613,
+       "cssPxBottom": 658,
+       "place": "below",
+       "screenX": 232,
+       "y": 631
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 520,
+       "y": 640,
+       "sx": 467,
+       "sy": 275
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 180,
+       "y": 1060,
+       "sx": 232,
+       "sy": 565
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 1020,
+       "y": 1060,
+       "sx": 813,
+       "sy": 565
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 600,
+       "y": 1930,
+       "sx": 523,
+       "sy": 1167
+      }
+     ],
+     "powerOff": true,
+     "access": true,
+     "terminals": {
+      "a": true,
+      "b": true
+     }
+    },
+    "nextDepth": {
+     "zoom": 0.528,
+     "baseZoom": 0.691,
+     "hudBottom": 138.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "access",
+      "kind": "access",
+      "x": 680,
+      "y": 2960,
+      "r": 30,
+      "label": "安检接入点",
+      "duration": 1.4,
+      "stage": 1,
+      "title": "前往安检接入点",
+      "detail": "站定后自动接入，离开范围将重新计时"
+     },
+     "arrow": {
+      "top": 186.25,
+      "bottom": 662,
+      "visible": true,
+      "x": 260,
+      "y": 361.9466628967547,
+      "distanceY": 386.9466628967547
+     },
+     "labels": [
+      {
+       "id": "access",
+       "text": "安检接入点",
+       "cssPxTop": 410,
+       "cssPxBottom": 433,
+       "place": "below",
+       "screenX": 260,
+       "y": 428
+      },
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "cssPxTop": 663,
+       "cssPxBottom": 708,
+       "place": "below",
+       "screenX": 85,
+       "y": 681
+      },
+      {
+       "id": "b",
+       "text": "3/3 · 终端 B · 数据库",
+       "cssPxTop": 642,
+       "cssPxBottom": 687,
+       "place": "below",
+       "screenX": 413,
+       "y": 660
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 260,
+       "sy": 362
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 65,
+       "sy": 615
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 413,
+       "sy": 594
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 197,
+       "sy": 1117
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 418,
+       "sy": 858
+      }
+     ],
+     "powerOff": false,
+     "access": false,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "access": {
+     "安检接入点": [
+      {
+       "t": "安检接入点",
+       "cssPx": 8.4,
+       "sx": 272.4,
+       "sy": 412.8
+      },
+      {
+       "t": "安检接入点",
+       "cssPx": 8.3,
+       "sx": 270.5,
+       "sy": 413
+      }
+     ],
+     "m": []
+    },
+    "multi": {
+     "安检接入点": [
+      {
+       "t": "安检接入点",
+       "cssPx": 11.1,
+       "sx": 359.3,
+       "sy": 291.4
+      },
+      {
+       "t": "安检接入点",
+       "cssPx": 11.1,
+       "sx": 359.3,
+       "sy": 291.4
+      }
+     ],
+     "终端": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 124.4,
+       "sy": 581.6
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 124.4,
+       "sy": 581.6
+      }
+     ],
+     "AI 总电源": [],
+     "m": []
+    },
+    "terminalA": {
+     "终端 A": [
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 124.4,
+       "sy": 424.5
+      },
+      {
+       "t": "终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 124.4,
+       "sy": 424.5
+      }
+     ],
+     "m": [
+      {
+       "t": "61m",
+       "cssPx": 10,
+       "sx": 373.6,
+       "sy": 254.3
+      },
+      {
+       "t": "61m",
+       "cssPx": 10,
+       "sx": 373.6,
+       "sy": 254.3
+      }
+     ]
+    },
+    "power": {
+     "AI 总电源": [
+      {
+       "t": "AI 总电源",
+       "cssPx": 11.1,
+       "sx": 414.6,
+       "sy": 424.5
+      },
+      {
+       "t": "AI 总电源",
+       "cssPx": 11.1,
+       "sx": 414.6,
+       "sy": 424.5
+      }
+     ],
+     "需要完成稳压顺序": [
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 8.3,
+       "sx": 414.6,
+       "sy": 439.7
+      },
+      {
+       "t": "需要完成稳压顺序",
+       "cssPx": 8.3,
+       "sx": 414.6,
+       "sy": 439.7
+      }
+     ],
+     "m": [
+      {
+       "t": "138m",
+       "cssPx": 10,
+       "sx": 248.3,
+       "sy": 229.3
+      },
+      {
+       "t": "138m",
+       "cssPx": 10,
+       "sx": 248.3,
+       "sy": 229.3
+      }
+     ]
+    },
+    "gateClosed": {
+     "安全闸门": [],
+     "关闭区域电源后开启": [
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 544.8
+      },
+      {
+       "t": "关闭区域电源后开启",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 544.8
+      }
+     ],
+     "继续向南": [],
+     "深度": []
+    },
+    "powerOffGate": {
+     "安全通道": [],
+     "继续向南": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 558.6
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 558.6
+      }
+     ],
+     "深度": [
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 558.6
+      },
+      {
+       "t": "继续向南 · 深度 02",
+       "cssPx": 11,
+       "sx": 414.6,
+       "sy": 558.6
+      }
+     ],
+     "AI 总电源": [
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 11.1,
+       "sx": 414.6,
+       "sy": 334.7
+      },
+      {
+       "t": "AI 总电源 · 已关闭",
+       "cssPx": 11.1,
+       "sx": 414.6,
+       "sy": 334.7
+      }
+     ],
+     "m": []
+    }
+   },
+   "textCounts": {
+    "access": 50,
+    "multi": 40,
+    "power": 36,
+    "gateClosed": 32
+   }
+  },
+  "desktop:d2": {
+   "viewport": "1280x900@1",
+   "sector": 1,
+   "clicked": true,
+   "nodes": [
+    [
+     "access",
+     "access",
+     680,
+     2960
+    ],
+    [
+     "a",
+     "terminal",
+     310,
+     3440
+    ],
+    [
+     "b",
+     "terminal",
+     970,
+     3400
+    ],
+    [
+     "power",
+     "power",
+     560,
+     4390
+    ]
+   ],
+   "stab": [
+    [
+     "c",
+     980,
+     3900
+    ]
+   ],
+   "gate": [
+    600,
+    4640,
+    4720
+   ],
+   "shots": {
+    "sequence": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 170.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 91.20138466957596,
+      "y": 324.1515046781922,
+      "distanceY": 349.1515046781922
+     },
+     "labels": [
+      {
+       "id": "a",
+       "text": "1/3 · 终端 A · 数据库",
+       "cssPxTop": 346,
+       "cssPxBottom": 391,
+       "place": "below",
+       "screenX": 85,
+       "y": 364
+      },
+      {
+       "id": "b",
+       "text": "3/3 · 终端 B · 数据库",
+       "cssPxTop": 319,
+       "cssPxBottom": 364,
+       "place": "below",
+       "screenX": 435,
+       "y": 337
+      },
+      {
+       "id": "c",
+       "text": "2/3 · 稳压节点 C",
+       "cssPxTop": 540,
+       "cssPxBottom": 585,
+       "place": "above",
+       "screenX": 437,
+       "y": 558
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 284,
+       "sy": -33
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 29,
+       "sy": 298
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 485,
+       "sy": 271
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 201,
+       "sy": 955
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 491,
+       "sy": 616
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "place": {
+      "order": [
+       "a",
+       "c",
+       "b"
+      ],
+      "index": 0,
+      "cur": {
+       "id": "a",
+       "x": 310,
+       "y": 3440
+      },
+      "nxt": {
+       "id": "c",
+       "x": 980,
+       "y": 3900
+      },
+      "player": {
+       "x": 645,
+       "y": 3670
+      }
+     },
+     "seqHud": {
+      "text": "1 A→2 C→3 B",
+      "hidden": false
+     }
+    },
+    "lockedNear": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 170.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 101.92853552476245,
+      "y": 306.51054137186514,
+      "distanceY": 331.51054137186514
+     },
+     "labels": [
+      {
+       "id": "c",
+       "text": "2/3 · 稳压节点 C",
+       "cssPxTop": 493,
+       "cssPxBottom": 538,
+       "place": "below",
+       "screenX": 260,
+       "y": 511
+      }
+     ],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 53,
+       "sy": -241
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": -203,
+       "sy": 91
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 253,
+       "sy": 63
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": -30,
+       "sy": 747
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 260,
+       "sy": 409
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     },
+     "hudLock": {
+      "title": "顺序锁定：请先前往节点 A（1/3）",
+      "detail": "顺序锁定：请先前往节点 A（1/3）",
+      "btnHidden": true
+     }
+    },
+    "bottomBand": {
+     "zoom": 0.691,
+     "baseZoom": 0.691,
+     "hudBottom": 170.25,
+     "playBottom": 736,
+     "W": 520,
+     "H": 900,
+     "controls": [
+      {
+       "l": 370,
+       "r": 496,
+       "t": 744,
+       "b": 870
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      },
+      {
+       "l": 22,
+       "r": 94,
+       "t": 800,
+       "b": 872
+      }
+     ],
+     "objective": {
+      "id": "a",
+      "kind": "terminal",
+      "x": 310,
+      "y": 3440,
+      "r": 29,
+      "label": "终端 A · 数据库",
+      "duration": 2.2,
+      "stage": 2,
+      "title": "1/3 · 终端 A",
+      "detail": "按 1→2→3 顺序站定稳压 · 当前 A · 噪声会吸引守卫"
+     },
+     "arrow": {
+      "top": 218.25,
+      "bottom": 662,
+      "visible": false,
+      "x": 260,
+      "y": 632,
+      "distanceY": 657
+     },
+     "labels": [],
+     "nodes": [
+      {
+       "id": "access",
+       "kind": "access",
+       "x": 680,
+       "y": 2960,
+       "sx": 516,
+       "sy": 473
+      },
+      {
+       "id": "a",
+       "kind": "terminal",
+       "x": 310,
+       "y": 3440,
+       "sx": 260,
+       "sy": 805
+      },
+      {
+       "id": "b",
+       "kind": "terminal",
+       "x": 970,
+       "y": 3400,
+       "sx": 716,
+       "sy": 777
+      },
+      {
+       "id": "power",
+       "kind": "power",
+       "x": 560,
+       "y": 4390,
+       "sx": 433,
+       "sy": 1461
+      },
+      {
+       "id": "c",
+       "kind": "stabilizer",
+       "x": 980,
+       "y": 3900,
+       "sx": 723,
+       "sy": 1123
+      }
+     ],
+     "powerOff": false,
+     "access": true,
+     "terminals": {
+      "a": false,
+      "b": false
+     }
+    }
+   },
+   "texts": {
+    "seq": {
+     "稳压节点": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 622.3,
+       "sy": 576
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 622.3,
+       "sy": 576
+      }
+     ],
+     "终端 A": [
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 271,
+       "sy": 343.8
+      },
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 271,
+       "sy": 343.8
+      }
+     ],
+     "终端 B": [
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 11.1,
+       "sx": 620.3,
+       "sy": 316.2
+      },
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 11.1,
+       "sx": 620.3,
+       "sy": 316.2
+      }
+     ],
+     "1/3": [
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 271,
+       "sy": 343.8
+      },
+      {
+       "t": "1/3 · 终端 A · 数据库",
+       "cssPx": 11.1,
+       "sx": 271,
+       "sy": 343.8
+      }
+     ],
+     "2/3": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 622.3,
+       "sy": 576
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 622.3,
+       "sy": 576
+      }
+     ],
+     "3/3": [
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 11.1,
+       "sx": 620.3,
+       "sy": 316.2
+      },
+      {
+       "t": "3/3 · 终端 B · 数据库",
+       "cssPx": 11.1,
+       "sx": 620.3,
+       "sy": 316.2
+      }
+     ],
+     "顺序锁定": [
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 620.3,
+       "sy": 331.4
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 622.3,
+       "sy": 591.2
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 620.3,
+       "sy": 331.4
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 622.3,
+       "sy": 591.2
+      }
+     ]
+    },
+    "locked": {
+     "顺序锁定": [
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 677.1,
+       "sy": 494.4
+      },
+      {
+       "t": "顺序锁定 · 先完成高亮节点",
+       "cssPx": 8.3,
+       "sx": 677.1,
+       "sy": 494.4
+      }
+     ],
+     "终端": [],
+     "稳压节点": [
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 677.1,
+       "sy": 479.2
+      },
+      {
+       "t": "2/3 · 稳压节点 C",
+       "cssPx": 11.1,
+       "sx": 677.1,
+       "sy": 479.2
+      }
+     ]
+    },
+    "bottomBand": {
+     "终端": [],
+     "稳压": [],
+     "⌁": [],
+     "ϟ": []
+    }
+   },
+   "textCounts": {
+    "seq": 52,
+    "locked": 28,
+    "bottomBand": 22
+   }
+  }
+ }
+}
