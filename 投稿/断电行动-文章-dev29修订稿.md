@@ -16,11 +16,11 @@ AI 接管城市之后，人类被关进休眠舱。这座 AI 设施就是威胁�
 
 ** 立即试玩**
 
-[xcsweb.github.io](https://xcsweb.github.io/blackout-dawn/)
+[xcsweb.github.io/blackout-dawn/（固定种子演示）](https://xcsweb.github.io/blackout-dawn/?seed=trae-submission&demo=1)
 
-### [断电行动：人类黎明](https://xcsweb.github.io/blackout-dawn/)
+### [断电行动：人类黎明](https://xcsweb.github.io/blackout-dawn/?seed=trae-submission&demo=1)
 
-手机竖屏或电脑浏览器均可打开。当前提供的是 H5 可玩版本，工程已编译运行，软著申请中。
+手机竖屏或电脑浏览器均可打开。上面的链接是固定种子演示入口；当前提供的是 H5 可玩版本，工程已编译运行，软著申请中。
 
 ** 录屏：89 秒一镜到底**
 
