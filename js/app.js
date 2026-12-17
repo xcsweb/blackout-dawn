@@ -7,7 +7,12 @@
   let autoPath=null,autoRepath=0;
   const fps={frames:0,elapsed:0,last:60,min:60,worstFrame:0};
   const settings={sfx:true,music:true,best:null,deepest:1,fastest:null,bestScore:0,bestRound:1,bestCombo:0,ghostRounds:0,run:null};
-  try{storage=window.localStorage;}catch(e){storage=null;}
+  // 固定种子入口：?seed=xxx 让每次新开一局都使用同一张地图，?seed=xxx&demo=1 直接开局做演示。
+  const seedParam=(()=>{try{return new URLSearchParams(location.search).get('seed')||'';}catch(e){return '';}})();
+  const demoParam=(()=>{try{return new URLSearchParams(location.search).get('demo')||'';}catch(e){return '';}})();
+  const demoSeed=seedParam.replace(/[^0-9A-Za-z._-]/g,'').slice(0,64)||(demoParam==='1'?'trae-demo':'');
+  const demoMode=demoParam==='1';
+  try{storage=demoMode?null:window.localStorage;}catch(e){storage=null;}
   if(storage){
     try{
       const saved=JSON.parse(storage.getItem(C.storage)||'null');
@@ -53,7 +58,7 @@
       empCharges:s.emp.charges,empCooldown:s.emp.cooldown||0,
       arcade:{...s.arcade,summary:null}};
   }
-  function saveProgress(){if(!state)return;settings.run=runData(state);save();}
+  function saveProgress(){if(!state||demoMode)return;settings.run=runData(state);save();}
   function checkpointLabel(){
     if(!state)return '';
     return state.checkpoint==='access'?'安检接入点':state.checkpoint==='terminal-a'?'终端 A':state.checkpoint==='terminal-b'?'终端 B':state.checkpoint==='stabilizer-c'?'稳压节点 C':state.checkpoint==='power'?'区域电源':'入口';
@@ -85,7 +90,10 @@
     if(canContinue)$('btn-continue').textContent=`继续深入 · 深度 ${depthLabel(run.depth||run.sector+1)}`;
     $('menu-record').textContent=`最高分 ${formatScore(settings.bestScore)} · 最深深度 ${settings.deepest||1} · 最高 ${settings.bestCombo} 连击`;
     const notice=$('menu-notice');
-    if(notice){notice.textContent=incompatibleNotice;notice.classList.toggle('hidden',!incompatibleNotice);}
+    if(notice){
+      const text=incompatibleNotice||(demoSeed?`固定种子 ${demoSeed} · ${demoMode?'演示模式，不写入本地纪录':'新开一局与刷新后都是同一张地图'}`:'');
+      notice.textContent=text;notice.classList.toggle('hidden',!text);
+    }
   }
   function commitRecords(final){
     if(!state||!state.arcade)return {newRecord:false,bestScore:settings.bestScore,bestRound:settings.deepest,bestCombo:settings.bestCombo};
@@ -126,14 +134,14 @@
     saveProgress();
     if(settings.music)audio.ensure();
     const hint=$('control-hint');if(hint)hint.classList.toggle('hidden',!!localStorageGet('blackout-hint'));
-    toast(options.intro||`深度 ${depthLabel(state.depth)} · 前往安检接入点，避开守卫视野`,3200,'intro');
+    toast(options.intro||`深度 ${depthLabel(state.depth)} · 潜入 AI 设施，前往安检接入点`,3200,'intro');
     updateHud(true);
     return state;
   }
   function startNewRun(intro){
     settings.run=null;failedRun=null;save();
-    return enterRun({fresh:true,runSeed:randomRunSeed(),sector:0,deaths:0,empUsed:0,runTime:0,
-      intro:intro||'深度 01 · 前往安检接入点，避开守卫的红色视野'});
+    return enterRun({fresh:true,runSeed:demoSeed||randomRunSeed(),sector:0,deaths:0,empUsed:0,runTime:0,
+      intro:intro||(demoSeed?`固定种子 ${demoSeed} · 深度 01 · 前往安检接入点`:'深度 01 · 断电行动开始 · 前往安检接入点')});
   }
   function restartSameSeed(){
     const target=failedRun;
@@ -276,7 +284,7 @@
       if(e.type==='cover-search')toast('已进入掩体 · 黄色状态表示守卫正在搜索最后位置',2000,'cover');
       if(e.type==='guard-taunt'&&!e.finalHit){clearTimeout(toastTimer);hide('toast');}
       if(e.type==='access-complete'){sound('complete');saveProgress();toast('安检接入完成 · 数据库权限已解锁');const p=targetPosition('access');renderer.addBurst(p.x,p.y,'#72f6d2',26,150);}
-      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 破解完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线 · 检查点已保存`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,C.colors.mint,26,150);}
+      if(e.type==='terminal-complete'){sound('complete');saveProgress();toast(state.sequence?`节点 ${e.id.toUpperCase()} 破解完成 · 噪声脉冲已扩散`:`终端 ${e.id.toUpperCase()} 已上线`);const p=targetPosition(e.id);renderer.addBurst(p.x,p.y,C.colors.mint,26,150);}
       if(e.type==='stabilizer-noise')sound('stabilizer-noise');
       if(e.type==='stabilizer-complete'){sound('complete');saveProgress();toast('节点 C 稳压完成 · 噪声脉冲已扩散');const p=targetPosition('c');renderer.addBurst(p.x,p.y,'#72f6d2',32,180);}
       if(e.type==='hit'&&e.source!=='alert'){sound('hit');renderer.shake=8;renderer.addBurst(state.player.x,state.player.y,'#ff6872',12,120);}
@@ -297,13 +305,13 @@
         const p=targetPosition('power');renderer.addBurst(p.x,p.y,'#a4ffe3',40,220);
         commitRecords(false);saveProgress();
         const summary=state.arcade&&state.arcade.summary;
-        toast(summary?`区域断电 · 深度 ${depthLabel(state.depth)} 结算：用时 ${formatTime(summary.roundTime)} · 时间 +${summary.timeBonus} · ${summary.ghost?'无痕 +'+summary.ghostBonus:'无痕未达成'} · 闸门已开启`:'区域断电 · 南侧安全闸门已开启',4200,'score');
+        toast(summary?`区域断电 · 深度 ${depthLabel(state.depth)} 结算：用时 ${formatTime(summary.roundTime)} · 时间 +${summary.timeBonus} · ${summary.ghost?'无痕 +'+summary.ghostBonus:'无痕未达成'} · 闸门已开启，继续逼近 AI 核心`:'区域断电 · AI 设施失去一层动力 · AI 核心闸门已开启',4200,'score');
         updateHud(true);
       }
       if(e.type==='sector-enter'){
         syncDeepest(state.depth);saveProgress();commitRecords(false);
         renderer.prewarm(state);
-        toast(`深度 ${depthLabel(state.depth)} · 继续向下，纪录同步刷新`,2200,'intro');
+        toast(`深度 ${depthLabel(state.depth)} · 继续深入 AI 设施，纪录同步刷新`,2200,'intro');
         updateHud(true);
       }
     }
@@ -455,6 +463,7 @@
       get chunks(){return renderer.memoryStats();},
       get memory(){return {...renderer.memoryStats(),heap:globalThis.performance&&performance.memory?performance.memory.usedJSHeapSize:null};},
       get worldStats(){return state&&state.world?{...state.world.stats,cache:state.world.cacheSize(),focusSector:state.sector}:null;},
+      get seedInfo(){return {seed:demoSeed||null,demo:demoMode,runSeed:state?state.runSeed:null};},
       start:startNewRun,pause,resume,restart:()=>startNewRun(),restartSame:restartSameSeed,home,emp:useEmp,
       step:seconds=>{if(!state)return;for(let i=0;i<Math.round(seconds*30)&&state.status==='playing';i++)handleEvents(R.step(state,testInput||input.vector(),C.step));updateHud(true);},
       setTestInput:value=>{testInput=value?{x:value.x||0,y:value.y||0,interact:!!value.interact}:null;},
@@ -485,7 +494,9 @@
       audioController:audio,
       version:'infinite-canvas-dev29'
     };
-    window.__gameReady=true;requestAnimationFrame(frame);
+    window.__gameReady=true;
+    if(demoMode)startNewRun();
+    requestAnimationFrame(frame);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

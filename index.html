@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#071018">
+<meta name="description" content="失控的 AI 设施正在猎杀人类。潜入设施、避开守卫、关闭总电源，为人类夺回黎明。">
 <title>断电行动：人类黎明</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307131c'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2372f6d2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=dev29">
@@ -107,14 +108,14 @@
       <p class="eyebrow">HUMAN RESISTANCE // 2089</p>
       <h1>断电行动</h1>
       <h2>人类黎明</h2>
-      <p class="menu-story">同一座 AI 设施，一路向下，没有终点。<br>保持隐蔽、夺取芯片，<strong>不断刷新你的潜入深度</strong>。</p>
-      <div class="mission-line"><span>01 深入</span><i>→</i><span>02 连击</span><i>→</i><span>03 刷新深度</span></div>
+      <p class="menu-story">失控的 AI 设施正在猎杀人类。<br>潜入、断电，<strong>关闭它，人类才能活到黎明</strong>。</p>
+      <div class="mission-line"><span>01 潜入</span><i>→</i><span>02 断电</span><i>→</i><span>03 解救人类</span></div>
       <p id="menu-record" class="menu-record">最高分 000000 · 最深深度 1 · 最高 0 连击</p>
       <p id="menu-notice" class="menu-notice hidden"></p>
       <button id="btn-continue" class="primary-button hidden">继续行动</button>
       <button id="btn-start" class="primary-button">开始行动</button>
       <button id="btn-help-menu" class="text-button">操作与任务说明</button>
-      <p class="menu-foot">无尽深度 · 潜行连击 · 本地最佳纪录</p>
+      <p class="menu-foot">潜入 AI 设施 · 关闭总电源 · 解救人类</p>
     </div>
   </section>
 
@@ -132,7 +133,7 @@
 
   <section id="fail-screen" class="screen modal-screen fail-screen hidden">
     <div class="modal-card danger-card">
-      <p class="eyebrow">SIGNAL LOST · 现场复盘</p><h2>行动失败</h2>
+      <p class="eyebrow">SIGNAL LOST · 人类仍未获救</p><h2>行动失败</h2>
       <div class="fail-cause">
         <p id="fail-reason" class="fail-lead">守卫发现了你。</p>
         <p id="fail-detail" class="fail-detail"></p>
@@ -154,6 +155,7 @@
     <div class="modal-card help-card">
       <p class="eyebrow">FIELD MANUAL</p><h2>行动手册</h2>
       <div class="help-list">
+        <p><b>任务</b>失控的 AI 设施正在猎杀人类，唯一生路是关闭它的总电源。每次潜入都要从安检接入点开始，破解终端、关闭区域电源，一路逼近 AI 核心。</p>
         <p><b>移动</b>右下摇杆或 WASD / 方向键。松开即停，墙体和门会阻挡你。</p>
         <p><b>警戒与软失败</b>被红色视野锥扫到会推高警戒。警戒满格不再直接结束整局：先扣 1 点生命，警戒回落到 70–80，1 秒无敌，并向附近守卫暴露你最后的位置，EMP 也会短暂锁定；同一深度内第二次满格扣 2 点生命。生命归零才会失败，所以警戒满后要立刻脱离视线、躲到墙后。</p>
         <p><b>深度 01 教学</b>前 20 秒只有 3 名守卫上场，其中一名会从主通道横穿而过做一次视线演示。记住：红色锥形 = 会被发现，墙后和掩体 = 安全。</p>
@@ -161,7 +163,7 @@
         <p><b>EMP</b>左下 EMP 可暂时瘫痪范围内守卫，数量有限，不能永久摧毁它们；刚触发警戒满格时会短暂锁定。</p>
         <p><b>交互</b>安检、终端、稳压节点和区域电源均在进入范围并站定后自动计时，无需长按；移动、惯性滑行、离开范围或受击会清零，回来重新计时。警戒过高时也会暂停接入。</p>
         <p><b>稳压顺序</b>深度 02 起，接入后按 HUD 显示的 1→2→3 顺序完成 A/B/C 节点；只有高亮的下一节点会累计进度，错序不会完成。稳压读条会发出噪声并吸引附近守卫调查，正在追捕你的守卫不会被引开。你可以在脉冲后主动中断并提前转移，把守卫留在声源附近；移动、离开、受击或警戒过高会中断本次读条，已完成节点保留，但当前节点需要重新读条。</p>
-        <p><b>无限深入</b>整局只有一张无限画布，不会换层、切段或传送。深度 01 可任意顺序启动 A/B；深度 02 起按顺序完成三个节点，再关闭区域电源。断电后安全闸门开启，直接向南走进更深一层；地形在玩家附近流式生成，走过的区块会被回收，深度就是本局进度。生命归零才会结束整局；刷新页面会恢复到同一张无限图上的当前位置。</p>
+        <p><b>无限深入</b>整局只有一张无限画布，不会换层、切段或传送。深度 01 可任意顺序启动 A/B；深度 02 起按顺序完成三个节点，再关闭区域电源。断电后 AI 核心闸门开启，直接向南走进更深一层；地形在玩家附近流式生成，走过的区块会被回收。设施没有底层，只有不断向下的核心防线——深度就是本局进度。生命归零才会结束整局；刷新页面会恢复到同一张无限图上的当前位置。</p>
         <p><b>得分与连击</b>接入、节点、断电和芯片都会加分。连续完成动作可把倍率从 ×1 提升到最高 ×3；被守卫直接看见或受击会立即清空连击，黄色搜索状态不会。快速完成有时间奖励，一个深度内未被看见且未受击还有无痕奖励。</p>
         <p><b>三类芯片</b>每个深度有 2 枚芯片：青色 D 是数据芯片，金色 E 补充 1 次 EMP（已满时转为额外分数），橙色 » 立即提供 5 秒移动加速。它们都会加分并增加连击。深度 03 起守卫会更聪明地绕墙追捕和脱困；深度 05 起猎手会主动争夺芯片，吃到后短时加速，可用 EMP 或掩体反制。最高分、最深深度和最高连击只保存在本机。</p>
         <p><b>暂停</b>右上角可暂停；页面切到后台也会自动暂停。</p>

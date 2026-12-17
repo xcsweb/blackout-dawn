@@ -539,7 +539,7 @@
       const gate=currentLevel(state).gate;
       const gateY=gate?(gate.door?gate.door.y+gate.door.h/2:gate.exitY):0;
       return {id:'descend',x:gate?gate.centerX:600,y:gateY,stage:3,
-        title:'向下深入',detail:'安全闸门已开启，继续向南进入更深处；深度就是本局进度'};
+        title:'向下深入',detail:'AI 核心闸门已开启，继续向南；每深入一层，都在瓦解设施的防线'};
     }
     if(!allSequenceDone(state)){
       let id;
